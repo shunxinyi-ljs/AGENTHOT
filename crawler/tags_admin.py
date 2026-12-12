@@ -14,6 +14,16 @@ TAGS_PATH = project_root() / "config" / "tags.json"
 HISTORY_PATH = project_root() / "data" / "tags-history.json"
 
 
+def build_topic(name: str, description: str = "", keywords: list[str] | None = None) -> dict[str, Any]:
+    cleaned = [str(keyword).strip() for keyword in keywords or [] if str(keyword).strip()]
+    return {
+        "id": slugify(name),
+        "name": name,
+        "description": str(description or "").strip()[:120],
+        "keywords": cleaned[:10],
+    }
+
+
 def load_history() -> list[dict[str, Any]]:
     data = load_json(HISTORY_PATH, default=[])
     return data if isinstance(data, list) else []
@@ -121,16 +131,7 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
         return None
 
     data = load_json(TAGS_PATH, default={})
-    topic_id = slugify(name) or f"topic-{len(topics.topics) + 1}"
-    _write_topic(
-        data,
-        {
-            "id": topic_id,
-            "name": name,
-            "description": str(cluster.get("description") or "").strip()[:120],
-            "keywords": [],
-        },
-    )
+    _write_topic(data, build_topic(name, str(cluster.get("description") or ""), []))
     topics.reload()
     entry = _record("add", name, evidence, len(topics.topics))
     log.info("tag added: %s (%d evidence)", name, len(evidence))

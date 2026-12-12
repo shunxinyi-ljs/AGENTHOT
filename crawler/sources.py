@@ -13,18 +13,12 @@ from datetime import datetime
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
+from . import sites
 from .extract import (
     extract_headings,
-    extract_intro,
-    extract_intro_block,
-    extract_summary,
     first_paragraph_from_content,
-    intro_from_tencent,
-    headings_from_tencent_content,
-    page_title,
     parse_rss,
     soup_of,
-    tencent_article_from_html,
 )
 from .fetch import FetchError, PlaywrightSession, PoliteClient
 from .util import CST, clean_text, normalize_url, to_iso, truncate, unique_keep_order
@@ -59,7 +53,7 @@ def make_candidate(
 # Meituan: single archive page (all posts) + date parsed from URL
 # ---------------------------------------------------------------------------
 def crawl_meituan(source: dict[str, Any], client: PoliteClient) -> list[dict[str, Any]]:
-    html = client.get_text(source["list_url"])
+    html = client.get_text(source["list_url"], conditional=True)
     soup = soup_of(html)
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -90,7 +84,7 @@ def crawl_dewu(source: dict[str, Any], client: PoliteClient) -> list[dict[str, A
     pattern = source["list_url"]
     for page in range(1, int(source.get("max_pages", 3)) + 1):
         url = pattern.format(page=page) if page > 1 else pattern.split("?")[0]
-        html = client.get_text(url)
+        html = client.get_text(url, conditional=page == 1)
         soup = soup_of(html)
         items = soup.select("li.article-item")
         new_count = 0
@@ -132,7 +126,7 @@ def crawl_dewu(source: dict[str, Any], client: PoliteClient) -> list[dict[str, A
 # Ant Ling: static card list (mostly WeChat mirrors)
 # ---------------------------------------------------------------------------
 def crawl_antling(source: dict[str, Any], client: PoliteClient) -> list[dict[str, Any]]:
-    html = client.get_text(source["list_url"])
+    html = client.get_text(source["list_url"], conditional=True)
     soup = soup_of(html)
     out: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -264,7 +258,7 @@ def crawl_aliyun(source: dict[str, Any], client: PoliteClient, whitelist: list[s
     pages = int(source.get("max_pages", 10))
     for page in range(1, pages + 1):
         url = pattern.format(page=page) if page > 1 else pattern.split("?")[0]
-        html = client.get_text(url)
+        html = client.get_text(url, conditional=page == 1)
         soup = soup_of(html)
         items = soup.select("li.feed-item.feed-article")
         for item in items:
@@ -304,6 +298,7 @@ def crawl_tencent(source: dict[str, Any], client: PoliteClient) -> list[dict[str
         source["list_url"],
         referer=source.get("referer"),
         headers=source.get("headers"),
+        conditional=True,
     )
     soup = soup_of(html)
     out: list[dict[str, Any]] = []
@@ -349,7 +344,7 @@ def _infer_company(text: str, mapping: dict[str, str], default: str) -> str:
 
 
 def crawl_infoq(source: dict[str, Any], client: PoliteClient) -> list[dict[str, Any]]:
-    xml_bytes = client.get_bytes(source["rss"])
+    xml_bytes = client.get_bytes(source["rss"], conditional=True)
     items = parse_rss(xml_bytes)
     out: list[dict[str, Any]] = []
     for item in items:
@@ -378,7 +373,7 @@ def crawl_infoq(source: dict[str, Any], client: PoliteClient) -> list[dict[str, 
 # WeChat RSS (wechat2rss public feeds)
 # ---------------------------------------------------------------------------
 def crawl_wechat_rss(source: dict[str, Any], client: PoliteClient) -> list[dict[str, Any]]:
-    xml_bytes = client.get_bytes(source["rss"])
+    xml_bytes = client.get_bytes(source["rss"], conditional=True)
     items = parse_rss(xml_bytes)
     out: list[dict[str, Any]] = []
     for item in items:
@@ -475,48 +470,26 @@ def enrich_candidate(
         return
     if not url:
         return
+    profile = sites.profile_for_source(source, url)
     try:
-        if source["adapter"] == "infoq":
-            html = client.get_text(url, retries=retries)
-            soup = soup_of(html)
-            if not candidate.get("summary"):
-                candidate["summary"] = extract_summary(soup)
-            candidate["outline"] = extract_headings(soup)
-            if intro_paragraphs > 1:
-                candidate["intro"] = extract_intro_block(soup, limit=intro_limit, max_paragraphs=intro_paragraphs)
-            else:
-                candidate["intro"] = extract_intro(soup, limit=intro_limit)
-            return
-
-        if source["adapter"] == "tencent_community":
-            html = client.get_text(
-                url,
-                referer=source.get("referer"),
-                headers=source.get("headers"),
-                retries=retries,
-            )
-            data = tencent_article_from_html(html)
-            candidate["outline"] = headings_from_tencent_content(data.get("content", ""))
-            candidate["intro"] = intro_from_tencent(data.get("content", ""), limit=intro_limit)
-            if not candidate.get("summary"):
-                candidate["summary"] = truncate(data.get("summary") or "")
-            if not candidate.get("published_at") and data.get("published_at"):
-                candidate["published_at"] = to_iso(data["published_at"])
-            return
-
-        html = client.get_text(url, retries=retries)
-        soup = soup_of(html)
-        candidate["outline"] = extract_headings(soup, source.get("content_selector"))
-        if intro_paragraphs > 1:
-            candidate["intro"] = extract_intro_block(
-                soup, source.get("content_selector"), limit=intro_limit, max_paragraphs=intro_paragraphs
-            )
-        else:
-            candidate["intro"] = extract_intro(soup, source.get("content_selector"), limit=intro_limit)
+        detail = sites.fetch_detail(
+            url,
+            client,
+            profile,
+            selector=None if profile else source.get("content_selector"),
+            retries=retries,
+            intro_limit=intro_limit,
+            intro_paragraphs=intro_paragraphs,
+        )
+        candidate["outline"] = detail["outline"]
+        candidate["intro"] = detail["intro"]
         if not candidate.get("summary"):
-            candidate["summary"] = extract_summary(soup, source.get("content_selector"))
+            candidate["summary"] = detail["summary"]
+        if profile is not None and profile.extractor == "tencent":
+            if not candidate.get("published_at") and detail["published_at"]:
+                candidate["published_at"] = detail["published_at"]
         if not candidate.get("title") or len(candidate["title"]) < 4:
-            candidate["title"] = page_title(soup)
+            candidate["title"] = detail["title"]
     except FetchError as exc:
         candidate["_detail_error"] = str(exc)
         log.warning("detail failed for %s: %s", url, exc)

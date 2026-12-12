@@ -11,18 +11,21 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import threading
 import time
+from datetime import date, datetime
 from typing import Any
 from urllib.parse import urlsplit
 
 from .classify import classify_articles, load_topics
 from .overrides import apply_overrides, load_overrides
 from .tags_admin import maybe_add_topic, maybe_merge_topics
-from .fetch import PoliteClient
+from .fetch import ConditionalCache, NotModified, PoliteClient
 from .sources import crawl_source, enrich_candidate
 from .store import dataset_stats, load_articles, merge_articles, save_articles
 from .url_ingest import ingest_url
 from .util import (
+    CST,
     article_id,
     contains_any,
     dump_json,
@@ -55,6 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--title", default="", help="fallback title for manual issue ingestion")
     parser.add_argument("--max-pages", type=int, help="override max pages per source")
     parser.add_argument("--max-per-source", type=int, help="cap kept articles per source (debug)")
+    parser.add_argument("--workers", type=int, help="parallel source workers (default from config)")
     parser.add_argument("--llm", choices=["auto", "on", "off"], default="auto", help="topic classification mode")
     parser.add_argument("--no-detail", action="store_true", help="skip detail pages, keep outline empty")
     parser.add_argument("--refresh-details", action="store_true", help="re-fetch details even if stored")
@@ -242,6 +246,7 @@ def crawl_all(args: argparse.Namespace) -> int:
         connect_timeout=int(defaults.get("connect_timeout_sec", 15)),
         min_delay=float(defaults.get("min_delay_sec", 2.2)),
         respect_robots=bool(defaults.get("respect_robots", True)),
+        http_cache=ConditionalCache(root / "data" / "http-cache.json"),
     )
 
     selected = cfg["sources"]
@@ -277,17 +282,24 @@ def crawl_all(args: argparse.Namespace) -> int:
     }
     all_kept: list[dict[str, Any]] = []
 
-    for source in selected:
-        if not source.get("enabled", True):
-            report["sources"].append({"id": source["id"], "name": source["name"], "status": "disabled", "kept": 0})
-            continue
-        log.info("=== %s (%s) ===", source["name"], source["id"])
-        client.set_source_timeout(
-            source.get("connect_timeout_sec", defaults.get("connect_timeout_sec", 15)),
-            source.get("timeout_sec", defaults.get("timeout_sec", 30)),
-        )
-        client.begin_source()
-        started = time.time()
+    def host_key(source: dict[str, Any]) -> str:
+        raw = source.get("list_url") or source.get("rss") or source.get("api") or ""
+        return urlsplit(raw).netloc.lower() or source["id"]
+
+    def skip_reason(source: dict[str, Any]) -> str:
+        rule = (cfg.get("skip_sources") or {}).get(source["id"])
+        if not isinstance(rule, dict):
+            return ""
+        until = str(rule.get("until") or "").strip()
+        if until:
+            try:
+                if datetime.now(CST).date() > date.fromisoformat(until):
+                    return ""
+            except ValueError:
+                pass
+        return str(rule.get("reason") or "按配置跳过")
+
+    def process_source(source: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         entry: dict[str, Any] = {
             "id": source["id"],
             "name": source["name"],
@@ -299,14 +311,35 @@ def crawl_all(args: argparse.Namespace) -> int:
             "errors": [],
             "notes": [],
         }
+        if not source.get("enabled", True):
+            entry["status"] = "disabled"
+            return entry, []
+        reason = skip_reason(source)
+        if reason:
+            entry["status"] = "skipped"
+            entry["notes"].append(f"配置跳过：{reason}")
+            entry["duration_sec"] = 0
+            entry["attempts"] = 0
+            entry["retries"] = 0
+            entry["error"] = ""
+            return entry, []
+
+        log.info("=== %s (%s) ===", source["name"], source["id"])
+        client.set_source_timeout(
+            source.get("connect_timeout_sec", defaults.get("connect_timeout_sec", 15)),
+            source.get("timeout_sec", defaults.get("timeout_sec", 30)),
+        )
+        client.begin_source()
+        started = time.time()
+        kept: list[dict[str, Any]] = []
+        detail_errors: list[str] = []
         try:
-            if args.max_pages:
-                source = {**source, "max_pages": args.max_pages}
-            raw = crawl_source(source, client, cfg.get("official_accounts", {}).get("aliyun", []))
+            effective = {**source, "max_pages": args.max_pages} if args.max_pages else source
+            raw = crawl_source(effective, client, cfg.get("official_accounts", {}).get("aliyun", []))
             entry["fetched"] = len(raw)
             kept, counts = prefilter(raw, cfg, since)
             entry.update(counts)
-            if source.get("adapter") == "aliyun_feed":
+            if effective.get("adapter") == "aliyun_feed":
                 entry["notes"].append("仅官方号白名单；营销/SEO 标题已过滤")
             if args.max_per_source:
                 kept = kept[: args.max_per_source]
@@ -316,7 +349,7 @@ def crawl_all(args: argparse.Namespace) -> int:
                 entry["notes"].append("窗口与 Agent 关键词过滤后无文章")
             enriched = enrich_all(
                 kept,
-                source,
+                effective,
                 client,
                 existing,
                 no_detail=args.no_detail,
@@ -328,21 +361,109 @@ def crawl_all(args: argparse.Namespace) -> int:
                 entry["errors"].extend(detail_errors[:5])
                 entry["notes"].append(f"{len(detail_errors)} 篇详情页抓取失败，大纲留空")
             entry["detail_enriched"] = enriched
-            all_kept.extend(kept)
             log.info(
                 "%s: fetched=%d window=%d kept=%d outlines=%d",
                 source["id"], len(raw), counts["fetched"] - counts["no_date"] - counts["out_of_window"],
                 len(kept), entry["outlines"],
             )
+        except NotModified:
+            entry["status"] = "not_modified"
+            entry["notes"].append("条件请求返回 304，列表未变更")
         except Exception as exc:  # noqa: BLE001 - one bad source must not stop the run
             entry["status"] = "error"
             entry["errors"].append(f"{type(exc).__name__}: {exc}")
             log.exception("source %s failed", source["id"])
+        if client.cache:
+            if entry["status"] == "error" or detail_errors:
+                client.cache.rollback()
+            else:
+                client.cache.commit()
         entry["attempts"] = client.attempts
         entry["retries"] = client.retries
         entry["error"] = "; ".join(entry["errors"][:3]) or (client.request_errors[-1] if client.request_errors else "")
         entry["duration_sec"] = round(time.time() - started, 1)
-        report["sources"].append(entry)
+        return entry, kept
+
+    workers = int(args.workers or defaults.get("concurrency", 5))
+    workers = max(1, min(8, workers, max(1, len(selected))))
+    pending = list(selected)
+    active: set[str] = set()
+    results: dict[int, tuple[dict[str, Any], list[dict[str, Any]]]] = {}
+    order = {source["id"]: index for index, source in enumerate(selected)}
+    scheduler = threading.Condition()
+
+    def worker() -> None:
+        while True:
+            with scheduler:
+                if not pending:
+                    return
+                pick = None
+                for index, source in enumerate(pending):
+                    if host_key(source) not in active:
+                        pick = index
+                        break
+                if pick is None:
+                    scheduler.wait()
+                    continue
+                source = pending.pop(pick)
+                key = host_key(source)
+                active.add(key)
+            try:
+                entry, kept = process_source(source)
+                results[order[source["id"]]] = (entry, kept)
+            except Exception as exc:  # noqa: BLE001 - keep other workers running
+                entry = {
+                    "id": source["id"],
+                    "name": source["name"],
+                    "company": source.get("company", ""),
+                    "status": "error",
+                    "fetched": 0,
+                    "kept": 0,
+                    "outlines": 0,
+                    "errors": [f"{type(exc).__name__}: {exc}"],
+                    "notes": [],
+                    "error": str(exc),
+                    "duration_sec": 0,
+                    "attempts": 0,
+                    "retries": 0,
+                }
+                results[order[source["id"]]] = (entry, [])
+            finally:
+                with scheduler:
+                    active.discard(key)
+                    scheduler.notify_all()
+
+    if selected:
+        log.info("crawling %d sources with %d workers", len(selected), workers)
+        threads = [threading.Thread(target=worker, daemon=True) for _ in range(workers)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+
+    for index, source in enumerate(selected):
+        if index not in results:
+            results[index] = (
+                {
+                    "id": source["id"],
+                    "name": source["name"],
+                    "company": source.get("company", ""),
+                    "status": "error",
+                    "fetched": 0,
+                    "kept": 0,
+                    "outlines": 0,
+                    "errors": ["worker did not finish"],
+                    "notes": [],
+                    "error": "worker did not finish",
+                    "duration_sec": 0,
+                    "attempts": 0,
+                    "retries": 0,
+                },
+                [],
+            )
+    report["sources"] = [results[index][0] for index in range(len(selected))]
+    report["concurrency"] = workers
+    all_kept = [item for index in range(len(selected)) for item in results[index][1]]
 
     all_kept = dedupe_across(all_kept)
     all_kept, duplicates = drop_existing_duplicates(all_kept, existing_list)
@@ -401,6 +522,8 @@ def crawl_all(args: argparse.Namespace) -> int:
 
     merged, merge_stats = merge_articles(existing_list, all_kept)
     save_articles(merged)
+    if client.cache:
+        client.cache.save()
     report["merge"] = {**merge_stats, "duplicate": duplicates}
     report["stats"] = dataset_stats(merged)
     by_tag = report["stats"].get("by_tag", {})

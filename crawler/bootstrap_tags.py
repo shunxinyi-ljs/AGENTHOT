@@ -9,17 +9,15 @@ Run after (or before) the first crawl:
 from __future__ import annotations
 
 import argparse
-import json
 import logging
 from typing import Any
 
-import requests
-
-from .classify import _chat_url, _parse_json_block, llm_config
+from .classify import chat_json, llm_config
 from .fetch import PoliteClient
 from .sources import crawl_source
 from .store import load_articles
-from .util import dump_json, load_json, now_iso, project_root, slugify
+from .tags_admin import build_topic
+from .util import dump_json, load_json, now_iso, project_root
 
 log = logging.getLogger("agentbot.bootstrap")
 
@@ -75,24 +73,15 @@ def propose_topics(titles: list[str], cfg: dict[str, str]) -> list[dict[str, Any
         "每个主题包含 name（2-10 字）、description（一句话）、keywords（4-8 个中英文关键词，用于规则匹配）。"
         '只输出 JSON：{"topics":[{"name":"...","description":"...","keywords":["..."]}]}'
     )
-    resp = requests.post(
-        _chat_url(cfg["base_url"]),
-        headers={"Authorization": f"Bearer {cfg['api_key']}", "Content-Type": "application/json"},
-        json={
-            "model": cfg["model"],
-            "messages": [
-                {"role": "system", "content": "你是技术内容编辑，擅长设计清晰的主题分类体系。只输出 JSON。"},
-                {"role": "user", "content": prompt + "\n\n标题样本：\n" + "\n".join(f"- {t}" for t in titles)},
-            ],
-            "temperature": 0.2,
-        },
+    parsed = chat_json(
+        cfg,
+        "你是技术内容编辑，擅长设计清晰的主题分类体系。只输出 JSON。",
+        prompt + "\n\n标题样本：\n" + "\n".join(f"- {t}" for t in titles),
         timeout=120,
     )
-    if resp.status_code >= 400:
-        raise RuntimeError(f"LLM HTTP {resp.status_code}: {resp.text[:300]}")
-    content = resp.json()["choices"][0]["message"]["content"]
-    data = _parse_json_block(content)
-    topics = data.get("topics", []) if isinstance(data, dict) else data
+    topics = parsed.get("topics", []) if isinstance(parsed, dict) else parsed
+    if not isinstance(topics, list):
+        topics = []
     cleaned: list[dict[str, Any]] = []
     seen: set[str] = set()
     for topic in topics:
@@ -102,14 +91,12 @@ def propose_topics(titles: list[str], cfg: dict[str, str]) -> list[dict[str, Any
         if not name or name in seen:
             continue
         seen.add(name)
-        keywords = [str(k).strip() for k in topic.get("keywords", []) if str(k).strip()]
         cleaned.append(
-            {
-                "id": slugify(name),
-                "name": name,
-                "description": str(topic.get("description", "")).strip(),
-                "keywords": keywords[:10],
-            }
+            build_topic(
+                name,
+                str(topic.get("description", "")),
+                list(topic.get("keywords") or []),
+            )
         )
     if not cleaned:
         raise RuntimeError("模型未返回有效主题；保留原配置")

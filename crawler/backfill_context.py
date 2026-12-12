@@ -22,9 +22,8 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from .classify import DONE_STATUSES, MIN_CONTEXT_CHARS, has_enough_context
-from .extract import extract_headings, extract_intro_block, extract_summary, soup_of
-from .fetch import FetchError, PlaywrightSession, PoliteClient
-from .sources import enrich_candidate
+from .fetch import PlaywrightSession, PoliteClient
+from .sites import JUEJIN_SITE, fetch_detail as site_fetch_detail, profile_for_source
 from .store import DATA_PATH
 from .util import dump_json, load_json, now_iso, project_root
 
@@ -66,81 +65,42 @@ def build_client(cfg: dict[str, Any]) -> PoliteClient:
     return client
 
 
-def _juejin_detail(url: str, client: PoliteClient, playwright: PlaywrightSession) -> dict[str, Any]:
-    if not client.allowed(url):
-        raise FetchError(url, "blocked by robots.txt")
-    last_exc: Exception | None = None
-    html = ""
-    for attempt in range(RETRIES + 1):
-        page = playwright.new_page()
-        try:
-            page.set_default_timeout(REQUEST_TIMEOUT * 1000)
-            client.wait(url)
-            page.goto(url, wait_until="domcontentloaded", timeout=REQUEST_TIMEOUT * 1000)
-            page.wait_for_timeout(2500)
-            html = page.content()
-            break
-        except Exception as exc:  # noqa: BLE001 - retry once, then report and skip
-            last_exc = exc
-            if attempt < RETRIES:
-                time.sleep(2)
-        finally:
-            page.close()
-    if not html:
-        raise FetchError(url, f"playwright failed: {last_exc}")
-
-    soup = soup_of(html)
-    selector = "article" if soup.select_one("article") else None
-    return {
-        "intro": extract_intro_block(soup, selector, limit=INTRO_LIMIT, max_paragraphs=4),
-        "summary": extract_summary(soup, selector),
-        "outline": extract_headings(soup, selector),
-    }
-
-
-def _http_detail(
-    row: dict[str, Any],
-    source: dict[str, Any],
-    client: PoliteClient,
-) -> dict[str, Any]:
-    candidate = {
-        "id": row.get("id"),
-        "url": row["url"],
-        "title": row.get("title", ""),
-        "intro": "",
-        "summary": "",
-        "outline": [],
-    }
-    enrich_candidate(
-        candidate,
-        source,
-        client,
-        force_intro=True,
-        retries=RETRIES,
-        intro_limit=INTRO_LIMIT,
-        intro_paragraphs=4,
-    )
-    if candidate.get("_detail_error"):
-        raise FetchError(row["url"], str(candidate["_detail_error"]))
-    return {
-        "intro": candidate.get("intro") or "",
-        "summary": candidate.get("summary") or "",
-        "outline": candidate.get("outline") or [],
-    }
-
-
 def fetch_detail(
     row: dict[str, Any],
     source: dict[str, Any],
     client: PoliteClient,
     playwright: PlaywrightSession | None,
 ) -> dict[str, Any]:
-    adapter = source.get("adapter")
-    if adapter == "juejin" or _host(row["url"]) == "juejin.cn":
+    url = row["url"]
+    if source.get("adapter") == "juejin" or _host(url) == "juejin.cn":
         if playwright is None:
             raise RuntimeError("playwright session unavailable")
-        return _juejin_detail(row["url"], client, playwright)
-    return _http_detail(row, source, client)
+        detail = site_fetch_detail(
+            url,
+            client,
+            JUEJIN_SITE,
+            retries=RETRIES,
+            intro_limit=INTRO_LIMIT,
+            intro_paragraphs=4,
+            playwright_session=playwright,
+            page_timeout_ms=REQUEST_TIMEOUT * 1000,
+        )
+    else:
+        profile = profile_for_source(source, url)
+        detail = site_fetch_detail(
+            url,
+            client,
+            profile,
+            selector=None if profile else source.get("content_selector"),
+            retries=RETRIES,
+            intro_limit=INTRO_LIMIT,
+            intro_paragraphs=4,
+        )
+    return {
+        "intro": detail.get("intro") or "",
+        "summary": detail.get("summary") or "",
+        "outline": detail.get("outline") or [],
+    }
 
 
 def apply_detail(row: dict[str, Any], detail: dict[str, Any]) -> list[str]:
