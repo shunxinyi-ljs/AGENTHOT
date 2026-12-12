@@ -79,9 +79,15 @@ jobs:
       - name: Sync build to docs
         if: steps.result.outputs.changed == 'true'
         run: |
+          if [ -f docs/optimization-plan.md ]; then
+            cp docs/optimization-plan.md /tmp/optimization-plan.md
+          fi
           rm -rf docs
           mkdir -p docs
           cp -a web/dist/. docs/
+          if [ -f /tmp/optimization-plan.md ]; then
+            cp /tmp/optimization-plan.md docs/optimization-plan.md
+          fi
 
       - name: Commit and push
         id: commit

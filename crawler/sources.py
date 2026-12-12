@@ -20,7 +20,6 @@ from .extract import (
     extract_summary,
     first_paragraph_from_content,
     intro_from_tencent,
-    headings_from_markdown,
     headings_from_tencent_content,
     page_title,
     parse_rss,

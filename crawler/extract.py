@@ -18,13 +18,6 @@ def soup_of(html: str) -> BeautifulSoup:
     return BeautifulSoup(html or "", "lxml")
 
 
-def select_text(node, selector: str) -> str:
-    if not selector:
-        return ""
-    found = node.select_one(selector)
-    return clean_text(found.get_text(" ", strip=True)) if found else ""
-
-
 def meta_content(soup: BeautifulSoup, *names: str) -> str:
     for name in names:
         tag = soup.find("meta", attrs={"property": name}) or soup.find("meta", attrs={"name": name})

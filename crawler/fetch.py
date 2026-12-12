@@ -11,8 +11,6 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
-from .util import clean_text
-
 log = logging.getLogger("agentbot.fetch")
 
 
@@ -280,7 +278,3 @@ class PlaywrightSession:
         finally:
             if self._pw:
                 self._pw.stop()
-
-
-def quiet_html(text: str, limit: int = 120) -> str:
-    return clean_text(text)[:limit]

@@ -61,10 +61,6 @@ def title_key(value: str | None) -> str:
     return re.sub(r"[\s\W_]+", "", text, flags=re.UNICODE)
 
 
-def strip_html(value: str | None) -> str:
-    return clean_text(value)
-
-
 def truncate(text: str, length: int = 180) -> str:
     text = clean_text(text)
     if len(text) <= length:
