@@ -1,23 +1,48 @@
 {
-  "version": 2,
-  "generated_at": "2026-12-12T16:20:00+08:00",
-  "source": "llm-only",
-  "note": "唯一标签表：LLM 只能输出表内标签；失败文章标 pending，不再用关键词规则打标。标签上限 15，同簇≥3篇才会增补。",
+  "version": 3,
+  "generated_at": "2026-12-13T01:30:00+08:00",
+  "source": "llm-only+overrides",
+  "note": "唯一标签表：种子 10 个领域标签；LLM 只能输出表内标签，失败文章标 pending；config/tag-overrides.json 优先级最高。标签上限 15，同一语义簇≥3篇且总数<15 时才允许增补 1 个 2-8 字标签。",
   "topics": [
     {
-      "id": "agent-architecture",
-      "name": "Agent 架构与协同",
-      "description": "Agent 框架、规划/反思、工作流编排、多智能体协作、人机协同与任务分解。"
+      "id": "data-agent",
+      "name": "data-agent",
+      "description": "取数、数据分析、BI、Text2SQL、Ontology/本体、数据智能与 DataAgent，包括数据研发/数仓场景中的 Agent 与 AI Coding 实践。"
     },
     {
-      "id": "context-memory",
-      "name": "上下文与 RAG",
+      "id": "coding-agent",
+      "name": "coding-agent",
+      "description": "代码生成、AI 编程助手、Claude Code/Cursor、代码审查、测试生成与研发流程重构。"
+    },
+    {
+      "id": "infra",
+      "name": "infra",
+      "description": "数据平台、数据库、存储、湖仓、向量数据库、云原生、推理与 Agent 运行基础设施。"
+    },
+    {
+      "id": "agent-eval",
+      "name": "agent评测",
+      "description": "Agent/模型评测、Benchmark、可观测性、质量门禁、幻觉与安全治理。"
+    },
+    {
+      "id": "rag-memory",
+      "name": "RAG与记忆",
       "description": "检索增强生成、知识库、向量检索、上下文工程、长期记忆与语义表征。"
     },
     {
       "id": "tool-mcp",
-      "name": "工具调用与 MCP",
+      "name": "工具调用与MCP",
       "description": "函数调用、工具使用、MCP 协议、插件/技能体系、沙箱与执行环境。"
+    },
+    {
+      "id": "multi-agent",
+      "name": "多智能体",
+      "description": "多 Agent 协作、任务分解、规划/反思、工作流编排与人机协同。"
+    },
+    {
+      "id": "product",
+      "name": "产品与落地",
+      "description": "企业级落地、行业案例、产品化、组织协作、商业化与工程方法论。"
     },
     {
       "id": "model-reasoning",
@@ -25,34 +50,9 @@
       "description": "基础模型、推理能力、后训练/微调、模型路由、推理优化与成本控制。"
     },
     {
-      "id": "ai-coding",
-      "name": "AI Coding 与研发效能",
-      "description": "代码生成、AI 编程助手、Claude Code/Cursor、代码审查、测试生成与研发流程重构。"
-    },
-    {
-      "id": "search-reco",
-      "name": "搜索推荐与业务智能",
-      "description": "搜索、推荐、排序、广告与业务数据智能中的模型/Agent 应用。"
-    },
-    {
-      "id": "data-infra",
-      "name": "数据与基础设施",
-      "description": "数据平台、数据库、存储、湖仓、向量数据库、云原生与推理基础设施。"
-    },
-    {
-      "id": "eval-safety",
-      "name": "评测与安全",
-      "description": "Agent/模型评测、Benchmark、可观测性、安全对齐、幻觉治理与红队。"
-    },
-    {
       "id": "multimodal-embodied",
-      "name": "多模态与具身智能",
+      "name": "多模态与具身",
       "description": "视觉、语音、视频、图像生成、多模态理解以及机器人与具身智能。"
-    },
-    {
-      "id": "industry-practice",
-      "name": "落地与行业实践",
-      "description": "企业级落地、行业案例、产品化、组织协作、商业化与工程方法论。"
     }
   ]
 }

@@ -19,7 +19,8 @@
       "限时", "秒杀", "大促", "免费试用", "薅羊毛", "渠道", "代理加盟"
     ],
     "exclude_title_patterns": [
-      "招聘", "岗位", "会议预告", "直播预告", "活动报名", "获奖", "榜单揭晓"
+      "招聘", "岗位", "招募", "校招", "秋招", "春招", "实习", "评选结果",
+      "会议预告", "直播预告", "活动报名", "获奖", "榜单揭晓"
     ]
   },
   "official_accounts": {
@@ -39,6 +40,13 @@
     {"id": "aliyun", "name": "阿里", "color": "#ff6a00"},
     {"id": "bytedance", "name": "字节", "color": "#325ab4"},
     {"id": "bilibili", "name": "哔哩哔哩", "color": "#fb7299"},
+    {"id": "kuaishou", "name": "快手", "color": "#ff5a1f"},
+    {"id": "xiaohongshu", "name": "小红书", "color": "#ff2442"},
+    {"id": "ctrip", "name": "携程", "color": "#2577e3"},
+    {"id": "didi", "name": "滴滴", "color": "#ff7a00"},
+    {"id": "jd", "name": "京东", "color": "#e1251b"},
+    {"id": "netease", "name": "网易", "color": "#d0021b"},
+    {"id": "baidu", "name": "百度", "color": "#2932e1"},
     {"id": "infoq", "name": "InfoQ", "color": "#c0392b"}
   ],
   "sources": [
@@ -219,6 +227,175 @@
       "rss": "https://wechat2rss.xlab.app/feed/16a4ec12a83a52e1f6e941bce030a4d64ee26c47.xml",
       "max_pages": 1,
       "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "juejin_kuaishou",
+      "company": "快手",
+      "name": "快手技术（掘金）",
+      "account": "快手技术",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "3736571181793721",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口，匿名可读；只取列表标题/摘要/时间/链接。"
+    },
+    {
+      "id": "juejin_xiaohongshu",
+      "company": "小红书",
+      "name": "小红书技术REDtech（掘金）",
+      "account": "小红书技术REDtech",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "899824537578279",
+      "max_pages": 1,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；账号最新文章 2024-07，近一年窗口预计 0 条。"
+    },
+    {
+      "id": "juejin_ctrip",
+      "company": "携程",
+      "name": "携程技术（掘金）",
+      "account": "携程技术",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "149189310818861",
+      "max_pages": 1,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；账号最新文章 2023-12，近一年窗口预计 0 条。"
+    },
+    {
+      "id": "juejin_didi",
+      "company": "滴滴",
+      "name": "滴滴前端技术（掘金）",
+      "account": "滴滴前端技术",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "4195392101298510",
+      "max_pages": 1,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；账号最新文章 2025-01，近一年窗口预计 0 条。"
+    },
+    {
+      "id": "juejin_jd_cloud",
+      "company": "京东",
+      "name": "京东云开发者（掘金）",
+      "account": "京东云开发者",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "2634854380340008",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-12 仍有更新。"
+    },
+    {
+      "id": "juejin_jd_retail",
+      "company": "京东",
+      "name": "京东零售技术（掘金）",
+      "account": "京东零售技术",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "4233576972293643",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-03 仍有更新。"
+    },
+    {
+      "id": "juejin_netease_yunxin",
+      "company": "网易",
+      "name": "网易智企云信（掘金）",
+      "account": "网易智企云信",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "571401776924248",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-12 仍有更新。"
+    },
+    {
+      "id": "juejin_netease_fuxi",
+      "company": "网易",
+      "name": "网易伏羲（掘金）",
+      "account": "网易伏羲",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "783274750259582",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-02 仍有更新。"
+    },
+    {
+      "id": "juejin_baidu",
+      "company": "百度",
+      "name": "百度Geek说（掘金）",
+      "account": "百度Geek说",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "4186596000416094",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-12 仍有更新。"
+    },
+    {
+      "id": "juejin_ant_research",
+      "company": "蚂蚁",
+      "name": "蚂蚁技术研究院（掘金）",
+      "account": "蚂蚁技术研究院",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "3134036859948472",
+      "max_pages": 1,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；账号最新文章 2024-06，近一年窗口预计 0 条。"
+    },
+    {
+      "id": "juejin_alipay",
+      "company": "蚂蚁",
+      "name": "支付宝体验科技（掘金）",
+      "account": "支付宝体验科技",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "2629687543097592",
+      "max_pages": 1,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-05 仍有更新。"
+    },
+    {
+      "id": "juejin_bytedance",
+      "company": "字节",
+      "name": "字节跳动技术团队（掘金）",
+      "account": "字节跳动技术团队",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "1838039172387262",
+      "max_pages": 1,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；账号最新文章 2025-07，近一年窗口预计 0 条。"
+    },
+    {
+      "id": "juejin_bilibili",
+      "company": "哔哩哔哩",
+      "name": "哔哩哔哩技术（掘金）",
+      "account": "哔哩哔哩技术",
+      "adapter": "juejin",
+      "enabled": true,
+      "api": "https://api.juejin.cn/content_api/v1/article/query_list",
+      "user_id": "3030701626893405",
+      "max_pages": 2,
+      "page_size": 20,
+      "notes": "api.juejin.cn 公开接口；2026-10 仍有更新。"
     }
   ],
   "disabled_sources": [
@@ -230,7 +407,22 @@
     {"id": "jdcloud_community", "company": "京东", "name": "京东云开发者社区", "reason": "仅热门博文、无日期，详情响应 15s+。"},
     {"id": "netease_sf_blog", "company": "网易", "name": "网易数帆社区", "reason": "最新 2021 年，已停更。"},
     {"id": "didi_official_blog", "company": "滴滴", "name": "滴滴官网博客", "reason": "企业新闻而非技术博客，最新 2021。"},
-    {"id": "csdn_juejin_zhihu", "company": "淘系/快手/小红书/携程/滴滴", "name": "CSDN / 掘金 / 知乎", "reason": "海外 IP 返回 521/挑战页/403，无法匿名抓取。"},
+    {"id": "csdn_zhihu", "company": "多公司", "name": "CSDN 企业号 / 知乎机构号", "reason": "2026-12-13 实测：blog.csdn.net/meituantech 与 jdcloud 均 521；知乎首页 302 到登录页，机构号匿名不可读。"},
     {"id": "sogou_wechat", "company": "微信生态", "name": "搜狗微信", "reason": "返回 200 空 body，无法作为索引。"}
+  ],
+  "skipped_sources": [
+    {"company": "快手", "entry": "官网技术博客 / AI 站", "url": "https://tech.kuaishou.com/", "status": "skipped", "reason": "2026-12-13 实测域名解析/连接失败；ai.kuaishou.com 连接被重置，无可匿名读取的文章列表。", "estimate": "0；已用掘金「快手技术」账号替代"},
+    {"company": "小红书", "entry": "官网技术博客", "url": "https://tech.xiaohongshu.com/", "status": "skipped", "reason": "域名解析/连接失败。", "estimate": "0；已接入掘金「小红书技术REDtech」"},
+    {"company": "携程", "entry": "官网技术博客", "url": "https://tech.ctrip.com/", "status": "skipped", "reason": "域名解析/连接失败。", "estimate": "0；已接入掘金「携程技术」（最新 2023-12）"},
+    {"company": "滴滴", "entry": "官网技术博客", "url": "https://tech.didiglobal.com/", "status": "skipped", "reason": "域名解析/连接失败。", "estimate": "0；已接入掘金「滴滴前端技术」（最新 2025-01）"},
+    {"company": "京东", "entry": "官网技术博客", "url": "https://tech.jd.com/", "status": "skipped", "reason": "实测 302 到 jd.com/error2.aspx「页面不存在」。", "estimate": "0；已接入掘金「京东云开发者」「京东零售技术」"},
+    {"company": "网易", "entry": "官网技术博客", "url": "https://tech.163.com/", "status": "skipped", "reason": "200，但为网易科技媒体频道，不是技术团队文章列表。", "estimate": "0；已接入掘金「网易智企云信」「网易伏羲」"},
+    {"company": "百度", "entry": "官网技术博客", "url": "https://developer.baidu.com/", "status": "skipped", "reason": "200 门户页，无按时间排序的文章列表/日期。", "estimate": "0；已接入掘金「百度Geek说」"},
+    {"company": "蚂蚁", "entry": "官网技术博客", "url": "https://tech.antgroup.com/", "status": "skipped", "reason": "域名解析/连接失败。", "estimate": "0；已有 Ling 博客，并接入掘金「蚂蚁技术研究院」「支付宝体验科技」"},
+    {"company": "字节", "entry": "官网技术博客", "url": "https://tech.bytedance.net/", "status": "skipped", "reason": "实测连接超时（8s ConnectTimeout）。", "estimate": "0；已有微信源，并接入掘金「字节跳动技术团队」"},
+    {"company": "哔哩哔哩", "entry": "官网技术博客", "url": "https://tech.bilibili.com/", "status": "skipped", "reason": "域名解析/连接失败。", "estimate": "0；已有微信源，并接入掘金「哔哩哔哩技术」"},
+    {"company": "多公司", "entry": "知乎机构号 / 专栏", "url": "https://www.zhihu.com/", "status": "skipped", "reason": "匿名访问 302 到 /signin，机构号与专栏不可读。", "estimate": "0"},
+    {"company": "多公司", "entry": "CSDN 企业号", "url": "https://blog.csdn.net/", "status": "skipped", "reason": "实测 blog.csdn.net/meituantech、/jdcloud 均返回 521，匿名不可用。", "estimate": "0"},
+    {"company": "多公司", "entry": "51CTO 企业号", "url": "https://blog.51cto.com/", "status": "skipped", "reason": "实测 blog.51cto.com 返回 567（反爬挑战页）；主站 200 但为企业门户。", "estimate": "0"}
   ]
 }

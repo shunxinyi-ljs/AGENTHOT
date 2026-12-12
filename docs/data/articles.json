@@ -10,7 +10,8 @@
     "summary": "介绍生产 Agent 与设计、性能专家协作的多智能体架构，探讨 Agent、工具与设计师的职责、人工接管边界，并从质量、修正成本和周期评估系统价值。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。"
   },
   {
     "id": "7a650622ecbc9459",
@@ -23,7 +24,8 @@
     "summary": "以 QoderWake 为载体，介绍以 Router、Task Coordinator、Worker 三层分工拆开语义理解与确定性调度的路由机制，分层沉淀、按作用域隔离的上下文与记忆管理，以及专家求助、主动响应、权限约束与多任务协同方案。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。"
   },
   {
     "id": "688ba7fa89ddd525",
@@ -68,7 +70,8 @@
     "summary": "基于腾讯云 CubeSandbox 支撑云函数与元宝等 Agent 业务的生产实践分享经验。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。"
   },
   {
     "id": "bdd3d63a1b2d78d1",
@@ -106,7 +109,8 @@
     "summary": "",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "过去两年，我们见过太多企业 AI 项目的相似剧本：业务侧拿着长长的需求清单找到技术团队，排期、开发、联调、反复修改，等 Agent 好不容易上线，业务场景已经发生变化，最终沦为一次性的演示 Demo。"
   },
   {
     "id": "c4fe31663ca4907b",
@@ -119,7 +123,8 @@
     "summary": "货拉拉分享其自研 Agent 平台 HClaw 从轻量级飞书助理到企业级通用平台的演进路径与关键取舍。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。"
   },
   {
     "id": "03f22e2620cb2204",
@@ -132,7 +137,8 @@
     "summary": "DoorDash 将检索与推理解耦，让大模型搜索成本降低 98%。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "DoorDash 将其 大语言模型（LLM）查询理解系统的搜索服务成本 降低了 98% 以上，同时在生产工作负载上保持了相当的准确率。为此，DoorDash 推出了一款兼容 MCP 的网关 Decoupled Search Grounding（DSG，解耦式搜索增强），将证据检索与模型推理分开，让应用无须更换底层模型就能切换搜索服务商。"
   },
   {
     "id": "3166773266530b28",
@@ -201,7 +207,8 @@
     "summary": "聚焦一条规格驱动的流水线如何让 Agent 从需求自主跑到可验收交付，并在迭代中持续演进。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。"
   },
   {
     "id": "3fa756ac66618d23",
@@ -313,7 +320,8 @@
     "summary": "将 AI 生图推向一站式精确设计",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 生图只要 5 秒钟，可甲方说“把商品往左挪两厘米，物体上文字换个字体”，头疼才刚刚开始。"
   },
   {
     "id": "7e64eac1ffa15e78",
@@ -406,6 +414,25 @@
     "tag_status": "pending"
   },
   {
+    "id": "5ea13b4c843d9921",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "30秒视频一次生成！京东云JoyMaaS上线MAGI-2",
+    "url": "https://juejin.cn/post/7717555238781616155",
+    "published_at": "2026-12-10T20:02:45+08:00",
+    "intro": "近日，新一代视频生成模型MAGI-2正式发布。京东云JoyMaaS模型服务平台已第一时间完成模型接入并开放服务，企业用户和开发者可通过统一平台快速调用MAGI-2的视频生成、原生音频生成与局部编辑能力",
+    "outline": [],
+    "summary": "近日，新一代视频生成模型MAGI-2正式发布。京东云JoyMaaS模型服务平台已第一时间完成模型接入并开放服务，企业用户和开发者可通过统一平台快速调用MAGI-2的视频生成、原生音频生成与局部编辑能力",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "a41c333c7edcffbe",
     "company": "阿里",
     "source": "阿里技术（wechat2rss）",
@@ -453,6 +480,25 @@
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "32a8de58440dbb12",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "掌心玩偶的AI工程：端云协同与RAG落地",
+    "url": "https://juejin.cn/post/7717232469171699754",
+    "published_at": "2026-12-10T14:50:29+08:00",
+    "intro": "星宝是中国航展AI文创吉祥物：掌心熊猫挂件能语音聊航空航天，借RAG懂展品与科普，记得你的偏好，定制音色、智能打断与内容安全护栏让交流自然又可控，把纪念品变成可延续的体验。",
+    "outline": [],
+    "summary": "星宝是中国航展AI文创吉祥物：掌心熊猫挂件能语音聊航空航天，借RAG懂展品与科普，记得你的偏好，定制音色、智能打断与内容安全护栏让交流自然又可控，把纪念品变成可延续的体验。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "759b93aaaacb8e2b",
@@ -626,9 +672,14 @@
       "六、注释"
     ],
     "summary": "本文分享美团在服务零售搜索运营 Agent 中引入本体（Ontology）的探索与实践：通过实体、关系与指标口径建模，让 Agent 理解业务数据，能够自主完成取数、异动诊断、归因分析等任务；同时搭建面向长程任务的分层评测体系，以评测驱动本体持续优化。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
+    "intro": "搜索运营是通过「识别机会 → 制定策略 → 闭环落地」实现搜索流量增长与转化的系统性工作 。在服务零售业务中，搜索是主要的流量来源，搜索运营横跨匹配优化、热点承接、供给牵引、体验优化四大运营场景，闭环动作是否精准，几乎完全取决于对搜索数据的理解和反应速度。过去，从盯盘取数、异动分析到配置干预、效果回收，每个环节都要找人提需：日百万级长尾词只能盯百级 Top 词，异动分析靠手写 SQL、响应时效以周计，干预动作横跨多个职能、耗时数天。"
   },
   {
     "id": "0b41e87c7d652276",
@@ -660,7 +711,8 @@
     "summary": "很多人用 Playwright MCP 的方式是：装上，连上 Claude Code 或 Copilot，让 Agent 去点。能跑，就不再追问。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "很多人用 Playwright MCP 的方式是：装上，连上 Claude Code 或 Copilot，让 Agent 去点。能跑，就不再追问。"
   },
   {
     "id": "a60fc42e4d96175a",
@@ -685,7 +737,8 @@
     "summary": "能否区分传输认证、授权 Scope、Client/Server 信任、能力暴露、工具执行、结果回填和可观测性各层责任",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "题目分类 - 方向：Agent 架构 / MCP 安全与权限治理 - 题号：18"
   },
   {
     "id": "46c11b7a99b70aff",
@@ -752,6 +805,82 @@
     "collected_at": "2026-12-13T01:27:56+08:00"
   },
   {
+    "id": "3889231932a9d239",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "浏览内核 M142 升级的 AI 提效实践",
+    "url": "https://juejin.cn/post/7717174690699051018",
+    "published_at": "2026-12-09T17:35:21+08:00",
+    "intro": "导读 浏览内核从 M97 升到 M142，跨 45 个大版本，官方代码改动数千万行。这次交付的需求比上次多约 2 成，浏览内核投入人力约为上次的一半，周期仍是约 3.5 个月。本文记录我们怎样把功能移",
+    "outline": [],
+    "summary": "导读 浏览内核从 M97 升到 M142，跨 45 个大版本，官方代码改动数千万行。这次交付的需求比上次多约 2 成，浏览内核投入人力约为上次的一半，周期仍是约 3.5 个月。本文记录我们怎样把功能移",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "1ad27a48941ea375",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI评测局03（下）|模型都是优等生但评测挖出3分差在哪",
+    "url": "https://juejin.cn/post/7716914871889215507",
+    "published_at": "2026-12-09T16:01:23+08:00",
+    "intro": "上篇我们拆了一次 LLM 评测怎么跑：先定决策类型，再设计指标、样例和判分，按任务分派执行引擎，最后从分项下钻到原始回答。方法讲完了，真正检验它的是业务场景。",
+    "outline": [],
+    "summary": "上篇我们拆了一次 LLM 评测怎么跑：先定决策类型，再设计指标、样例和判分，按任务分派执行引擎，最后从分项下钻到原始回答。方法讲完了，真正检验它的是业务场景。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "773a8420737df805",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI评测局03（上）|看 NETestMatrix一次LLM评测怎么跑完",
+    "url": "https://juejin.cn/post/7716968846859075627",
+    "published_at": "2026-12-09T15:55:22+08:00",
+    "intro": "大模型的迭代节奏越来越快：新版本隔三差五出现，推理更强、上下文更长、价格也更低。可选模型变多，选择反而更难。 公开榜单能帮团队筛出候选，但决定一个模型能不能真正留在业务里的，是业务评测。",
+    "outline": [],
+    "summary": "大模型的迭代节奏越来越快：新版本隔三差五出现，推理更强、上下文更长、价格也更低。可选模型变多，选择反而更难。 公开榜单能帮团队筛出候选，但决定一个模型能不能真正留在业务里的，是业务评测。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "d2c7992dff6e233f",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "WSDM 2027 | 京东 x 中科院：生成式推荐 CogRec 在 SID “语义地图”中的快慢推理",
+    "url": "https://juejin.cn/post/7717099018619748403",
+    "published_at": "2026-12-09T15:47:50+08:00",
+    "intro": "本文导读 语义 ID 生成式推荐中，用户偏好最终落在哪一层编码上，仍然要靠模型自己推断。为此，我们提出结构化快慢推理框架 CogRec，在 SID 的层级结构中为同层语义相近的编码建立连接。构造训练样",
+    "outline": [],
+    "summary": "本文导读 语义 ID 生成式推荐中，用户偏好最终落在哪一层编码上，仍然要靠模型自己推断。为此，我们提出结构化快慢推理框架 CogRec，在 SID 的层级结构中为同层语义相近的编码建立连接。构造训练样",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "8e2cf5735c4bee31",
     "company": "腾讯",
     "source": "腾讯技术工程（wechat2rss）",
@@ -799,7 +928,8 @@
     "summary": "Anthropic 公开了一篇重量级工程复盘，把自家最核心的 Messages API 从 Python 全面迁往 Rust 的全过程拆了个底朝天。账面数据足够震撼：单请求 CPU 开销压低约 70%，内存占用降幅超过 80%，Claude Code 客户侧中位首字延迟（TTFT）缩短约 20%。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "Anthropic 公开了一篇重量级工程复盘，把自家最核心的 Messages API 从 Python 全面迁往 Rust 的全过程拆了个底朝天。账面数据足够震撼：单请求 CPU 开销压低约 70%，内存占用降幅超过 80%，Claude Code 客户侧中位首字延迟（TTFT）缩短约 20%。整个切换在 2026 年 9 月平滑落地，线上零停机，Python 侧的新模型接入与业务需求一天也没停过。"
   },
   {
     "id": "2b2d8ec96e339cef",
@@ -905,6 +1035,44 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "1b057d29cc3f05e4",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI 评测系列 02｜判交付，也判过程：Agent 评测的六层契约与双引擎",
+    "url": "https://juejin.cn/post/7716654737869324351",
+    "published_at": "2026-12-08T16:24:18+08:00",
+    "intro": "AI评测系列 本文是 NETestMatrix 评测系列的第二篇，聚焦 Agent 评测体系的设计与实践，介绍我们如何将业务验收要求转化为可执行契约，在边缘节点就地采集证据......",
+    "outline": [],
+    "summary": "AI评测系列 本文是 NETestMatrix 评测系列的第二篇，聚焦 Agent 评测体系的设计与实践，介绍我们如何将业务验收要求转化为可执行契约，在边缘节点就地采集证据......",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "f7aa4710a33edc68",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "鸿蒙破亿背后：SDK适配攻坚与端侧创新实践",
+    "url": "https://juejin.cn/post/7716735562832674879",
+    "published_at": "2026-12-08T16:22:26+08:00",
+    "intro": "近日，鸿蒙正式迎来设备规模突破亿级的行业里程碑。这是一条持续向上的用户增长曲线，但曲线的背后，还站着一群很少被普通用户看见的人——SDK 合作伙伴。",
+    "outline": [],
+    "summary": "近日，鸿蒙正式迎来设备规模突破亿级的行业里程碑。这是一条持续向上的用户增长曲线，但曲线的背后，还站着一群很少被普通用户看见的人——SDK 合作伙伴。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "7aec15b96321d864",
     "company": "阿里",
     "source": "阿里巴巴中间件（wechat2rss）",
@@ -916,6 +1084,25 @@
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "ea93d8c0def25206",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "面向 AI 可消费性的 Query-aware Highlight 摘要技术实践",
+    "url": "https://juejin.cn/post/7716720046025932851",
+    "published_at": "2026-12-08T11:43:11+08:00",
+    "intro": "随着大模型能力的快速提升，Agent 已经开始替人完成查资料、做分析、写代码等各类工作，搜索 API 也随之成为 Agent 获取外部信息的主要入口。与人不同，Agent 会把搜索返回的每一个",
+    "outline": [],
+    "summary": "随着大模型能力的快速提升，Agent 已经开始替人完成查资料、做分析、写代码等各类工作，搜索 API 也随之成为 Agent 获取外部信息的主要入口。与人不同，Agent 会把搜索返回的每一个",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "176bf7b625305337",
@@ -1033,6 +1220,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "8cf28a9030c58b2f",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "一键调用！JoyMaaS首批接入MiniMax M4",
+    "url": "https://juejin.cn/post/7715284568966185010",
+    "published_at": "2026-12-04T16:42:50+08:00",
+    "intro": "MiniMax M4正式发布，京东云JoyMaaS已完成接入并同步开放服务。作为拥有2.74万亿参数、单Token激活660亿参数、支持百万Token上下文的原生多模态模型，M4在编程、专业知识、芯片",
+    "outline": [],
+    "summary": "MiniMax M4正式发布，京东云JoyMaaS已完成接入并同步开放服务。作为拥有2.74万亿参数、单Token激活660亿参数、支持百万Token上下文的原生多模态模型，M4在编程、专业知识、芯片",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "0a97d90479ba98a7",
@@ -1166,6 +1372,44 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "e91808954780431c",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "AIGC原生视频的双螺旋 Loop Engineering 实践",
+    "url": "https://juejin.cn/post/7714875689900195875",
+    "published_at": "2026-12-03T15:38:19+08:00",
+    "intro": "今年一篇 RRSI 论文里有一组消融实验：让 Agent 不受约束地递归改进自己的 Harness，它在演化用的那批题上拿到所有版本中的最高分 92.8，换一批题，平均分却从 43.6 掉到 4",
+    "outline": [],
+    "summary": "今年一篇 RRSI 论文里有一组消融实验：让 Agent 不受约束地递归改进自己的 Harness，它在演化用的那批题上拿到所有版本中的最高分 92.8，换一批题，平均分却从 43.6 掉到 4",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "4bd9c41fb3ac8f99",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "Agent八项指标怎么打分？NETestMatrix轨迹复评",
+    "url": "https://juejin.cn/post/7714627809890041910",
+    "published_at": "2026-12-03T10:50:29+08:00",
+    "intro": "本文围绕NETestMatrix，拆解大模型、Agent、知识库与记忆、ASR/TTS、多模态及Skill的评测思路：既检查答案与交付文件，也追踪工具调用、执行步骤、",
+    "outline": [],
+    "summary": "本文围绕NETestMatrix，拆解大模型、Agent、知识库与记忆、ASR/TTS、多模态及Skill的评测思路：既检查答案与交付文件，也追踪工具调用、执行步骤、",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "1cd70ebf9d8ecc9d",
     "company": "美团",
     "source": "美团技术团队",
@@ -1197,9 +1441,33 @@
       "六、总结与展望：AIDE虚拟专家生态矩阵"
     ],
     "summary": "美团 AIDE 将跨多个系统的数据研发工作组织为面向 Agent 的流程，把平台工具、开发规范与业务知识用于需求澄清、方案设计、开发、测试和上线。知识库中的语义层按业务域组织术语、指标口径、实体关系和资产映射，为 Agent 理解业务、选择资产提供依据。数据开发人员的经验经过确认后沉淀，日常反馈与评测用于更新知识和召回策略。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
+    "intro": "美团 AIDE 将跨多个系统的数据研发工作组织为面向 Agent 的流程，把平台工具、开发规范与业务知识用于需求澄清、方案设计、开发、测试和上线。知识库中的语义层按业务域组织术语、指标口径、实体关系和资产映射，为 Agent 理解业务、选择资产提供依据。数据开发人员的经验经过确认后沉淀，日常反馈与评测用于更新知识和召回策略。任务执行中，业务判断和关键变更保留人工确认，权限、安全与运行状态由平台校验。"
+  },
+  {
+    "id": "55f6b95a89264bc2",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "一份数据，两种协议：京东云存储打通文件与对象",
+    "url": "https://juejin.cn/post/7714593032323301402",
+    "published_at": "2026-12-02T21:28:39+08:00",
+    "intro": "AI 业务对存储的要求，正在从“把数据存好”转向“让数据在各个环节之间顺畅流转”。当采集、预处理、训练、评估、推理各自使用不同的协议，存储产品之间的边界就不应该再由用户用拷贝来弥合。目前 JPFS S3 共享与生命周期管理已开放邀测，如需试用，请联系京东云客户经理。",
+    "outline": [],
+    "summary": "AI 业务对存储的要求，正在从“把数据存好”转向“让数据在各个环节之间顺畅流转”。当采集、预处理、训练、评估、推理各自使用不同的协议，存储产品之间的边界就不应该再由用户用拷贝来弥合。目前 JPFS S3 共享与生命周期管理已开放邀测，如需试用，请联系京东云客户经理。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "46c50433dc08f4f4",
@@ -1308,6 +1576,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "3193c3b4d584023e",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI真能独立干好活吗？来看 NETestMatrix 如何检查它的“交付作业”",
+    "url": "https://juejin.cn/post/7714313378639118390",
+    "published_at": "2026-12-02T11:14:51+08:00",
+    "intro": "AI应用是否变好，不能只看回答和总分。本文介绍NETestMatrix的评测原则、执行分工，以及报告追溯、榜单选型和复测方法。",
+    "outline": [],
+    "summary": "AI应用是否变好，不能只看回答和总分。本文介绍NETestMatrix的评测原则、执行分工，以及报告追溯、榜单选型和复测方法。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "ef31a488c0dac975",
     "company": "阿里",
     "source": "阿里云开发者（wechat2rss）",
@@ -1395,6 +1682,25 @@
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "7695f1fdc7cb5232",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "百亿 Tokens 之后，我学到了什么：互动引擎中的 AI 实践",
+    "url": "https://juejin.cn/post/7714031904497238067",
+    "published_at": "2026-12-01T16:12:42+08:00",
+    "intro": "《黑客与画家》里有句话：“画家学习绘画的方法主要是动手去画，黑客学习编程的方法也理应如此。 ”即使到了 vibe coding 时代，这句话依然成立。 如今写代码已经不需要自己动手了，但学习 vibe",
+    "outline": [],
+    "summary": "《黑客与画家》里有句话：“画家学习绘画的方法主要是动手去画，黑客学习编程的方法也理应如此。 ”即使到了 vibe coding 时代，这句话依然成立。 如今写代码已经不需要自己动手了，但学习 vibe",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "b1b7b2fbde8b5e7c",
@@ -1636,6 +1942,25 @@
     "tag_status": "pending"
   },
   {
+    "id": "ad6955c2192caa97",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI 越会安慰，为什么越要防止一味附和？情感陪伴智能体的四个设计要点",
+    "url": "https://juejin.cn/post/7712388294735380523",
+    "published_at": "2026-11-27T11:34:41+08:00",
+    "intro": "情感陪伴AI不能只会安慰。本文从网易小派AI的回应策略、长期记忆和安全边界出发，拆解避免盲目附和的多轮对话设计与验证思路。",
+    "outline": [],
+    "summary": "情感陪伴AI不能只会安慰。本文从网易小派AI的回应策略、长期记忆和安全边界出发，拆解避免盲目附和的多轮对话设计与验证思路。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "f60c40152d36d260",
     "company": "阿里",
     "source": "阿里云开发者（wechat2rss）",
@@ -1864,6 +2189,44 @@
     "tag_status": "pending"
   },
   {
+    "id": "bf4434fae9b35d9a",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "两轮车 AI 的“落地难题”——为什么模型越来越会聊，骑行体验却没因此提升",
+    "url": "https://juejin.cn/post/7711983801198919721",
+    "published_at": "2026-11-25T15:18:57+08:00",
+    "intro": "给两轮车接入 AI，先要解决的不是“聊什么”，而是三个更实际的问题： 风噪下能不能听清？进入隧道后还能不能控制？导航、音乐和来电会不会抢占音频？",
+    "outline": [],
+    "summary": "给两轮车接入 AI，先要解决的不是“聊什么”，而是三个更实际的问题： 风噪下能不能听清？进入隧道后还能不能控制？导航、音乐和来电会不会抢占音频？",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "eca91b79e0669c50",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "System 1 决策模型在Feed场景的应用",
+    "url": "https://juejin.cn/post/7711679772027928602",
+    "published_at": "2026-11-25T10:15:27+08:00",
+    "intro": "System 1 是心理学家丹尼尔·卡尼曼在《思考，快与慢》中提出的双过程理论里的快速直觉思维模式，又称”快思考”。它恰好映射出我们对推荐系统的期待——既快又准。 TypeSafe AI 于 2",
+    "outline": [],
+    "summary": "System 1 是心理学家丹尼尔·卡尼曼在《思考，快与慢》中提出的双过程理论里的快速直觉思维模式，又称”快思考”。它恰好映射出我们对推荐系统的期待——既快又准。 TypeSafe AI 于 2",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "aedd85d1407e4590",
     "company": "阿里",
     "source": "阿里云开发者（wechat2rss）",
@@ -1895,6 +2258,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "3840a357f23b33ec",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "聊天图片能“按意思搜”了：云信 NIM 鸿蒙 SDK 的两项升级",
+    "url": "https://juejin.cn/post/7711645777906843691",
+    "published_at": "2026-11-24T17:44:27+08:00",
+    "intro": "云信NIM鸿蒙SDK新增端侧图片语义搜索与LBS预建联。本文拆解视觉索引、组合查询、连接复用和失败回退，梳理接入验证重点。",
+    "outline": [],
+    "summary": "云信NIM鸿蒙SDK新增端侧图片语义搜索与LBS预建联。本文拆解视觉索引、组合查询、连接复用和失败回退，梳理接入验证重点。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "e17ee5b940998b4c",
@@ -1959,6 +2341,25 @@
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "1639cd88c307ed12",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI 写 IM 集成总用错 API？用云信 AI Skills 把文档接进开发流程",
+    "url": "https://juejin.cn/post/7711170252173148214",
+    "published_at": "2026-11-23T16:30:33+08:00",
+    "intro": "AI集成IM容易选错平台、混用接口。本文拆解云信AI Skills的分层路由、本地文档与接入流程，让代码生成有据可查。",
+    "outline": [],
+    "summary": "AI集成IM容易选错平台、混用接口。本文拆解云信AI Skills的分层路由、本地文档与接入流程，让代码生成有据可查。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "e8c8b52ba6b43140",
@@ -2028,6 +2429,44 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "f2a2117dcf3b3751",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "三折叠 IM 怎么适配？云信鸿蒙 UIKit 的分栏、导航与状态保留实践",
+    "url": "https://juejin.cn/post/7709852956687253546",
+    "published_at": "2026-11-20T14:20:12+08:00",
+    "intro": "三折叠适配不止增加分栏。本文拆解云信鸿蒙UIKit的窗口策略、页面状态保留、统一会话导航与区域视口，整理可复用的开发思路。",
+    "outline": [],
+    "summary": "三折叠适配不止增加分栏。本文拆解云信鸿蒙UIKit的窗口策略、页面状态保留、统一会话导航与区域视口，整理可复用的开发思路。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "4ec355bd181cbeb4",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "从代码生成到需求交付：DarkFactory 的工程实践",
+    "url": "https://juejin.cn/post/7709886629535727642",
+    "published_at": "2026-11-20T09:57:18+08:00",
+    "intro": "“用 AI 写代码”已是日常，但在复杂系统里”完成一个需求”却难得多：代码生成只是其中一步，理解需求、确定影响范围、构建测试、定位修复、验收交付，每一步都可能出问题。本文介绍了百度建设的 Dar",
+    "outline": [],
+    "summary": "“用 AI 写代码”已是日常，但在复杂系统里”完成一个需求”却难得多：代码生成只是其中一步，理解需求、确定影响范围、构建测试、定位修复、验收交付，每一步都可能出问题。本文介绍了百度建设的 Dar",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "10bddc57b93b1441",
     "company": "阿里",
     "source": "阿里技术（wechat2rss）",
@@ -2042,6 +2481,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "7f87bbc86c2f0680",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "Agent 研发工作系统：面向多需求并行端到端开发的设计与实践",
+    "url": "https://juejin.cn/post/7709725715793510415",
+    "published_at": "2026-11-19T18:32:04+08:00",
+    "intro": "“修复搜索结果重复，并在预发验证。” 以这个需求场景为例，看似只是一次代码修改，实际却有一串问题需要回答：去重发生在最终响应，还是上游候选池？原有顺序和字段是否保留？本地测试通过后，预发运行的是否正是",
+    "outline": [],
+    "summary": "“修复搜索结果重复，并在预发验证。” 以这个需求场景为例，看似只是一次代码修改，实际却有一串问题需要回答：去重发生在最终响应，还是上游候选池？原有顺序和字段是否保留？本地测试通过后，预发运行的是否正是",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "ea6d2d91211bcd15",
@@ -2065,9 +2523,13 @@
     "published_at": "2026-11-18T18:29:00+08:00",
     "outline": [],
     "summary": "这是2026年的第 83 篇文章（ 本文阅读时间：约 25 分钟 ）摘要数据团队做周报，最头疼的是对齐口径。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0
   },
   {
     "id": "1f17834e97960339",
@@ -2081,6 +2543,25 @@
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "c078254dd70b3dbe",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "再也不用做 AI 的“传话筒”了：拆解云信 SynergyHub 的 Agent 协作工作流",
+    "url": "https://juejin.cn/post/7709163180606357540",
+    "published_at": "2026-11-18T13:51:18+08:00",
+    "intro": "还在群聊和AI工具间搬运消息？本文拆解云信SynergyHub的连接器、本地Agent、云端Runner与任务审批协作流程。",
+    "outline": [],
+    "summary": "还在群聊和AI工具间搬运消息？本文拆解云信SynergyHub的连接器、本地Agent、云端Runner与任务审批协作流程。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "3f1a07cbc9c8206f",
@@ -2201,6 +2682,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "d706b68d1753ae16",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "折叠屏适配，iPhone Duo 真机已交付：网易云信 IMUIKit Swift 的实践",
+    "url": "https://juejin.cn/post/7708963653798461483",
+    "published_at": "2026-11-17T17:04:56+08:00",
+    "intro": "折叠屏适配，不只是让页面变宽。对即时通信应用来说，真正的挑战是窗口形态变化时，聊天、导航和用户状态能否保持连续。",
+    "outline": [],
+    "summary": "折叠屏适配，不只是让页面变宽。对即时通信应用来说，真正的挑战是窗口形态变化时，聊天、导航和用户状态能否保持连续。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "9c6da55871631a4a",
     "company": "小米",
     "source": "小米技术（wechat2rss）",
@@ -2244,7 +2744,8 @@
     "summary": "《Agent评测白皮书》系列关注如何将评测方法落到实际项目中。在系列第一篇《 Agent评测全览 》中，我们介绍了评测体系的整体构成，以及评测体系与 Agent 相互促进的两条迭代闭环。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "《Agent评测白皮书》系列关注如何将评测方法落到实际项目中。在系列第一篇《 Agent评测全览 》中，我们介绍了评测体系的整体构成，以及评测体系与 Agent 相互促进的两条迭代闭环。"
   },
   {
     "id": "10d881191eeb9b9a",
@@ -2289,6 +2790,63 @@
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "1df0272712f3c50e",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "网易智企 × 利尔达智能工牌：如何把一线对话变成可复用的企业资产",
+    "url": "https://juejin.cn/post/7708476073831546922",
+    "published_at": "2026-11-16T14:31:09+08:00",
+    "intro": "录音能保留现场，但录音文件不等于可复用的企业资产。利尔达智能工牌采集一线对话，网易智企帝王蟹完成转写、业务信息整理与待办生成，让沟通记录逐步成为可核对、可复用的企业资产。",
+    "outline": [],
+    "summary": "录音能保留现场，但录音文件不等于可复用的企业资产。利尔达智能工牌采集一线对话，网易智企帝王蟹完成转写、业务信息整理与待办生成，让沟通记录逐步成为可核对、可复用的企业资产。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "a8d14ebcf4cc1864",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "京东云推出全新JoyCode智能编码工具，让AI Coding从代码生成走向成果交付",
+    "url": "https://juejin.cn/post/7708572722204393507",
+    "published_at": "2026-11-16T13:35:23+08:00",
+    "intro": "今日，京东云正式发布全新升级的JoyCode智能编码工具，打造以端到端自主决策为核心的Code Agent平台。全新JoyCode结合项目背景与任务目标，通过Agent Loop持续规划、执行、验证与",
+    "outline": [],
+    "summary": "今日，京东云正式发布全新升级的JoyCode智能编码工具，打造以端到端自主决策为核心的Code Agent平台。全新JoyCode结合项目背景与任务目标，通过Agent Loop持续规划、执行、验证与",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "a8d0a7705c55656e",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "研发Loop的上下文优化与多Agent协作实践",
+    "url": "https://juejin.cn/post/7708434831432613898",
+    "published_at": "2026-11-16T11:48:44+08:00",
+    "intro": "导读 在 Workspace 上做研发时，Loop 每轮都要重装上下文，代码读写与工具结果又不断叠加，触发压缩后还会损伤任务依赖的操作规范。本文从上下文优化、Skill 结构优化、Subagent 任",
+    "outline": [],
+    "summary": "导读 在 Workspace 上做研发时，Loop 每轮都要重装上下文，代码读写与工具结果又不断叠加，触发压缩后还会损伤任务依赖的操作规范。本文从上下文优化、Skill 结构优化、Subagent 任",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "4d16c7c8d2d5309f",
@@ -2378,10 +2936,12 @@
       "按需召回：给材料，不给硬规则"
     ],
     "summary": "为 AI SQL Coding 提供精确输入",
-    "tags": [],
-    "tag_status": "pending",
-    "is_agent": null,
-    "agent_confidence": null,
+    "tags": [
+      "data-agent"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
@@ -2400,9 +2960,13 @@
       "结论: 让项目理解成为下一轮的起点"
     ],
     "summary": "From Coding to Ontology: 本体, Memory 与 Loop RSI的研发实践",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0
   },
   {
     "id": "7fcb629293c250ac",
@@ -2423,6 +2987,25 @@
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "3190119fb08abd66",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "别急着让 AI 出方案：学会追问三步走，医美咨询全跑通",
+    "url": "https://juejin.cn/post/7707472144938713124",
+    "published_at": "2026-11-13T14:51:19+08:00",
+    "intro": "医美咨询师跟着帝王蟹三步走，3分钟可交付出3小时的人工整理资料。这套流程最值得复用的，是减少来回查找，把该问、该查、该审核的事项固定下来。先把流程跑顺，再谈省了多少时间。",
+    "outline": [],
+    "summary": "医美咨询师跟着帝王蟹三步走，3分钟可交付出3小时的人工整理资料。这套流程最值得复用的，是减少来回查找，把该问、该查、该审核的事项固定下来。先把流程跑顺，再谈省了多少时间。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "b56a3bfb97d579e0",
@@ -2510,6 +3093,44 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "11c1a980ab887b56",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "双11囤Token火了：京东搜索量暴涨7倍，AI生产力成新刚需",
+    "url": "https://juejin.cn/post/7706755332182442022",
+    "published_at": "2026-11-11T20:12:17+08:00",
+    "intro": "写方案、做PPT、跑代码，AI已成为办公和创作中越来越离不开的好帮手，“囤Token”也成了今年11.11的新话题。京东消费趋势显示，自京东11.11开启以来，不少用户来平台上搜索AI服务相关商品，关",
+    "outline": [],
+    "summary": "写方案、做PPT、跑代码，AI已成为办公和创作中越来越离不开的好帮手，“囤Token”也成了今年11.11的新话题。京东消费趋势显示，自京东11.11开启以来，不少用户来平台上搜索AI服务相关商品，关",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "8645e3f62e6c68a6",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "销冠跑了，经验留下：AI Agent 如何进入医美机构的日常工作？",
+    "url": "https://juejin.cn/post/7706736843144642623",
+    "published_at": "2026-11-11T16:41:10+08:00",
+    "intro": "医美机构最怕的，可能不是招不到人，而是一个熟手离开之后，很多事情突然不会做了。 运营走了，账号还在，但选题和表达变了；咨询师换了，客户档案还在，但之前聊过什么、顾虑在哪里，接手的人并不清楚；销冠离职，",
+    "outline": [],
+    "summary": "医美机构最怕的，可能不是招不到人，而是一个熟手离开之后，很多事情突然不会做了。 运营走了，账号还在，但选题和表达变了；咨询师换了，客户档案还在，但之前聊过什么、顾虑在哪里，接手的人并不清楚；销冠离职，",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "595de39c0dd5cc21",
     "company": "阿里",
     "source": "阿里技术（wechat2rss）",
@@ -2542,6 +3163,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "cb8cc195143e2a11",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "GPT-6凌晨上线智能UI：智能UI时代的技术架构重构与应对之道",
+    "url": "https://juejin.cn/post/7706468226762653696",
+    "published_at": "2026-11-11T09:56:04+08:00",
+    "intro": "从 \"对话\" 到 \"长出来的界面\" 一、事件回顾：一个信号弹式的产品动作 2026年10月8日凌晨，OpenAI向ChatGPT全部用户推送了新一代模型GPT-6，并同步上线了Intelligent",
+    "outline": [],
+    "summary": "从 \"对话\" 到 \"长出来的界面\" 一、事件回顾：一个信号弹式的产品动作 2026年10月8日凌晨，OpenAI向ChatGPT全部用户推送了新一代模型GPT-6，并同步上线了Intelligent",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "0fbe5fd42c689909",
@@ -2643,6 +3283,25 @@
     "tag_status": "pending"
   },
   {
+    "id": "68ec13f07c5e6252",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "AI 内容核查怎么做：智能内容 AI 核查系统实践",
+    "url": "https://juejin.cn/post/7705807831229005862",
+    "published_at": "2026-11-09T15:06:39+08:00",
+    "intro": "AIGC 内容里的事实错误越来越隐蔽：前几段都对，最后一句张冠李戴；检索结果里对的错的都有，模型挑了不权威的那条。我们建设了一套内容 AI 核查系统，核心做法是把内容拆成最小的可验证主张，以权威",
+    "outline": [],
+    "summary": "AIGC 内容里的事实错误越来越隐蔽：前几段都对，最后一句张冠李戴；检索结果里对的错的都有，模型挑了不权威的那条。我们建设了一套内容 AI 核查系统，核心做法是把内容拆成最小的可验证主张，以权威",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "0ed9a82e85a1d197",
     "company": "得物",
     "source": "得物技术",
@@ -2684,7 +3343,8 @@
     "summary": "这篇文章总结了一套全栈 AI 开发方法论，核心是 Harness 思维：让 AI 模仿已有实现，而不是凭空创造——避免 AI 从零写出风格跑偏、复用率低的\"外星代码\"。 落地路径分四步：搭多仓工作区 + Codebase Indexing，让 AI 跨前后端理解代码关系；用 SDD 生成前后端两份文档、对齐接口契约；",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "全栈 SDD 开发中，最常见也最致命的错误是：让 AI 从零开始写代码。AI 模型具备\"通识能力\"，给它一个需求描述，它确实能生成可运行的代码。但问题在于，这些代码往往是\"外星代码\"： 风格不一致 （命名规范、目录结构、分层方式与项目现有代码不同）、 复用率低 （没有利用项目已有的公共组件、工具函数、请求封装）、 采纳率低 （Code Review 时后端同学看到\"外来风格\"的代码，会产生大量修改意见）。结果就是：AI 生成了代码，但 Review 成本和返工成本反而更高了。"
   },
   {
     "id": "637526f6637afc31",
@@ -2746,6 +3406,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "6483fb5f52a5ad97",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "QCon上海2026：百度 SRE Agent 规模化落地实践解读",
+    "url": "https://juejin.cn/post/7704748271336685577",
+    "published_at": "2026-11-06T16:11:07+08:00",
+    "intro": "过去一年，做出一个 Agent 其实不难：它能听懂问题、调几个工具、把一段任务跑完，有时候效果还挺惊艳。但当我们真的把 Agent 放进生产环境，关心的问题立刻就变了——它部署在哪、谁维护、配置",
+    "outline": [],
+    "summary": "过去一年，做出一个 Agent 其实不难：它能听懂问题、调几个工具、把一段任务跑完，有时候效果还挺惊艳。但当我们真的把 Agent 放进生产环境，关心的问题立刻就变了——它部署在哪、谁维护、配置",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "87fe5e85b510b786",
     "company": "阿里",
     "source": "阿里云开发者（wechat2rss）",
@@ -2759,9 +3438,32 @@
       "飞轮闭环：三条本体反馈链路"
     ],
     "summary": "当前大模型已能稳定生成语法正确的SQL，但在真实业务场景中，选表错误、字段误用与指标口径偏差仍普遍存在。其根因不在模型能力，而在于业务知识碎片化，指标口径与判定规则大量沉淀于历史生产代码和资深研发的经验判断中，缺乏结构化表达，模型无从获取。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0
+  },
+  {
+    "id": "65636dad447f0e53",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "从“会生成”到“能生产”：萤火虫 AIGC 平台的 AI Infra 实践",
+    "url": "https://juejin.cn/post/7704548631050829824",
+    "published_at": "2026-11-05T13:24:04+08:00",
+    "intro": "引言：从一次内容请求到一套生产系统 很多 AIGC 产品最初都从一个聊天窗口开始：用户输入需求，模型返回文本、图片或其他内容。但当生成结果真正进入内容生产，问题就不再是一次模型调用能否成功，而是多种能",
+    "outline": [],
+    "summary": "引言：从一次内容请求到一套生产系统 很多 AIGC 产品最初都从一个聊天窗口开始：用户输入需求，模型返回文本、图片或其他内容。但当生成结果真正进入内容生产，问题就不再是一次模型调用能否成功，而是多种能",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "4a666456486b4058",
@@ -2852,6 +3554,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "b3f3ebb169659f28",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "AI 会写代码之后，交付为什么还没变快？",
+    "url": "https://juejin.cn/post/7703494751924912162",
+    "published_at": "2026-11-03T10:38:17+08:00",
+    "intro": "当 AI 已经能替我们写代码，为什么团队整体的交付速度没有想象中那么快？ 答案不在工具里，而在工具之外——在流程、在分工、在组织结构里。 ﻿ 一、现状：AI 加速了局部，却照出了组织的摩擦 近一年，整",
+    "outline": [],
+    "summary": "当 AI 已经能替我们写代码，为什么团队整体的交付速度没有想象中那么快？ 答案不在工具里，而在工具之外——在流程、在分工、在组织结构里。 ﻿ 一、现状：AI 加速了局部，却照出了组织的摩擦 近一年，整",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "19073010c5986f3e",
     "company": "阿里",
     "source": "阿里云开发者（wechat2rss）",
@@ -2916,7 +3637,8 @@
     "summary": "美团正式发布 LongCat-2.5 ，这是一个面向长程智能体任务的原生多模态模型。模型总参数量为 1.6 万亿 ，每个 token 激活约 480 亿 参数，在 LongCat-2.0 的基础上进一步强化了原生视觉理解与智能体编程能力。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "美团正式发布 LongCat-2.5 ，这是一个面向长程智能体任务的原生多模态模型。模型总参数量为 1.6 万亿 ，每个 token 激活约 480 亿 参数，在 LongCat-2.0 的基础上进一步强化了原生视觉理解与智能体编程能力。"
   },
   {
     "id": "7ef92f66080caf80",
@@ -2980,7 +3702,46 @@
     "summary": "AI 能让代码写得更快，但在「不能出错」的分布式存储系统里，如何确保提效不变成风险？本文结合美团基础技术部在 AI 评审、问题排查和自动化开发中的真实实践，分享 AI 能帮上什么忙、容易在哪些地方犯错，以及哪些地方仍需要人来把关。比「多写代码」更重要的，是让代码和结论经得起验证。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "AI 能让代码写得更快，但在「不能出错」的分布式存储系统里，如何确保提效不变成风险？本文结合美团基础技术部在 AI 评审、问题排查和自动化开发中的真实实践，分享 AI 能帮上什么忙、容易在哪些地方犯错，以及哪些地方仍需要人来把关。比「多写代码」更重要的，是让代码和结论经得起验证。希望这些经验能为复杂系统中的 AI 应用提供参考，在享受效率提升的同时，守住质量与稳定性的底线。"
+  },
+  {
+    "id": "9e63660fac1d012c",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "好看视频鸿蒙端AI研发交付流程的建设思考与实践",
+    "url": "https://juejin.cn/post/7701519235496280074",
+    "published_at": "2026-10-28T16:06:59+08:00",
+    "intro": "鸿蒙端存量功能迁移，难就难在”输入基线不清晰”：预期行为没有文档，要从源端代码里自己找、自己界定、自己证明。本文将一次迁移拆成”迁什么、怎么迁、怎么证明迁得对、怎么持续迁移”四个问题，据此提炼出",
+    "outline": [],
+    "summary": "鸿蒙端存量功能迁移，难就难在”输入基线不清晰”：预期行为没有文档，要从源端代码里自己找、自己界定、自己证明。本文将一次迁移拆成”迁什么、怎么迁、怎么证明迁得对、怎么持续迁移”四个问题，据此提炼出",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "0f0972a66de005d5",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "OxygenData-Vibe搭建：用 AI Coding重新定义数据看板搭建",
+    "url": "https://juejin.cn/post/7701510609426350106",
+    "published_at": "2026-10-28T14:19:57+08:00",
+    "intro": "前言：让数据看板开发变得像对话一样简单 ﻿ ﻿﻿ 长期以来，数据看板开发主要有两种方式：一种是使用标准化 BI 工具，交付快、成本低，但图表样式、交互体验和功能扩展都受限于 BI 本身的能力；另一种是",
+    "outline": [],
+    "summary": "前言：让数据看板开发变得像对话一样简单 ﻿ ﻿﻿ 长期以来，数据看板开发主要有两种方式：一种是使用标准化 BI 工具，交付快、成本低，但图表样式、交互体验和功能扩展都受限于 BI 本身的能力；另一种是",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "29344c7f0140ea43",
@@ -3067,6 +3828,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "4b61364851951f0d",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "当我谈数据库高可用时我谈些什么",
+    "url": "https://juejin.cn/post/7699108939838521382",
+    "published_at": "2026-10-22T15:32:23+08:00",
+    "intro": "引言:为什么要做数据库高可用。 数据库是有状态的服务，它站在应用链路的最末端，却决定了整条链路能不能\"落袋为安\"。缓存挂了可以回源，网关挂了可以切流量，但数据库挂了——写入丢、读取错、主从乱，这些问题",
+    "outline": [],
+    "summary": "引言:为什么要做数据库高可用。 数据库是有状态的服务，它站在应用链路的最末端，却决定了整条链路能不能\"落袋为安\"。缓存挂了可以回源，网关挂了可以切流量，但数据库挂了——写入丢、读取错、主从乱，这些问题",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "3fb6826c85351d36",
     "company": "美团",
     "source": "美团技术团队",
@@ -3110,6 +3890,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "ac03d05dddd68a7f",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "我们放弃了\"全自动生成代码\" —— 网盘 Coding Agent 落地与迭代实录",
+    "url": "https://juejin.cn/post/7698633520738238479",
+    "published_at": "2026-10-20T15:02:17+08:00",
+    "intro": "导读 “全自动最大的风险，不是它会犯错，而是它错了还在自信地往前跑。”网盘团队在把 Coding Agent 接入真实研发链路后，彻底想明白了这句话：流程能从头跑到尾，不代表跑出来的东西是对的。本文作",
+    "outline": [],
+    "summary": "导读 “全自动最大的风险，不是它会犯错，而是它错了还在自信地往前跑。”网盘团队在把 Coding Agent 接入真实研发链路后，彻底想明白了这句话：流程能从头跑到尾，不代表跑出来的东西是对的。本文作",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "2f7c289d6dfa4e92",
     "company": "哔哩哔哩",
     "source": "哔哩哔哩技术（wechat2rss）",
@@ -3121,6 +3920,25 @@
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "98455599fa9beb2f",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "ScoAI：面向供应链的运筹原生决策智能",
+    "url": "https://juejin.cn/post/7698269589705687103",
+    "published_at": "2026-10-20T09:50:36+08:00",
+    "intro": "本文导读 供应链库存管理需要在需求与供给均存在不确定性的条件下，对补货数量、库存配置和执行时点作出决策。基础模型与智能体已可用于需求估计、供应商信息解析和候选计划生成，但模型输出并不等同于业务决策。只",
+    "outline": [],
+    "summary": "本文导读 供应链库存管理需要在需求与供给均存在不确定性的条件下，对补货数量、库存配置和执行时点作出决策。基础模型与智能体已可用于需求估计、供应商信息解析和候选计划生成，但模型输出并不等同于业务决策。只",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "ff0fcbe062c70c03",
@@ -3225,7 +4043,8 @@
     "summary": "搜索和推荐场景中想要使用语言模型提高在线效果，往往面临着在线极低延迟的约束，现有通用大模型推理引擎并非在这一延迟约束下设计，因此本文从「具有确定 decode 次数上界的请求」这一工作负载出发，重新设计在线执行路径：以静态 DAG 组织完整业务请求，结合 AOTInductor 编译、Packed Prefill、请求内 K/V 共享及选择性 FP8，系统性…",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "搜索和推荐场景中想要使用语言模型提高在线效果，往往面临着在线极低延迟的约束，现有通用大模型推理引擎并非在这一延迟约束下设计，因此本文从「具有确定 decode 次数上界的请求」这一工作负载出发，重新设计在线执行路径：以静态 DAG 组织完整业务请求，结合 AOTInductor 编译、Packed Prefill、请求内 K/V 共享及选择性 FP8，系统性压缩调度与计算开销。"
   },
   {
     "id": "1db3047f04335ef5",
@@ -3250,6 +4069,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "16801481811c82f7",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "大模型能上岗做销售吗？我们让 12 款国产模型交了 420 份作业",
+    "url": "https://juejin.cn/post/7695988678804406298",
+    "published_at": "2026-10-13T18:30:59+08:00",
+    "intro": "那些在各类榜单上表现出色的大模型，如果真正进入企业、接手一项具体销售工作，还能不能保持同样的表现？ 网易智企做了一次测试。 我们把** 12 款国产大模型**放进真实销售任务中，让它们完成从评估线索、",
+    "outline": [],
+    "summary": "那些在各类榜单上表现出色的大模型，如果真正进入企业、接手一项具体销售工作，还能不能保持同样的表现？ 网易智企做了一次测试。 我们把** 12 款国产大模型**放进真实销售任务中，让它们完成从评估线索、",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "8d9cda4675059ff4",
@@ -3279,6 +4117,44 @@
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "8eb077ab845e592e",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "百万奖池加持，京东Aidol创造营S2等你报名！",
+    "url": "https://juejin.cn/post/7694219528277131300",
+    "published_at": "2026-10-09T11:29:47+08:00",
+    "intro": "创意无限，创造无界 京东Aidol创造营全面升级 面向所有新锐创客、AI玩家发起发起邀约 邀您共赴一场破格创造大冒险之旅！ 4条多元赛道，百万实物奖励，千万资源扶持 只为发掘标杆AI产品 探索AI与人",
+    "outline": [],
+    "summary": "创意无限，创造无界 京东Aidol创造营全面升级 面向所有新锐创客、AI玩家发起发起邀约 邀您共赴一场破格创造大冒险之旅！ 4条多元赛道，百万实物奖励，千万资源扶持 只为发掘标杆AI产品 探索AI与人",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "6858bbce54134151",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "Agentic Harness Workflow 框架：把 AI Coding 变成工程化流程",
+    "url": "https://juejin.cn/post/7693831682719563802",
+    "published_at": "2026-10-08T11:34:06+08:00",
+    "intro": "把整段需求直接丢给 AI 写代码，结果越写越偏、中途断了还接不上？本文作者给出的答案是：别去造更聪明的 Agent，而是给 AI 编程套上一副”工程框架”。他自研的 Agentic Harnes",
+    "outline": [],
+    "summary": "把整段需求直接丢给 AI 写代码，结果越写越偏、中途断了还接不上？本文作者给出的答案是：别去造更聪明的 Agent，而是给 AI 编程套上一副”工程框架”。他自研的 Agentic Harnes",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "b92e173e54646c6b",
@@ -3347,6 +4223,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "fa962be1ed4c4ffc",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "拆解海博 AI-Native 落地保障：海博团队 AI 知识库能力建设",
+    "url": "https://juejin.cn/post/7688305723760230440",
+    "published_at": "2026-09-23T13:42:24+08:00",
+    "intro": "上期回顾：拆解海博 AI-Native 落地保障：Harness、双 Loop、知识库与技能自主迭代实践﻿ 一、背景：一个天才实习生，却无法快速理解业务全貌 当我们把大模型接入日常研发流程后，很快发现",
+    "outline": [],
+    "summary": "上期回顾：拆解海博 AI-Native 落地保障：Harness、双 Loop、知识库与技能自主迭代实践﻿ 一、背景：一个天才实习生，却无法快速理解业务全貌 当我们把大模型接入日常研发流程后，很快发现",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "227467f51cba8349",
     "company": "蚂蚁",
     "source": "蚂蚁百灵 Ling 博客",
@@ -3361,6 +4256,44 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "74361e0efa517613",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "从零构建一个生产级记忆型 AI Agent —— AgentScope 项目全景技术与学习指南",
+    "url": "https://juejin.cn/post/7688252916677230592",
+    "published_at": "2026-09-22T19:58:18+08:00",
+    "intro": "从零构建一个生产级记忆型 AI Agent —— AgentScope 项目全景技术与学习指南 目录 第一篇 项目全景：它是什么、解决什么问题、总体架构长什么样 第二篇 知识地基：AI Agent 开",
+    "outline": [],
+    "summary": "从零构建一个生产级记忆型 AI Agent —— AgentScope 项目全景技术与学习指南 目录 第一篇 项目全景：它是什么、解决什么问题、总体架构长什么样 第二篇 知识地基：AI Agent 开",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "764bdc2bbcd14c57",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "什么样的业务经验值得做成 Agent：从个人工具到组织资产",
+    "url": "https://juejin.cn/post/7687889935845785650",
+    "published_at": "2026-09-22T11:47:43+08:00",
+    "intro": "导读 团队里总有几个”被反复问的人”：指标口径、取数路径、诊断顺序……回答得越好，被问得越多。问题出在经验只能一对一交付，困在个人身上。本文结合 E-SAGE 电商 Agent 服务平台实践，给出三条",
+    "outline": [],
+    "summary": "导读 团队里总有几个”被反复问的人”：指标口径、取数路径、诊断顺序……回答得越好，被问得越多。问题出在经验只能一对一交付，困在个人身上。本文结合 E-SAGE 电商 Agent 服务平台实践，给出三条",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "c628cda7f178466a",
@@ -3396,7 +4329,46 @@
     "summary": "美团在 MTGR 基础上提出统一推荐基座大模型 MTFM，首次实现外卖多个主要业务的统一精排模型。围绕规模可扩展性、场景可延展性与架构高效性三大挑战，MTFM以异构 Tokenizer 与动态掩码实现多场景特征免对齐，通过混合注意力与 Target Scale-Up 提升模型 Scaling 能力，借鉴 LLM 优化实践提升深层网络训练效果，并以 User-…",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "美团在 MTGR 基础上提出统一推荐基座大模型 MTFM，首次实现外卖多个主要业务的统一精排模型。围绕规模可扩展性、场景可延展性与架构高效性三大挑战，MTFM以异构 Tokenizer 与动态掩码实现多场景特征免对齐，通过混合注意力与 Target Scale-Up 提升模型 Scaling 能力，借鉴 LLM 优化实践提升深层网络训练效果，并以 User-Level 训练范式与定制算子保证系统开销可控。"
+  },
+  {
+    "id": "f283a41fbaab9723",
+    "company": "京东",
+    "source": "京东云开发者（掘金）",
+    "account": "",
+    "title": "数据涅槃：Agentic 重塑搜推数据生产体系",
+    "url": "https://juejin.cn/post/7687592289393655823",
+    "published_at": "2026-09-21T10:38:49+08:00",
+    "intro": "写在前面：AI 进入生产，不等于 AI 接管生产 当前大模型已经能够理解需求、生成代码和解释错误，但数据生产的难点并不只是“写出一段 SQL”。一个需求还要经过数据源确认、口径澄清、加工编排、资源规划",
+    "outline": [],
+    "summary": "写在前面：AI 进入生产，不等于 AI 接管生产 当前大模型已经能够理解需求、生成代码和解释错误，但数据生产的难点并不只是“写出一段 SQL”。一个需求还要经过数据源确认、口径澄清、加工编排、资源规划",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "4826ffc5b6a670d5",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "AI 用了两年，我们却成了它的\"传话筒\"？",
+    "url": "https://juejin.cn/post/7686047891355680802",
+    "published_at": "2026-09-17T13:59:34+08:00",
+    "intro": "你有没有过这样的时刻——在 IM 办公/聊天工具里和同事聊完需求，转身打开 Agent 客户端，把需求复制粘贴进去让它生成方案；Agent 给出初稿，你再把结果复制回 IM 办公/聊天工具并发给同事评",
+    "outline": [],
+    "summary": "你有没有过这样的时刻——在 IM 办公/聊天工具里和同事聊完需求，转身打开 Agent 客户端，把需求复制粘贴进去让它生成方案；Agent 给出初稿，你再把结果复制回 IM 办公/聊天工具并发给同事评",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "38fa5c2f6f5ff713",
@@ -3410,6 +4382,63 @@
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "292a44c864089411",
+    "company": "网易",
+    "source": "网易智企云信（掘金）",
+    "account": "",
+    "title": "首个 AI 玩具团标发布，我们把能力写进了行业标准",
+    "url": "https://juejin.cn/post/7685253104890429492",
+    "published_at": "2026-09-15T10:17:19+08:00",
+    "intro": "标准已就位，能力已就位，AI 玩具行业的下一程，值得更好的技术支撑。 近期，第二十一届中国国际中小企业博览会大中小企业融通对接活动（人工智能产业专场）在深圳举行。 活动聚焦“人工智能赋能实体产业”这一",
+    "outline": [],
+    "summary": "标准已就位，能力已就位，AI 玩具行业的下一程，值得更好的技术支撑。 近期，第二十一届中国国际中小企业博览会大中小企业融通对接活动（人工智能产业专场）在深圳举行。 活动聚焦“人工智能赋能实体产业”这一",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "645b60ab8b8a7556",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "都在开源 Harness，Codex 和 DeepSeek 到底有什么不一样？",
+    "url": "https://juejin.cn/post/7684079989646704667",
+    "published_at": "2026-09-11T15:55:16+08:00",
+    "intro": "导读 模型能力趋同后，竞争下沉到了”怎么把模型用好”。2026 年 8 月，DeepSeek 与 OpenAI 先后开源 Harness：一个开”整套零件”，一个开”调教好的实习生”。本文用”天才实习",
+    "outline": [],
+    "summary": "导读 模型能力趋同后，竞争下沉到了”怎么把模型用好”。2026 年 8 月，DeepSeek 与 OpenAI 先后开源 Harness：一个开”整套零件”，一个开”调教好的实习生”。本文用”天才实习",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "14dbf521cec61e04",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "DeepSeek Harness：重新设计 Agent 运行时",
+    "url": "https://juejin.cn/post/7683466382269726720",
+    "published_at": "2026-09-10T14:40:55+08:00",
+    "intro": "导读 本文作者基于 dsh 0.1.1-rc.2 的源码阅读与试用，分享了对这一新 Agent 框架的思考。文章从最普通的 Agent 循环讲起，顺着两个”没看懂的模式”深挖：PTC 模式将模型对工具",
+    "outline": [],
+    "summary": "导读 本文作者基于 dsh 0.1.1-rc.2 的源码阅读与试用，分享了对这一新 Agent 框架的思考。文章从最普通的 Agent 循环讲起，顺着两个”没看懂的模式”深挖：PTC 模式将模型对工具",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "58643a510f5e240a",
@@ -3467,7 +4496,27 @@
     "summary": "一是 基座模型的能力持续进化 ，它带来的结果是对使用者的要求在往下降。早期要让模型稳定地按格式输出、正确地选中一个工具，需要反复打磨 Prompt、设计各种兜底。现在这些能力越来越多地由模型本身承担，长上下文、原生工具调用、更强的指令遵循和多步推理，把大量原本需要工程去补的地方补上了。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "一是 基座模型的能力持续进化 ，它带来的结果是对使用者的要求在往下降。早期要让模型稳定地按格式输出、正确地选中一个工具，需要反复打磨 Prompt、设计各种兜底。现在这些能力越来越多地由模型本身承担，长上下文、原生工具调用、更强的指令遵循和多步推理，把大量原本需要工程去补的地方补上了。"
+  },
+  {
+    "id": "83a1bd7665e53efc",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "Workspace 实践：从个人提效到组织提效",
+    "url": "https://juejin.cn/post/7681223706186432547",
+    "published_at": "2026-09-04T10:26:14+08:00",
+    "intro": "导读 个人提效不等于组织提效。一个人变成「超级兵」并不能提升团队的需求交付数据。本文讲清三件卡在中间的事，以及我们用 Workspace 这个「面向 Agent 的组织资产基座」怎么解。 01 业务提",
+    "outline": [],
+    "summary": "导读 个人提效不等于组织提效。一个人变成「超级兵」并不能提升团队的需求交付数据。本文讲清三件卡在中间的事，以及我们用 Workspace 这个「面向 Agent 的组织资产基座」怎么解。 01 业务提",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "dcd327682447228b",
@@ -3504,6 +4553,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "95d5441df3b8ae5f",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "商业客户端Harness资产管理与应用实践",
+    "url": "https://juejin.cn/post/7680183953519247394",
+    "published_at": "2026-09-01T15:22:58+08:00",
+    "intro": "导读 多产品线、多 Agent、多设备，商业客户端的 Rules、Skills 等 Harness 资产散落部署，配置漂移、规则冲突渐成隐性技术债。本文复盘了 ACX 资产部署从单文件同步到仓库整体插",
+    "outline": [],
+    "summary": "导读 多产品线、多 Agent、多设备，商业客户端的 Rules、Skills 等 Harness 资产散落部署，配置漂移、规则冲突渐成隐性技术债。本文复盘了 ACX 资产部署从单文件同步到仓库整体插",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "0a9a49f730391517",
@@ -3564,7 +4632,27 @@
     "summary": "在大语言模型（LLM）技术的深刻影响下，搜索引擎正经历第三次范式跃迁：从 1.0 时代的“关键词文本匹配”，到 2.0 时代的“行为统计与个性化搜索”，再到 3.0 时代向“复杂意图理解与认知决策”的全面进化。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "在大语言模型（LLM）技术的深刻影响下，搜索引擎正经历第三次范式跃迁：从 1.0 时代的“关键词文本匹配”，到 2.0 时代的“行为统计与个性化搜索”，再到 3.0 时代向“复杂意图理解与认知决策”的全面进化。"
+  },
+  {
+    "id": "309aca5bc117364e",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "小度为什么越来越懂你？一套 Agent 研发闭环的诞生",
+    "url": "https://juejin.cn/post/7675083276398624777",
+    "published_at": "2026-08-18T17:16:48+08:00",
+    "intro": "每天，成千上万句的“小度小度”涌向 AI 助手。小度 AI 智能助手产研团队以信息类 Bot（Aries）为试点，打通了从 bad case 发现、问题定位到上线解决的完整闭环，并将这套方法推广",
+    "outline": [],
+    "summary": "每天，成千上万句的“小度小度”涌向 AI 助手。小度 AI 智能助手产研团队以信息类 Bot（Aries）为试点，打通了从 bad case 发现、问题定位到上线解决的完整闭环，并将这套方法推广",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "eee74e47a396c4eb",
@@ -3636,9 +4724,33 @@
       "| 大众点评技术部荣获2026 KDD Cup 复杂数据分析 Data Agents 国际竞赛冠军、季军"
     ],
     "summary": "KDD（ACM SIGKDD Conference on Knowledge Discovery and Data Mining）是数据挖掘与知识发现领域最具影响力的国际顶级学术会议。KDD 以其严格的论文录用标准和深厚的学术影响力著称，是推动数据驱动研究与应用创新的重要平台。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
+    "intro": "KDD（ACM SIGKDD Conference on Knowledge Discovery and Data Mining）是数据挖掘与知识发现领域最具影响力的国际顶级学术会议。KDD 以其严格的论文录用标准和深厚的学术影响力著称，是推动数据驱动研究与应用创新的重要平台。大会为学术界和工业界提供了交流前沿成果的高水平论坛，论文录用率通常在 15%-20% 左右，属于计算机领域的 CCF-A 类顶级会议。"
+  },
+  {
+    "id": "9dd53d9044252669",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "从分散提效到 AI Native 组织的实践",
+    "url": "https://juejin.cn/post/7672367788346523694",
+    "published_at": "2026-08-11T14:20:44+08:00",
+    "intro": "本文聚焦一个扎心的悖论：AI 工具全面普及后，单点效率明显提升，但需求整体交付周期并未显著缩短。作者结合行业数据指出，真正消耗 80%+ 交付周期的并非执行速度，而是角色之间的等待、交接与信息损",
+    "outline": [],
+    "summary": "本文聚焦一个扎心的悖论：AI 工具全面普及后，单点效率明显提升，但需求整体交付周期并未显著缩短。作者结合行业数据指出，真正消耗 80%+ 交付周期的并非执行速度，而是角色之间的等待、交接与信息损",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "6064b6036f129ffd",
@@ -3669,7 +4781,27 @@
     "summary": "本篇博客是一篇科普文章，由浅入深的介绍Agent评测。其中前两章系统介绍了评测是什么，以及如何建立评测体系；其中第二章是美团图灵Agent评测团队深入美团各业务团队BP总结出的实践经验，是我们在两年实践过程中逐步打磨出来的认知。第三章重点介绍了龙虾/爱马仕这类长程Agent框架的出现对评测带来的变化。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "本篇博客是一篇科普文章，由浅入深的介绍Agent评测。其中前两章系统介绍了评测是什么，以及如何建立评测体系；其中第二章是美团图灵Agent评测团队深入美团各业务团队BP总结出的实践经验，是我们在两年实践过程中逐步打磨出来的认知。第三章重点介绍了龙虾/爱马仕这类长程Agent框架的出现对评测带来的变化。"
+  },
+  {
+    "id": "13ee930bd2173eb0",
+    "company": "百度",
+    "source": "百度Geek说（掘金）",
+    "account": "",
+    "title": "面向 Coding Agent 的多仓库 Git Worktree",
+    "url": "https://juejin.cn/post/7670582248601894922",
+    "published_at": "2026-08-06T14:23:35+08:00",
+    "intro": "在 《是时候了解一下 Git worktree 了》 一文中，我们介绍了如何在 Codex、Claude Code 等 Coding Agent 中利用 Git w",
+    "outline": [],
+    "summary": "在 《是时候了解一下 Git worktree 了》 一文中，我们介绍了如何在 Codex、Claude Code 等 Coding Agent 中利用 Git w",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "b98ddfd62e62e380",
@@ -3723,7 +4855,8 @@
     "summary": "本月，美团 LongCat 2.0 已 正式开源 ，总参数 1.6T，平均激活约 48B，动态范围 33B 到 56B，原生支持 1M 超长上下文。这是首个在五万张国产算力卡上完成全流程训练与推理的万亿参数模型。开源只是第一步，让 LongCat 2.0 在真实的工作任务中成为可靠的“工作伙伴”，才是真正的考验。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "本月，美团 LongCat 2.0 已 正式开源 ，总参数 1.6T，平均激活约 48B，动态范围 33B 到 56B，原生支持 1M 超长上下文。这是首个在五万张国产算力卡上完成全流程训练与推理的万亿参数模型。开源只是第一步，让 LongCat 2.0 在真实的工作任务中成为可靠的“工作伙伴”，才是真正的考验。"
   },
   {
     "id": "bbc4d944e63ca2c9",
@@ -3765,7 +4898,8 @@
     "summary": "过去一年，我们见证了 Search Agent 能力的显著演进。在 BrowseComp 等评测上，顶尖模型准确率从最初的30%区间迅速攀升至90%以上。然而，当基准迅速饱和，其区分模型能力的价值也随之递减。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "过去一年，我们见证了 Search Agent 能力的显著演进。在 BrowseComp 等评测上，顶尖模型准确率从最初的30%区间迅速攀升至90%以上。然而，当基准迅速饱和，其区分模型能力的价值也随之递减。"
   },
   {
     "id": "20e7c40f70ae20dc",
@@ -3785,7 +4919,8 @@
     "summary": "假如你出生在一片未知的森林，太阳即将下山，饥肠辘辘，前方一只蜘蛛正向你缓慢爬来。——这是来自《我的世界》最经典的开局。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "假如你出生在一片未知的森林，太阳即将下山，饥肠辘辘，前方一只蜘蛛正向你缓慢爬来。——这是来自《我的世界》最经典的开局。"
   },
   {
     "id": "c7bd2feb8fd510e7",
@@ -3881,9 +5016,14 @@
       "未来展望"
     ],
     "summary": "使用大模型的能力不仅仅局限在财务、局限在个人，也要向整个团队推广，包括：优先选择 1-2 个痛点明确、规范相对清晰的场景做试点；将有效的 Prompt 设计、上下文组织方式、测试用例模板等经验在团队内分享，形成可复用知识库；从「人做」为主转向「人定规则与口径、模型执行环节」的协作模式，让大模型成为数仓同学的日常助手。未来已来。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
+    "intro": "在电商数仓体系中，财务域是复杂度最高、容错率最低的领域。不仅因为财务对于数据准确性的要求高，也因为财务是横向域，与几乎所有的域都有数据交叉，因此对业务 Sense 的要求很高。财务数仓工程师本质上在做三件事："
   },
   {
     "id": "b21dd44a327013cf",
@@ -3904,7 +5044,8 @@
     "summary": "本周，美团万亿参数大模型 LongCat-2.0 正式开源！",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "作为业界首个在五万卡国产算力集群上完成推理的万亿参数模型，LongCat-2.0 已全面开源。 针对显存与带宽受限的国产算力芯片，我们在模型架构、芯片适配到部署策略上进行了深度协同优化，让万亿参数模型在存量卡上同样跑得稳、跑得快。 我们希望以真实 Agentic Coding 任务中的稳定表现为依托，通过开源将模型能力与推理优化成果完整开放，盘活更多存量国产算力，释放国产算力生态的长期价值。"
   },
   {
     "id": "fb57f05f2212cf9c",
@@ -3960,7 +5101,8 @@
     "summary": "AI 时代，工程师的核心竞争力不只是「能写代码」，更是「能把自己的经验和流程转化成可复用的 AI 能力」。/log-diagnosis 是一次小小的尝试，但背后的思路，值得在更多场景里延伸。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "做后端开发，调 BUG 有一个让人头疼的固定流程：打开日志平台，输入 traceId 或关键词，搜日志；从几十上百条日志里，找到关键的那几条；把日志里的类名、方法名复制出来，去 IDE 里找对应代码；结合代码逻辑，判断哪里出了问题；如果一次找不准，回去再搜日志，再翻代码……"
   },
   {
     "id": "5c7effdc9843c408",
@@ -3978,7 +5120,8 @@
     "summary": "6月30日，美团正式发布新一代万亿参数大模型 LongCat-2.0，并将对外开源。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "6月30日，美团正式发布新一代万亿参数大模型 LongCat-2.0，并将对外开源。"
   },
   {
     "id": "edc03780ca99fe48",
@@ -4073,7 +5216,8 @@
     "summary": "一个经常加班的白领，一个带着孩子出游的父亲，你的AI助理能分清他们需要什么样的服务吗？",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "一个经常加班的白领，一个带着孩子出游的父亲，你的AI助理能分清他们需要什么样的服务吗？"
   },
   {
     "id": "6e08d4fda8217989",
@@ -4102,9 +5246,14 @@
       "数据安全与合规保障"
     ],
     "summary": "大模型在企业级数据仓库中的落地核心，主要体现在两大维度：一是数据确权（Data Rights Confirmation），二是规范化输入输出（Standardized I/O）。以此为框架，结合得物App真实数仓建设与研发实践，系统阐述了基于Galaxy MCP的基础设施集成方案，并对智能视觉埋点、AI OneData建模、智能周报生成、策略孵化中心等典型场…",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
+    "intro": "随着以Claude Code为代表的代码大语言模型（Code Large Language Model，以下简称Code LLM）在软件工程领域的普及，其在企业级数据仓库（以下简称数仓）建设中的应用逐渐从单一的代码补全向全链路辅助演进。本文旨在探讨Code LLM在电商数仓环境下的深度集成逻辑与工程实践。文章首先界定了 数据确权中的人机边界 ，分析了内部数据工具向Agentic工作流演进的趋势，并提出了“认知运行时与执行运行时解耦”的架构范式。"
   },
   {
     "id": "3ea32b31fc42d350",
@@ -4197,7 +5346,8 @@
     "summary": "一张商业海报，对设计师来说可能是半天工作；对百万中小商家来说，却可能是一道迈不过去的门槛。外包一张专业海报，少则数百、多则数千元；临时促销要求分钟级交付，传统设计流水线却要1到3天；好不容易批量生产出来，质量又参差不齐——这是美团平台上数百万商家每天都在面对的真实困境。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "一张商业海报，对设计师来说可能是半天工作；对百万中小商家来说，却可能是一道迈不过去的门槛。外包一张专业海报，少则数百、多则数千元；临时促销要求分钟级交付，传统设计流水线却要1到3天；好不容易批量生产出来，质量又参差不齐——这是美团平台上数百万商家每天都在面对的真实困境。AIGC 给了我们一个新的答案，但「生成一张看起来还行的图」和「生成一张真正可用的商业海报」之间，横亘着精准文字渲染、和谐版式布局、多任务统一支持、质量可量化评估等多项相互交织的技术挑战。"
   },
   {
     "id": "e4c4a0ad8b119632",
@@ -4214,6 +5364,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "3a95b16a659fefb5",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "征集令｜快手探索者LLM-Rec挑战赛正式发布！",
+    "url": "https://juejin.cn/post/7651561974363750450",
+    "published_at": "2026-06-16T11:05:38+08:00",
+    "intro": "本次大赛依托快手自研OneReason–0.8B模型与产业资源，邀请顶尖青年人才共探生成式推荐大模型创新方案！",
+    "outline": [],
+    "summary": "本次大赛依托快手自研OneReason–0.8B模型与产业资源，邀请顶尖青年人才共探生成式推荐大模型创新方案！",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "85eb89f153c9d688",
@@ -4246,7 +5415,8 @@
     "summary": "在软件开发的历史进程中，每一次效率的飞跃都伴随着抽象层次的提升。从汇编语言到高级语言，从手动内存管理到垃圾回收，开发者始终在寻求降低认知负荷的方法。进入 2026 年，生成式人工智能（GenAI）已成为编程领域不可或缺的力量。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "在软件开发的历史进程中，每一次效率的飞跃都伴随着抽象层次的提升。从汇编语言到高级语言，从手动内存管理到垃圾回收，开发者始终在寻求降低认知负荷的方法。进入 2026 年，生成式人工智能（GenAI）已成为编程领域不可或缺的力量。然而，行业正经历从 “模型崇拜” 向 “工程落地” 的深刻转型，单纯依靠增加大语言模型（LLM）的参数规模已无法解决复杂业务逻辑中的幻觉与失控问题。"
   },
   {
     "id": "f3cb8143a622b3ca",
@@ -4396,7 +5566,8 @@
     "summary": "在实际迭代开发中，不同需求的代码规模差异很大，有些需求涉及上千行代码，有些则只有一两行。且对于前端的代码验收，主要侧重在界面功能，通过功能验收，没法确保每一行代码都测试到的，以及功能的代码逻辑是否合理，是否健壮、是否规范等问题，都需要通过人工代码 CR 来进一步兜底验收代码的质量，尽量降低业务线上出错的可能。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "在实际迭代开发中，不同需求的代码规模差异很大，有些需求涉及上千行代码，有些则只有一两行。且对于前端的代码验收，主要侧重在界面功能，通过功能验收，没法确保每一行代码都测试到的，以及功能的代码逻辑是否合理，是否健壮、是否规范等问题，都需要通过人工代码 CR 来进一步兜底验收代码的质量，尽量降低业务线上出错的可能。但当面对上千行的代码变更时，人工 CR 也是心有余而力不足。"
   },
   {
     "id": "2ce168618d1432ac",
@@ -4414,7 +5585,46 @@
     "summary": "ACL（Annual Meeting of the Association for Computational Linguistics）是计算语言学和自然语言处理（NLP）领域的国际顶级学术会议。自 1962 年创办以来，ACL 已成为 NLP 领域规模最大、影响力最高的学术盛会，汇聚了来自全球学术界和工业界的顶尖研究者。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "ACL（Annual Meeting of the Association for Computational Linguistics）是计算语言学和自然语言处理（NLP）领域的国际顶级学术会议。自 1962 年创办以来，ACL 已成为 NLP 领域规模最大、影响力最高的学术盛会，汇聚了来自全球学术界和工业界的顶尖研究者。"
+  },
+  {
+    "id": "c225804c9cb935b9",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "免费报名｜生成式推荐技术如何实现体系化演进？快手技术沙龙第四期开启！",
+    "url": "https://juejin.cn/post/7645609765511135258",
+    "published_at": "2026-05-31T16:01:22+08:00",
+    "intro": "当生成式技术持续深入推荐、搜索与广告系统，推荐架构也在加速走向「统一基座、统一调度、统一生成」的体系化演进。",
+    "outline": [],
+    "summary": "当生成式技术持续深入推荐、搜索与广告系统，推荐架构也在加速走向「统一基座、统一调度、统一生成」的体系化演进。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "da3b481d038366b8",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "将DSA注意力引入多模态，快手Keye2.0开启强化推理新范式",
+    "url": "https://juejin.cn/post/7644766556375318537",
+    "published_at": "2026-05-28T15:59:21+08:00",
+    "intro": "快手Keye-VL-2.0 作为第一个引入DSA的多模态大模型，带着超强视频理解和Agent能力来啦！",
+    "outline": [],
+    "summary": "快手Keye-VL-2.0 作为第一个引入DSA的多模态大模型，带着超强视频理解和Agent能力来啦！",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "f2c400cc622746dd",
@@ -4455,7 +5665,8 @@
     "summary": "新的开发范式需要搭建新的开发环境和匹配自己开发习惯的工作流，这就像刚学编程那会，需要挑一个自己喜欢的 IDE、熟悉 IDE 快捷键和优化 IDE 设置一样。过程中间肯定有阵痛，Java 开发者们回忆一下多年之前从 Eclipse 转 IDEA 那会的阵痛吧，但是磨刀不误砍柴工，阵痛之后一定是生产力提升。借本文分享下我摸索后的方案，供大家参考。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "事情是这样的，之前对 AI 编程一直是观望态度，但是部门最近在做 AI 辅助编程 POC，有幸成为 POC 用户，用上了自己舍不得买的高级编程模型 （感谢公司）。尽管我自认为是一个在代码上很挑剔的人，但是试了下感觉居然还可以 （Go、React）！只能说还得是谷歌，调整重心略微发力，Gemini 3 表现确实很不错。既然尝到甜头了，觉得自己是时候好好地琢磨琢磨，研究研究，沉淀一套自己的工作流、方法论，解放自己的生产力，顺应潮流努力成为 AI 时代的受益者，而不是被淘汰的人！"
   },
   {
     "id": "7a10d88bf274623f",
@@ -4550,7 +5761,8 @@
     "summary": "10 天，2.5 万行代码，提效 36%。 基于 Claude Code 的 Spec Coding（规格驱动编码） 深度实战。通过 2,754 次工具调用，我们不仅完成了从 0 到 1 的前端项目搭建，更在“约束+示范+视觉”的三层规范体系下，摸清了 AI 编程的真实能力边界。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "10 天，2.5 万行代码，提效 36%。 基于 Claude Code 的 Spec Coding（规格驱动编码） 深度实战。通过 2,754 次工具调用，我们不仅完成了从 0 到 1 的前端项目搭建，更在“约束+示范+视觉”的三层规范体系下，摸清了 AI 编程的真实能力边界。本文将复盘这场实战，拆解如何用结构化工作流消除 AI 的不确定性，重构开发者的核心竞争力。"
   },
   {
     "id": "a55561622a147519",
@@ -4591,7 +5803,8 @@
     "summary": "大模型在 AIME、IMO 等高难度竞赛中拿奖拿到手，仿佛已经进化出了“人类最强大脑”。但与此同时，如果你问大模型：“离洗车店只有 50 米，我是开车去还是走路去？”。这些号称满分推理的模型，依然会一本正经地为你规划导航路线。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "大模型在 AIME、IMO 等高难度竞赛中拿奖拿到手，仿佛已经进化出了“人类最强大脑”。但与此同时，如果你问大模型：“离洗车店只有 50 米，我是开车去还是走路去？”。这些号称满分推理的模型，依然会一本正经地为你规划导航路线。"
   },
   {
     "id": "115599c807c38547",
@@ -4695,7 +5908,27 @@
     "summary": "当团队 90% 以上的代码由 AI 生成，31 万行的复杂业务系统还在高速膨胀，你会发现一个反直觉的事实：AI Coding 不会自动收敛复杂度 —— 没有统一规范的约束，不同人用 AI 写出的代码风格各异，系统反而会加速腐化。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "当团队 90% 以上的代码由 AI 生成，31 万行的复杂业务系统还在高速膨胀，你会发现一个反直觉的事实：AI Coding 不会自动收敛复杂度 —— 没有统一规范的约束，不同人用 AI 写出的代码风格各异，系统反而会加速腐化。"
+  },
+  {
+    "id": "4ac86f1bf3da7d64",
+    "company": "蚂蚁",
+    "source": "支付宝体验科技（掘金）",
+    "account": "",
+    "title": "Ant Design Pro v6.0.0 发布",
+    "url": "https://juejin.cn/post/7636643735278796843",
+    "published_at": "2026-05-06T19:57:42+08:00",
+    "intro": "距离 v5 发布已经过去快五年了。Ant Design Pro v6.0.0 发布，v6 做了两件事：全面拥抱最新技术栈，以及清理历史包袱。",
+    "outline": [],
+    "summary": "距离 v5 发布已经过去快五年了。Ant Design Pro v6.0.0 发布，v6 做了两件事：全面拥抱最新技术栈，以及清理历史包袱。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "8bace61c3eb31acf",
@@ -4766,7 +5999,8 @@
     "summary": "如果你看过今年春晚武术节目《武BOT》，一定会对那群与人类武者同台对打的机器人印象深刻。但在流畅的武术动作背后，是一个工程师团队连续数周针对特定舞台、特定灯光反复调试后才可能达到的动作丝滑。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "如果你看过今年春晚武术节目《武BOT》，一定会对那群与人类武者同台对打的机器人印象深刻。但在流畅的武术动作背后，是一个工程师团队连续数周针对特定舞台、特定灯光反复调试后才可能达到的动作丝滑。"
   },
   {
     "id": "7f50bbd0629e2f4e",
@@ -4938,6 +6172,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "a0902a95c74c4010",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "快手广告系统全面迈入生成式推荐时代！GR4AD：从Token到Revenue的全链路重构",
+    "url": "https://juejin.cn/post/7625841746987565096",
+    "published_at": "2026-04-07T18:03:50+08:00",
+    "intro": "快手广告系统全面迈入生成式推荐时代！自研生成式广告推荐系统GR4AD全面揭秘大规模广告场景全链路重构方案！",
+    "outline": [],
+    "summary": "快手广告系统全面迈入生成式推荐时代！自研生成式广告推荐系统GR4AD全面揭秘大规模广告场景全链路重构方案！",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "e048d0fae4fd524d",
     "company": "美团",
     "source": "美团技术团队",
@@ -5033,7 +6286,8 @@
     "summary": "物理世界的信息由图像、声音、文字交织而成。今天的大模型，本质上仍然是 以语言为中心的建模系统 ，语言作为人类智慧符号化表述，在\"压缩即智能\"的范式下表现出强大的能力。但通往真正的物理世界智能，也许语言并不是世界的边界。视觉、语音与文本等多模态信号，实际上是对现实物理对象的不同侧面投影。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "物理世界的信息由图像、声音、文字交织而成。今天的大模型，本质上仍然是 以语言为中心的建模系统 ，语言作为人类智慧符号化表述，在\"压缩即智能\"的范式下表现出强大的能力。但通往真正的物理世界智能，也许语言并不是世界的边界。视觉、语音与文本等多模态信号，实际上是对现实物理对象的不同侧面投影。"
   },
   {
     "id": "9594bde60c18eb1d",
@@ -5050,6 +6304,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "f66efb1d0ee3fc34",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "KAT-Coder-Pro V2：玩转龙虾，吃透美学",
+    "url": "https://juejin.cn/post/7621749424108634122",
+    "published_at": "2026-03-27T16:15:30+08:00",
+    "intro": "KAT-Coder-Pro V2 是 KwaiKAT 最新打造的旗舰级 Agentic Coding 模型。",
+    "outline": [],
+    "summary": "KAT-Coder-Pro V2 是 KwaiKAT 最新打造的旗舰级 Agentic Coding 模型。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "e03af39b011b73f8",
@@ -5149,6 +6422,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "ba1be1985abff1d9",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "告别手动搬砖： JoyCode + i18n-mcp 实现前端项目多语言自动化",
+    "url": "https://juejin.cn/post/7620027489952481280",
+    "published_at": "2026-03-23T11:07:29+08:00",
+    "intro": "1. 背景与痛点：存量代码的“多语言噩梦” 在前端开发中，将一个成熟的中文存量项目进行国际化多语言（i18n）改造，往往面临着以下困境： •工作量巨大： 项目包含数百个 .vue/.js/.ts 等文",
+    "outline": [],
+    "summary": "1. 背景与痛点：存量代码的“多语言噩梦” 在前端开发中，将一个成熟的中文存量项目进行国际化多语言（i18n）改造，往往面临着以下困境： •工作量巨大： 项目包含数百个 .vue/.js/.ts 等文",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "9ea4e85c66e8604d",
     "company": "美团",
     "source": "美团技术团队",
@@ -5167,10 +6459,12 @@
       "未来展望"
     ],
     "summary": "在美团，我们构建了以指标平台为核心的新一代 BI 架构，通过自动语义和增强计算两种核心能力的建设，部分解决了传统 BI 平台在个性化数据集驱动下产生的数据口径混乱、查询性能差等问题。",
-    "tags": [],
-    "tag_status": "pending",
-    "is_agent": null,
-    "agent_confidence": null,
+    "tags": [
+      "data-agent"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0,
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
@@ -5193,6 +6487,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "93f326344ffdbd07",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "2026京东零售技术国际顶会论文合集第一期 CVPR/WWW/ICLR等收录",
+    "url": "https://juejin.cn/post/7618033544104951860",
+    "published_at": "2026-03-18T11:41:02+08:00",
+    "intro": "本期为论文成果合集第一期，后续将持续邀请论文作者深度解析技术思路与落地实践，带你“手撕”顶会论文，把握前沿技术方向。欢迎关注~",
+    "outline": [],
+    "summary": "本期为论文成果合集第一期，后续将持续邀请论文作者深度解析技术思路与落地实践，带你“手撕”顶会论文，把握前沿技术方向。欢迎关注~",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "1b4a232c05aff6d2",
     "company": "哔哩哔哩",
     "source": "哔哩哔哩技术（wechat2rss）",
@@ -5207,6 +6520,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "14f29ba308943927",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "券搜数据架构筑炼之路：统一、智能、稳定、高效",
+    "url": "https://juejin.cn/post/7616342517529280538",
+    "published_at": "2026-03-13T12:03:27+08:00",
+    "intro": "背景介绍 1.1、业务场景 促销优惠券数据是索引重要组成部分，优惠券数据存储的信息为一个优惠券batchId下绑定一批选品数据(如sku，类目(cid)，店铺(vender)等)，在对数据进行处理时需",
+    "outline": [],
+    "summary": "背景介绍 1.1、业务场景 促销优惠券数据是索引重要组成部分，优惠券数据存储的信息为一个优惠券batchId下绑定一批选品数据(如sku，类目(cid)，店铺(vender)等)，在对数据进行处理时需",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "7b78c22b08cca0f6",
@@ -5265,7 +6597,8 @@
     "summary": "面对 AI 流量指数级增长与多模型管理挑战，得物技术自研大模型网关，以 “六步法” 构建统一管控体系，实现模型接入效率提升 97%、单季 Token 成本降低超 45%，为企业 AI 规模化应用提供了可落地的成本、安全与稳定性解决方案。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "在人工智能技术快速演进的时代，大型语言模型和AI智能体已成为各类应用的核心组件，引发AI相关API流量的指数级增长。而大模型网关，正是这场变革中应运而生的智能交通枢纽。"
   },
   {
     "id": "f1c97b90c68a0a3a",
@@ -5323,9 +6656,13 @@
     "published_at": "2026-03-06T12:02:00+08:00",
     "outline": [],
     "summary": "本文章主要聚焦于最核心的如何落地Agent。",
-    "tags": [],
+    "tags": [
+      "data-agent"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 1.0
   },
   {
     "id": "14fc57b72146c311",
@@ -5396,7 +6733,8 @@
     "summary": "AI 正深度重塑研发协作流程，基于 Claude Code 的实战落地，拆解精准对话流、Plan 模式、系统提示词、SKILL&MCP 等核心能力，提出结构化对话设计与 AI 子代理协作模式。结合真实踩坑经验，总结人机协同开发的实践要点、局限与未来方向，为研发团队提供可落地的 AI 辅助开发体系。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "核心发现：AI编程工具正在重塑开发流程，但真正的价值不在于替代开发者，而在于构建人机协作的新型开发范式。Claude Code通过精准对话流设计、模块化任务分解和专业化子代理协作，在提升开发效率的同时，也面临着上下文管理、协作边界和质量控制等实际挑战。"
   },
   {
     "id": "4485102e20cfa836",
@@ -5410,6 +6748,25 @@
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "pending"
+  },
+  {
+    "id": "0a50a05edafc5de1",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "2025·xLLM开源项目年度总结",
+    "url": "https://juejin.cn/post/7605625595570487311",
+    "published_at": "2026-02-13T10:29:03+08:00",
+    "intro": "xLLM 实现 Day0 支持智谱 GLM-5 大模型，深度优化华为昇腾推理性能。用户即日起可在 xLLM 中直接体验 GLM-5 的卓越性能，尤其针对华为昇腾平台完成了深度推理优化，推理效率显著提升",
+    "outline": [],
+    "summary": "xLLM 实现 Day0 支持智谱 GLM-5 大模型，深度优化华为昇腾推理性能。用户即日起可在 xLLM 中直接体验 GLM-5 的卓越性能，尤其针对华为昇腾平台完成了深度推理优化，推理效率显著提升",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "5027057702ada082",
@@ -5436,6 +6793,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "7a86c949d4433868",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "1篇搞懂AI通识:大白话拆解核心点",
+    "url": "https://juejin.cn/post/7605051978871537683",
+    "published_at": "2026-02-10T18:11:49+08:00",
+    "intro": "本文覆盖 AI 全链路知识，从基础概念到架构、优化技术、落地应用及术语，希望能在此找到自己需要的内容。",
+    "outline": [],
+    "summary": "本文覆盖 AI 全链路知识，从基础概念到架构、优化技术、落地应用及术语，希望能在此找到自己需要的内容。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "5868fbeaa906f016",
@@ -5485,6 +6861,25 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "75fdcd809b3ba048",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "以数据驱动工程机械智能化，网易灵动入选杭州国家语料库首批高质量数据集榜单",
+    "url": "https://juejin.cn/post/7603352117639135241",
+    "published_at": "2026-02-06T16:52:06+08:00",
+    "intro": "日前，2025数据要素发展大会成功举行，汇聚产学研力量，共探数据要素发展新路径。会上，杭州国家语料库首批高质量数据集建设先行先试“揭榜挂帅”名单正式发布，网易灵动凭借“灵掘”工程机械数据集项目成功入选",
+    "outline": [],
+    "summary": "日前，2025数据要素发展大会成功举行，汇聚产学研力量，共探数据要素发展新路径。会上，杭州国家语料库首批高质量数据集建设先行先试“揭榜挂帅”名单正式发布，网易灵动凭借“灵掘”工程机械数据集项目成功入选",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "e24c3648c89bf69e",
     "company": "爱奇艺",
     "source": "爱奇艺技术产品团队（wechat2rss）",
@@ -5519,6 +6914,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "638323d87a8c3ec8",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "Oxygen 9N-LLM生成式推荐训练框架",
+    "url": "https://juejin.cn/post/7602512064977354815",
+    "published_at": "2026-02-04T13:39:22+08:00",
+    "intro": "引言：生成式推荐作为推荐系统领域一个蓬勃发展的新范式，为整个领域带来了新的思路和机遇。它在处理复杂语义、提升推荐多样性、突破效果天花板以及优化系统架构方面展现出巨大潜力，但同时也给训练引擎带来新要求与",
+    "outline": [],
+    "summary": "引言：生成式推荐作为推荐系统领域一个蓬勃发展的新范式，为整个领域带来了新的思路和机遇。它在处理复杂语义、提升推荐多样性、突破效果天花板以及优化系统架构方面展现出巨大潜力，但同时也给训练引擎带来新要求与",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "db90549829bf909f",
@@ -5558,7 +6972,8 @@
     "summary": "当大模型在数学竞赛、代码编写等领域持续突破，甚至超越顶尖人类专家时，大家难免会好奇：这些在基准测试中拿高分的模型，能否真正落地到复杂多变、充满噪声的真实世界任务中？",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "当大模型在数学竞赛、代码编写等领域持续突破，甚至超越顶尖人类专家时，大家难免会好奇：这些在基准测试中拿高分的模型，能否真正落地到复杂多变、充满噪声的真实世界任务中？"
   },
   {
     "id": "b04abba7a62f4d20",
@@ -5584,6 +6999,120 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "3dee508fe851a224",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "AAAI 2026｜基于思维链与强化学习的可解释多模态广告审核护栏",
+    "url": "https://juejin.cn/post/7600344784946118702",
+    "published_at": "2026-01-29T15:41:18+08:00",
+    "intro": "在快手商业化广告素材审核过程中，快手商业化生态与体验团队每天也会拦截大量的风险素材。快手商业生态与体验算法团队提出了BLM-Guard，这是一个专为高风险短视频广告设计的可解释性多模态审核框架。",
+    "outline": [],
+    "summary": "在快手商业化广告素材审核过程中，快手商业化生态与体验团队每天也会拦截大量的风险素材。快手商业生态与体验算法团队提出了BLM-Guard，这是一个专为高风险短视频广告设计的可解释性多模态审核框架。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "cd3baba2d25f153c",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "评审结果公示｜2025年CCF-网易雷火联合基金二期",
+    "url": "https://juejin.cn/post/7600303087875719206",
+    "published_at": "2026-01-29T11:27:21+08:00",
+    "intro": "由网易伏羲与中国计算机学会（CCF）于2025年共同发起的“CCF-网易雷火联合基金二期”在历经80天的指南公开，课题征集，多层遴选等环节，本轮评审终于落下帷幕。",
+    "outline": [],
+    "summary": "由网易伏羲与中国计算机学会（CCF）于2025年共同发起的“CCF-网易雷火联合基金二期”在历经80天的指南公开，课题征集，多层遴选等环节，本轮评审终于落下帷幕。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "61d4504b638d9047",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "突破传统限制：OxygenREC--一个基于指令跟随的“快慢思考“电商生成式推荐框架",
+    "url": "https://juejin.cn/post/7600068892988866570",
+    "published_at": "2026-01-28T18:43:58+08:00",
+    "intro": "OxygenREC不仅仅是一个高效的推荐系统，更为工业级生成式AI应用的大模型设计提供了宝贵范式 。",
+    "outline": [],
+    "summary": "OxygenREC不仅仅是一个高效的推荐系统，更为工业级生成式AI应用的大模型设计提供了宝贵范式 。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "b2d7c7c22b531fe8",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（掘金）",
+    "account": "",
+    "title": "视频生成推理加速实践：基于 torch.compile 的整图编译优化",
+    "url": "https://juejin.cn/post/7599912857393365038",
+    "published_at": "2026-01-28T11:59:38+08:00",
+    "intro": "视频生成模型的推理优化是一个多层次、系统性的工程挑战。在模型推理的早期阶段，优化重点通常集中在算子层面，例如通过优化卷积、注意力等核心算子的计算效率来直接提升浮点运算性能。",
+    "outline": [],
+    "summary": "视频生成模型的推理优化是一个多层次、系统性的工程挑战。在模型推理的早期阶段，优化重点通常集中在算子层面，例如通过优化卷积、注意力等核心算子的计算效率来直接提升浮点运算性能。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "7247a22b8a377646",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "当OPC创业热潮来临，网易伏羲如何以人机协作让“工作更自由”？",
+    "url": "https://juejin.cn/post/7599268297223323658",
+    "published_at": "2026-01-26T15:12:20+08:00",
+    "intro": "伴随平台经济与AI智能体技术的突破性进展，OPC（一人公司）正从理论走向热土，席卷中国一线与新一线城市的创业浪潮。这并非简单的创业形式变化，而是一场由平台经济与AI智能体技术所驱动的“生产力范式革新",
+    "outline": [],
+    "summary": "伴随平台经济与AI智能体技术的突破性进展，OPC（一人公司）正从理论走向热土，席卷中国一线与新一线城市的创业浪潮。这并非简单的创业形式变化，而是一场由平台经济与AI智能体技术所驱动的“生产力范式革新",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "2921125cfeddf4ac",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "喜报+1！入选浙江省信创解决方案名单，网易灵动以具身智能助力培育经济增长新引擎",
+    "url": "https://juejin.cn/post/7599459943917486118",
+    "published_at": "2026-01-26T15:05:38+08:00",
+    "intro": "近日，浙江省经济和信息化厅公示了《2025年浙江省信息技术应用创新解决方案入围名单及重点推荐案例名单》，该名单汇聚全省百余个信息技术应用创新领域的代表性解决方案。",
+    "outline": [],
+    "summary": "近日，浙江省经济和信息化厅公示了《2025年浙江省信息技术应用创新解决方案入围名单及重点推荐案例名单》，该名单汇聚全省百余个信息技术应用创新领域的代表性解决方案。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "93e84b5fe3f03f72",
     "company": "美团",
     "source": "美团技术团队",
@@ -5606,7 +7135,27 @@
     "summary": "大模型虽已具备强大的感知与推理能力，但在面对复杂的计算机图形界面操作（Computer Use）任务时，仍受限于高质量数据稀缺与环境交互反馈缺失的双重挑战。美团技术团队推出了 EvoCUA 模型并在 Github、Huggingface 开源，通过构建可验证数据合成引擎与十万级并发的交互沙盒，将训练范式从传统的“静态轨迹模仿”转变为高效的“经验进化学习”。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "大模型虽已具备强大的感知与推理能力，但在面对复杂的计算机图形界面操作（Computer Use）任务时，仍受限于高质量数据稀缺与环境交互反馈缺失的双重挑战。美团技术团队推出了 EvoCUA 模型并在 Github、Huggingface 开源，通过构建可验证数据合成引擎与十万级并发的交互沙盒，将训练范式从传统的“静态轨迹模仿”转变为高效的“经验进化学习”。"
+  },
+  {
+    "id": "68a33298b720c695",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "京东多语言质量解决方案",
+    "url": "https://juejin.cn/post/7598333055543885864",
+    "published_at": "2026-01-23T15:04:37+08:00",
+    "intro": "本文聚焦京东全球售多语言测试，点明业界三大通用挑战及京东 APP多维度、技术栈复杂的特有难题，还有 QA 面临的场景覆盖等困境。随后打造接口 + 页面 + 用户动线三层测试体系，结合自动化、智能体等策",
+    "outline": [],
+    "summary": "本文聚焦京东全球售多语言测试，点明业界三大通用挑战及京东 APP多维度、技术栈复杂的特有难题，还有 QA 面临的场景覆盖等困境。随后打造接口 + 页面 + 用户动线三层测试体系，结合自动化、智能体等策",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "5d2db5626da1d3d5",
@@ -5634,6 +7183,44 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "6b78a67842741fea",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "效果&性能双突破！快手 OneSug 端到端生成式框架入选 AAAI 2026",
+    "url": "https://juejin.cn/post/7597905961663348742",
+    "published_at": "2026-01-22T15:15:38+08:00",
+    "intro": "当你在电商平台搜索“苹果”，系统会推荐“水果”还是“手机”？或者直接跳到某个品牌旗舰店？短短一个词，背后承载了完全不同的购买意图。而推荐是否精准，直接影响用户的搜索体验，也影响平台的转化效率。",
+    "outline": [],
+    "summary": "当你在电商平台搜索“苹果”，系统会推荐“水果”还是“手机”？或者直接跳到某个品牌旗舰店？短短一个词，背后承载了完全不同的购买意图。而推荐是否精准，直接影响用户的搜索体验，也影响平台的转化效率。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "1a9a9eb53b6cfe0b",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "AAAI 2026｜快手LGSID助力业务GMV实现两位数增长：从地理可达，到兴趣匹配",
+    "url": "https://juejin.cn/post/7597496761100763179",
+    "published_at": "2026-01-21T15:03:18+08:00",
+    "intro": "快手生活服务团队提出了业界首个面向近场分发场景的地理模态表征建模解决方案——LGSID，已被人工智能顶级会议 AAAI 2026 接收，同时 LGSID 已在快手生活服务场景全量上线。",
+    "outline": [],
+    "summary": "快手生活服务团队提出了业界首个面向近场分发场景的地理模态表征建模解决方案——LGSID，已被人工智能顶级会议 AAAI 2026 接收，同时 LGSID 已在快手生活服务场景全量上线。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "dfc0b2e2fa65576c",
     "company": "美团",
     "source": "美团技术团队",
@@ -5651,7 +7238,65 @@
     "summary": "近日，美团 LongCat 团队正式对外发布并开源 LongCat-Flash-Thinking-2601。作为已发布的 LongCat-Flash-Thinking 模型的升级版，LongCat-Flash-Thinking-2601 在 Agentic Search（智能体搜索）、Agentic Tool Use（智能体工具调用）、TIR（工具交互推理）…",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "近日，美团 LongCat 团队正式对外发布并开源 LongCat-Flash-Thinking-2601。作为已发布的 LongCat-Flash-Thinking 模型的升级版，LongCat-Flash-Thinking-2601 在 Agentic Search（智能体搜索）、Agentic Tool Use（智能体工具调用）、TIR（工具交互推理）等核心评测基准上，均达到开源模型 SOTA 水平。"
+  },
+  {
+    "id": "a35cedad7b4d2191",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "一键收藏！中选六大顶会 京东零售年度 AI 论文精选合集（内含福利）",
+    "url": "https://juejin.cn/post/7596896373053341759",
+    "published_at": "2026-01-19T18:34:00+08:00",
+    "intro": "AI圈的前沿剧透，科技干货的首发阵地，其实都藏在顶会论文里。 今年，京东零售技术有近50篇论文，被NeurIPS、ACL、SIGIR等国际顶级学术会议收录。我们从中精选了15篇具有代表性的论文，覆盖大",
+    "outline": [],
+    "summary": "AI圈的前沿剧透，科技干货的首发阵地，其实都藏在顶会论文里。 今年，京东零售技术有近50篇论文，被NeurIPS、ACL、SIGIR等国际顶级学术会议收录。我们从中精选了15篇具有代表性的论文，覆盖大",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "80f49a7be018fa14",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "《时间的朋友》演讲启示：AI如何让工程师傅告别高危作业，专注高价值创造？",
+    "url": "https://juejin.cn/post/7596342523968684041",
+    "published_at": "2026-01-19T14:30:30+08:00",
+    "intro": "2026年《时间的朋友》跨年演讲如约而至，期间罗振宇抛出“我会被AI替代吗”的灵魂提问，他通过露天煤矿、混凝土行业在内的多个行业案例，揭示了一个趋势。",
+    "outline": [],
+    "summary": "2026年《时间的朋友》跨年演讲如约而至，期间罗振宇抛出“我会被AI替代吗”的灵魂提问，他通过露天煤矿、混凝土行业在内的多个行业案例，揭示了一个趋势。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "136057ddd6e66962",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "网易伏羲即将亮相首届CCF OPC大会，探索人机协作下的一人公司新实践",
+    "url": "https://juejin.cn/post/7596342523968126985",
+    "published_at": "2026-01-19T11:59:45+08:00",
+    "intro": "随着人工智能技术加速演进，OPC（全称：One Person Company，一人公司）作为“单人+AI”的新型创业形态，正成为各地培育新质生产力、激发个体创新活力的重要抓手。",
+    "outline": [],
+    "summary": "随着人工智能技术加速演进，OPC（全称：One Person Company，一人公司）作为“单人+AI”的新型创业形态，正成为各地培育新质生产力、激发个体创新活力的重要抓手。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "bfea153eaea7658f",
@@ -5681,6 +7326,63 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "fe5c33fd8f2fbafa",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "Kafka、RocketMQ、JMQ 存储架构深度对比",
+    "url": "https://juejin.cn/post/7595185093834244131",
+    "published_at": "2026-01-15T17:20:19+08:00",
+    "intro": "本文将从概念辨析出发，系统拆解主流存储模型与存储引擎的设计逻辑，对比 JMQ、Kafka、RocketMQ的技术选型差异与架构设计。",
+    "outline": [],
+    "summary": "本文将从概念辨析出发，系统拆解主流存储模型与存储引擎的设计逻辑，对比 JMQ、Kafka、RocketMQ的技术选型差异与架构设计。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "c2c4641c9fdcc553",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "KwaiDesign：为快手多元业务打造统一、高效的设计与开发体系",
+    "url": "https://juejin.cn/post/7595157651619037210",
+    "published_at": "2026-01-15T11:21:24+08:00",
+    "intro": "多业务线前端 / 设计真的太容易陷入 “重复劳动” 陷阱了。我们决定从真实场景出发，构建一套完全贴合快手需求、并能伴随业务共同演进的设计与研发体系——KwaiDesign 由此诞生！",
+    "outline": [],
+    "summary": "多业务线前端 / 设计真的太容易陷入 “重复劳动” 陷阱了。我们决定从真实场景出发，构建一套完全贴合快手需求、并能伴随业务共同演进的设计与研发体系——KwaiDesign 由此诞生！",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "24789bcfc5a4ca05",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "打破信息茧房！快手搜索多视角正样本增强引擎 CroPS 入选 AAAI 2026 Oral",
+    "url": "https://juejin.cn/post/7594358540048695331",
+    "published_at": "2026-01-13T11:33:48+08:00",
+    "intro": "快手搜索团队提出全新的检索数据引擎 CroPS。该方法通过引入用户换 Query 数据、推荐流数据以及大模型生成的世界知识，多视角丰富了正样本信号，并结合层次化标签分配（HLA）策略和 H-InfoN",
+    "outline": [],
+    "summary": "快手搜索团队提出全新的检索数据引擎 CroPS。该方法通过引入用户换 Query 数据、推荐流数据以及大模型生成的世界知识，多视角丰富了正样本信号，并结合层次化标签分配（HLA）策略和 H-InfoN",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "817389df8919b192",
     "company": "美团",
     "source": "美团技术团队",
@@ -5706,7 +7408,27 @@
     "summary": "近来，随着 App 的功能愈发复杂，UI（用户界面）的交互逻辑也随之多样化。为了保障用户体验，针对 UI 的功能测试一直是质量保障中的重要环节。传统的 UI 功能测试往往依赖于人工编写的测试脚本或规则体系：通过手动编写校验逻辑来验证交互是否正确。这种方式虽然精确，但成本高昂，维护困难。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "近来，随着 App 的功能愈发复杂，UI（用户界面）的交互逻辑也随之多样化。为了保障用户体验，针对 UI 的功能测试一直是质量保障中的重要环节。传统的 UI 功能测试往往依赖于人工编写的测试脚本或规则体系：通过手动编写校验逻辑来验证交互是否正确。这种方式虽然精确，但成本高昂，维护困难。"
+  },
+  {
+    "id": "dbbe6f879846dcdb",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "AAAI 2026｜全面发力！快手斩获 3 篇 Oral，12 篇论文入选！",
+    "url": "https://juejin.cn/post/7594047593967452198",
+    "published_at": "2026-01-12T12:15:28+08:00",
+    "intro": "快手有12篇论文入选AAAI 2026，研究成果涵盖搜索与推荐系统、多镜头视频生成、多模态内容理解与评估、生成式模型基础技术、视频大语言模型、实验设计以及LLM隐空间推理等方向。",
+    "outline": [],
+    "summary": "快手有12篇论文入选AAAI 2026，研究成果涵盖搜索与推荐系统、多镜头视频生成、多模态内容理解与评估、生成式模型基础技术、视频大语言模型、实验设计以及LLM隐空间推理等方向。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "69bea720ac727036",
@@ -5729,6 +7451,25 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "e765926f3f178d90",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "ACM Multimedia | 京东零售广告创意：统一的布局生成和评估模型",
+    "url": "https://juejin.cn/post/7592922036092977167",
+    "published_at": "2026-01-09T15:29:15+08:00",
+    "intro": "本文入选顶会ACM Multimedia 布局生成在电商图片的设计中起到至关重要的作用。当前的布局生成方法在能力上具有任务特定性，并且评估标准与人类感知不一致，导致其应用范围有限且评估效果不佳。为了解",
+    "outline": [],
+    "summary": "本文入选顶会ACM Multimedia 布局生成在电商图片的设计中起到至关重要的作用。当前的布局生成方法在能力上具有任务特定性，并且评估标准与人类感知不一致，导致其应用范围有限且评估效果不佳。为了解",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "e1d75d089f00cd0c",
@@ -5758,6 +7499,101 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "1a961ac15cc00475",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "Apache Hudi 在京东的最新架构演进",
+    "url": "https://juejin.cn/post/7592088192516980779",
+    "published_at": "2026-01-07T10:19:10+08:00",
+    "intro": "本文详细介绍京东数据湖现状、最新自研技术特性、业务实践、社区贡献与未来规划，展示京东如何通过数据湖技术推动数据资产准实时化，提升数据资产的价值。",
+    "outline": [],
+    "summary": "本文详细介绍京东数据湖现状、最新自研技术特性、业务实践、社区贡献与未来规划，展示京东如何通过数据湖技术推动数据资产准实时化，提升数据资产的价值。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "f11594280a6278ac",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（掘金）",
+    "account": "",
+    "title": "2025年哔哩哔哩技术精选技术干货",
+    "url": "https://juejin.cn/post/7589893746080383017",
+    "published_at": "2026-01-01T12:18:07+08:00",
+    "intro": "我们特别挑选出 2025 年度广受好评的 20 篇文章，汇集成这份年度精选干货，邀您一同回顾那些闪耀着智慧光芒的技术瞬间，汲取宝贵的知识养分，激发新的灵感火花！",
+    "outline": [],
+    "summary": "我们特别挑选出 2025 年度广受好评的 20 篇文章，汇集成这份年度精选干货，邀您一同回顾那些闪耀着智慧光芒的技术瞬间，汲取宝贵的知识养分，激发新的灵感火花！",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "a01327b71e84cbd3",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "2025京东零售技术年度精选 | 技术干货篇（内含福利）",
+    "url": "https://juejin.cn/post/7589823928414257178",
+    "published_at": "2025-12-31T18:40:32+08:00",
+    "intro": "2025年即将结束，京东零售技术感谢您一路同行。今年我们共发布100余篇文章，并精选10篇技术好文与您分享。新的一年，我们将继续输出硬核干货，陪伴每一位技术人在探索之路上前行。",
+    "outline": [],
+    "summary": "2025年即将结束，京东零售技术感谢您一路同行。今年我们共发布100余篇文章，并精选10篇技术好文与您分享。新的一年，我们将继续输出硬核干货，陪伴每一位技术人在探索之路上前行。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "fb59fc3cba9f0b79",
+    "company": "蚂蚁",
+    "source": "支付宝体验科技（掘金）",
+    "account": "",
+    "title": "支付宝 KJS Compose 动态化方案与架构设计",
+    "url": "https://juejin.cn/post/7589567313168154659",
+    "published_at": "2025-12-31T10:56:16+08:00",
+    "intro": "一种基于 Kotlin/JS + Compose Runtime + Native Skia 的局部动态化方案",
+    "outline": [],
+    "summary": "一种基于 Kotlin/JS + Compose Runtime + Native Skia 的局部动态化方案",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "57fda3d78ae57443",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "AI 时代，为什么 90% 的协作都死在了“说不清楚”上？｜有灵智能体有奖邀测",
+    "url": "https://juejin.cn/post/7589166195797966875",
+    "published_at": "2025-12-30T11:54:03+08:00",
+    "intro": "在人工智能狂飙突进的今天，我们似乎患上了一种“技术焦虑症”。 企业忙着堆算力、选模型、招算法大神，却往往忽略了一个最朴素却最致命的问题：你真的把任务给AI（或者人）讲清楚了吗？",
+    "outline": [],
+    "summary": "在人工智能狂飙突进的今天，我们似乎患上了一种“技术焦虑症”。 企业忙着堆算力、选模型、招算法大神，却往往忽略了一个最朴素却最致命的问题：你真的把任务给AI（或者人）讲清楚了吗？",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "f91d31f171cce9d2",
@@ -5794,7 +7630,27 @@
     "summary": "AI时代来临，我们应该要善于发现当前系统中的哪些部分能够结合AI来进行提升，积极拥抱变化，有了想法就去做，边做边想边解决问题，永远主动向前一步。 本文章只是记录了从产生想法到构建MVP验证想法的整个过程。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "某天打开组内的Grafana仪表盘，突然好奇我们的埋点从被触发后是如何一步一步变成所展示的各种图表的，于是在我进行一系列的探索之后，总结出了以下链路："
+  },
+  {
+    "id": "46a7155a2f4d50d1",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "15 年评价中台如何涅槃？超百亿数据×千万 QPM×百万行代码的重构全景复盘",
+    "url": "https://juejin.cn/post/7587421380229988402",
+    "published_at": "2025-12-25T16:47:18+08:00",
+    "intro": "重构不是终点，而是新起点。 愿这份 15 年系统的涅槃重生之路，能为你照亮前方的重构征途。 在电商平台中，评价业务是指用户在完成交易或体验服务后，对商品、门店、骑手、履约服务等对象发表的文字、图片、视",
+    "outline": [],
+    "summary": "重构不是终点，而是新起点。 愿这份 15 年系统的涅槃重生之路，能为你照亮前方的重构征途。 在电商平台中，评价业务是指用户在完成交易或体验服务后，对商品、门店、骑手、履约服务等对象发表的文字、图片、视",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "6ff3f9306376ddf4",
@@ -5822,6 +7678,44 @@
     "collected_at": "2026-12-13T01:16:51+08:00"
   },
   {
+    "id": "14d14c1c94a187d2",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "政策东风下的数字游民：孤独与协作难题，被“搭子文化”治愈了？",
+    "url": "https://juejin.cn/post/7586306813726883850",
+    "published_at": "2025-12-22T15:54:04+08:00",
+    "intro": "近期，中央经济工作会议在北京举行。会议明确提出，鼓励支持灵活就业人员、新就业形态人员参加职工保险。这一政策风向标背后，是数字经济浪潮催生的新型劳动者群体，其中尤以“数字游民”最具代表性。",
+    "outline": [],
+    "summary": "近期，中央经济工作会议在北京举行。会议明确提出，鼓励支持灵活就业人员、新就业形态人员参加职工保险。这一政策风向标背后，是数字经济浪潮催生的新型劳动者群体，其中尤以“数字游民”最具代表性。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "c5a65626b572d09f",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（掘金）",
+    "account": "",
+    "title": "SABER: 模式切换的混合思考模型训练范式",
+    "url": "https://juejin.cn/post/7585139951344664627",
+    "published_at": "2025-12-19T12:01:20+08:00",
+    "intro": "bilibili Index-llm Team提出 SABER，一种让大模型具备可切换、可控、并受 token 预算约束的推理能力的强化学习框架。",
+    "outline": [],
+    "summary": "bilibili Index-llm Team提出 SABER，一种让大模型具备可切换、可控、并受 token 预算约束的推理能力的强化学习框架。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
     "id": "c0909941a12660a4",
     "company": "美团",
     "source": "美团技术团队",
@@ -5844,7 +7738,27 @@
     "summary": "在大语言模型（LLM）快速发展的今天，庞大的参数规模带来高昂的推理存储成本和回复时延，已成为实际应用中的关键挑战。特别是在面向人机对话的应用场景，模型推理效率直接影响到对话体验。在推理优化方法中，参数剪枝作为一项经典的模型压缩技术，旨在通过剔除模型中“不重要”的权重来实现参数量的显著降低与计算效率的提升。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending"
+    "tag_status": "pending",
+    "intro": "在大语言模型（LLM）快速发展的今天，庞大的参数规模带来高昂的推理存储成本和回复时延，已成为实际应用中的关键挑战。特别是在面向人机对话的应用场景，模型推理效率直接影响到对话体验。在推理优化方法中，参数剪枝作为一项经典的模型压缩技术，旨在通过剔除模型中“不重要”的权重来实现参数量的显著降低与计算效率的提升。然而，传统的“剪枝-微调”范式或直接的后训练剪枝方法，往往带来明显的模型性能损失，特别是在硬件友好的半结构化稀疏（如 2:4 稀疏）场景下，该问题尤为突出。"
+  },
+  {
+    "id": "8386aabc920dc1d4",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "邀你一起体验｜OxyGent 多智能体协作框架新版本发布 3个月1700位开发者实测认证",
+    "url": "https://juejin.cn/post/7585027616735707188",
+    "published_at": "2025-12-18T18:27:18+08:00",
+    "intro": "近日，OxyGent多智能体协作框架发布新版本，支持新特性包括：智能体之间的多模态信息传递、细粒度的消息控制、MCP重连与请求头、前端流式输出等，可以通过 pip install oxygent==1",
+    "outline": [],
+    "summary": "近日，OxyGent多智能体协作框架发布新版本，支持新特性包括：智能体之间的多模态信息传递、细粒度的消息控制、MCP重连与请求头、前端流式输出等，可以通过 pip install oxygent==1",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   },
   {
     "id": "5f8ec174bb8633ba",
@@ -5880,5 +7794,138 @@
     "is_agent": null,
     "agent_confidence": null,
     "collected_at": "2026-12-13T01:16:51+08:00"
+  },
+  {
+    "id": "409700d86e770878",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "ACL 2025 | 一种用于电子商务query意图分类的半监督可扩展统一框架",
+    "url": "https://juejin.cn/post/7584057497206964267",
+    "published_at": "2025-12-16T17:16:03+08:00",
+    "intro": "针对电商查询短、缺乏上下文信息以及现有方法过度依赖点击数据导致“马太效应”的痛点，该论文指出当前缺乏统一的高效分类框架。为此，论文提出了一种半监督可扩展统一框架（SSUF），通过整合知识、标签和结构三",
+    "outline": [],
+    "summary": "针对电商查询短、缺乏上下文信息以及现有方法过度依赖点击数据导致“马太效应”的痛点，该论文指出当前缺乏统一的高效分类框架。为此，论文提出了一种半监督可扩展统一框架（SSUF），通过整合知识、标签和结构三",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "4678d3e8c64d498e",
+    "company": "快手",
+    "source": "快手技术（掘金）",
+    "account": "",
+    "title": "入围AA总榜Top 10，Non-Reasoning Model榜单第一！KAT-Coder-Pro V1 新版本踏浪归来！",
+    "url": "https://juejin.cn/post/7583933107690422335",
+    "published_at": "2025-12-16T11:00:39+08:00",
+    "intro": "KAT-Coder-Pro V1 迎来 1210 版关键迭代，本次更新聚焦 Agentic Coding 领域核心能力升级，旨在为全球开发者提供更高效、更贴合业务场景的 AI 编码辅助体验。",
+    "outline": [],
+    "summary": "KAT-Coder-Pro V1 迎来 1210 版关键迭代，本次更新聚焦 Agentic Coding 领域核心能力升级，旨在为全球开发者提供更高效、更贴合业务场景的 AI 编码辅助体验。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "efd4a63a7c0eefc0",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "混凝土行业数智化之路：“十五五”政策指导下，安全与无人化成破局关键",
+    "url": "https://juejin.cn/post/7583845695180242950",
+    "published_at": "2025-12-15T11:51:34+08:00",
+    "intro": "混凝土是城市建设中不可或缺的基础建材。我国是全球最大的混凝土生产国和消费国，在新一轮科技革命与产业变革的浪潮中，混凝土行业正经历深度调整与转型期。",
+    "outline": [],
+    "summary": "混凝土是城市建设中不可或缺的基础建材。我国是全球最大的混凝土生产国和消费国，在新一轮科技革命与产业变革的浪潮中，混凝土行业正经历深度调整与转型期。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "30bbbc0bca1aa082",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "喜报！荣获国家级科技奖一等奖，产学研协同创新获权威认可",
+    "url": "https://juejin.cn/post/7583845695179931654",
+    "published_at": "2025-12-15T11:10:34+08:00",
+    "intro": "近日，中国图象图形学学会（CSIG）正式公布2025年度科学技术奖评选结果，，产学研协同创新再结硕果。",
+    "outline": [],
+    "summary": "近日，中国图象图形学学会（CSIG）正式公布2025年度科学技术奖评选结果，，产学研协同创新再结硕果。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "742d9e9a58e92f0a",
+    "company": "网易",
+    "source": "网易伏羲（掘金）",
+    "account": "",
+    "title": "网易伏羲受邀出席2025具身智能人形机器人年度盛会，并荣获“偃师·场景应用灵智奖",
+    "url": "https://juejin.cn/post/7583422863496380459",
+    "published_at": "2025-12-15T10:53:41+08:00",
+    "intro": "12月5日，2025（第三届）具身智能人形机器人场景应用生态年会在安徽合肥启幕，会议由合肥市包河区人民政府、移动机器人产业联盟等主办。",
+    "outline": [],
+    "summary": "12月5日，2025（第三届）具身智能人形机器人场景应用生态年会在安徽合肥启幕，会议由合肥市包河区人民政府、移动机器人产业联盟等主办。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "5124fc16c6d6f763",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（掘金）",
+    "account": "",
+    "title": "从JS云函数到MCP：打造跨平台AI Agent工具的工程实践",
+    "url": "https://juejin.cn/post/7582599972950982683",
+    "published_at": "2025-12-12T16:43:39+08:00",
+    "intro": "构建 AI 工具生态这件事上，过去一年我们做了不少尝试。 回头看，会觉得这条路径像是在搭建一条越来越清晰的“能力生产线”： 这篇文章我们就按这条演进路线，把底层逻辑、踩坑经验和最终的工程方案完整讲清楚",
+    "outline": [],
+    "summary": "构建 AI 工具生态这件事上，过去一年我们做了不少尝试。 回头看，会觉得这条路径像是在搭建一条越来越清晰的“能力生产线”： 这篇文章我们就按这条演进路线，把底层逻辑、踩坑经验和最终的工程方案完整讲清楚",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
+  },
+  {
+    "id": "459726bb0b735049",
+    "company": "京东",
+    "source": "京东零售技术（掘金）",
+    "account": "",
+    "title": "SIGIR 2025 | 基于图同构网络的群体建模在点击率预测中的应用",
+    "url": "https://juejin.cn/post/7582553782398468142",
+    "published_at": "2025-12-12T14:14:23+08:00",
+    "intro": "本文入选顶会SIGIR 2025 点击率预估任务通常会面临冷启动问题，即新用户因历史行为数据不足而难以进行准确预测。近期研究尝试通过编码器-解码器网络，基于活跃用户数据为冷启动用户生成虚拟行为表征。",
+    "outline": [],
+    "summary": "本文入选顶会SIGIR 2025 点击率预估任务通常会面临冷启动问题，即新用户因历史行为数据不足而难以进行准确预测。近期研究尝试通过编码器-解码器网络，基于活跃用户数据为冷启动用户生成虚拟行为表征。",
+    "tags": [],
+    "tag_status": "pending",
+    "is_agent": null,
+    "agent_confidence": null,
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T01:34:52+08:00"
   }
 ]
