@@ -115,6 +115,32 @@ def extract_intro(soup: BeautifulSoup, selector: str | None = None, limit: int =
     return truncate(desc, limit) if desc else ""
 
 
+def extract_intro_block(
+    soup: BeautifulSoup,
+    selector: str | None = None,
+    limit: int = 500,
+    max_paragraphs: int = 4,
+) -> str:
+    """Collect consecutive lead paragraphs to give classification more context."""
+    if selector:
+        root = soup.select_one(selector)
+    else:
+        root = soup.select_one("article") or soup.select_one("main") or soup
+    parts: list[str] = []
+    if root:
+        for p in root.select("p"):
+            text = clean_text(p.get_text(" ", strip=True))
+            if not _usable_intro(text) or text in parts:
+                continue
+            parts.append(text)
+            if len(" ".join(parts)) >= limit or len(parts) >= max_paragraphs:
+                break
+    if parts:
+        return truncate(" ".join(parts), limit)
+    desc = meta_content(soup, "description", "og:description", "twitter:description")
+    return truncate(desc, limit) if desc else ""
+
+
 def extract_summary(soup: BeautifulSoup, selector: str | None = None, limit: int = 180) -> str:
     if selector:
         node = soup.select_one(selector)

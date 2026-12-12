@@ -16,6 +16,7 @@ from urllib.parse import urljoin, urlsplit
 from .extract import (
     extract_headings,
     extract_intro,
+    extract_intro_block,
     extract_summary,
     first_paragraph_from_content,
     intro_from_tencent,
@@ -462,6 +463,9 @@ def enrich_candidate(
     client: PoliteClient,
     *,
     force_intro: bool = False,
+    retries: int = 2,
+    intro_limit: int = 240,
+    intro_paragraphs: int = 1,
 ) -> None:
     if candidate.get("_skip_detail") or (candidate.get("outline") and not force_intro):
         return
@@ -474,12 +478,15 @@ def enrich_candidate(
         return
     try:
         if source["adapter"] == "infoq":
-            html = client.get_text(url)
+            html = client.get_text(url, retries=retries)
             soup = soup_of(html)
             if not candidate.get("summary"):
                 candidate["summary"] = extract_summary(soup)
             candidate["outline"] = extract_headings(soup)
-            candidate["intro"] = extract_intro(soup)
+            if intro_paragraphs > 1:
+                candidate["intro"] = extract_intro_block(soup, limit=intro_limit, max_paragraphs=intro_paragraphs)
+            else:
+                candidate["intro"] = extract_intro(soup, limit=intro_limit)
             return
 
         if source["adapter"] == "tencent_community":
@@ -487,20 +494,26 @@ def enrich_candidate(
                 url,
                 referer=source.get("referer"),
                 headers=source.get("headers"),
+                retries=retries,
             )
             data = tencent_article_from_html(html)
             candidate["outline"] = headings_from_tencent_content(data.get("content", ""))
-            candidate["intro"] = intro_from_tencent(data.get("content", ""))
+            candidate["intro"] = intro_from_tencent(data.get("content", ""), limit=intro_limit)
             if not candidate.get("summary"):
                 candidate["summary"] = truncate(data.get("summary") or "")
             if not candidate.get("published_at") and data.get("published_at"):
                 candidate["published_at"] = to_iso(data["published_at"])
             return
 
-        html = client.get_text(url)
+        html = client.get_text(url, retries=retries)
         soup = soup_of(html)
         candidate["outline"] = extract_headings(soup, source.get("content_selector"))
-        candidate["intro"] = extract_intro(soup, source.get("content_selector"))
+        if intro_paragraphs > 1:
+            candidate["intro"] = extract_intro_block(
+                soup, source.get("content_selector"), limit=intro_limit, max_paragraphs=intro_paragraphs
+            )
+        else:
+            candidate["intro"] = extract_intro(soup, source.get("content_selector"), limit=intro_limit)
         if not candidate.get("summary"):
             candidate["summary"] = extract_summary(soup, source.get("content_selector"))
         if not candidate.get("title") or len(candidate["title"]) < 4:
