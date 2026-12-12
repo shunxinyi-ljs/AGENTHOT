@@ -176,9 +176,10 @@ python -m crawler.run --llm on
 
 - 分类分两段，均只走模型，不做关键词打标：
   1. 相关性闸门：只输出 `is_agent`、`confidence` 和一句理由，每批 12-16 篇；不相关文章不写标签、前端不展示但保留数据。
-  2. 主题标签：只对通过闸门的文章，用标题 + intro/大纲从 `config/tags.json` 选择贴合的标签，数量由模型按内容判断，每批 8-10 篇。
+  2. 主题标签：只对通过闸门的文章，用标题 + 首段 + 摘要/大纲从 `config/tags.json` 选择贴合的标签，数量由模型按内容判断，每批 8-10 篇。
+- 两段都要求结合标题与首段内容判断，不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准。首段/摘要/大纲合计不足 80 字的文章不调用模型，标记待分类，避免按标题硬分；首段用于分类时最多取 500 字，展示长度不变。
 - 未配置 key / model 或接口失败时，第一段标 `tag_status=pending_relevance`，第二段标 `pending_tag`，不写任何标签；下次运行只重试失败的那一段，已成功的文章不会重复调用模型。
-- 报告中的 `classification_stats` 分别记录 `relevance_batches/relevance_ok/relevance_failed` 与 `tag_batches/tag_ok/tag_failed`，以及两段各自的文章成功/失败数。
+- 报告中的 `classification_stats` 分别记录 `relevance_batches/relevance_ok/relevance_failed` 与 `tag_batches/tag_ok/tag_failed`，以及两段各自的文章成功/失败数和因上下文不足跳过的 `skipped_no_context`。
 - `OPENAI_BASE_URL` 可填 `https://host/v1`、`https://host` 或完整 `.../chat/completions`。
 
 ## 部署到 GitHub + EdgeOne Pages

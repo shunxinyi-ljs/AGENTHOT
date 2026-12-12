@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from .classify import TopicSet, chat_json, is_fallback_tag, llm_config
+from .classify import TopicSet, chat_json, has_enough_context, is_fallback_tag, llm_config
 from .util import dump_json, load_json, now_iso, project_root, slugify, title_key
 
 log = logging.getLogger("agentbot.tags")
@@ -32,7 +32,7 @@ def _untagged(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [
         item
         for item in articles
-        if item.get("is_agent") is True and not item.get("tags")
+        if item.get("is_agent") is True and not item.get("tags") and has_enough_context(item)
     ]
 
 
@@ -71,20 +71,23 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
         {
             "id": item["id"],
             "title": item.get("title", ""),
-            "summary": (item.get("summary") or "")[:140],
-            "intro": (item.get("intro") or "")[:160],
+            "intro": (item.get("intro") or "")[:400],
+            "summary": (item.get("summary") or "")[:200],
+            "outline": (item.get("outline") or [])[:6],
         }
         for item in sample
     ]
     system = (
-        "你是技术站点标签管理员。只有当现有标签无法覆盖待归类文章中的某类概念时，"
-        "才新增一个粗粒度中文标签，名称 2-8 个字，不得与现有标签同义或包含关系，"
-        "禁止“其他/综合”等兜底标签。只输出 JSON。"
+        "你是技术站点标签管理员。必须结合标题与首段判断待归类文章实际讲的内容，"
+        "不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准。"
+        "只有当现有标签无法覆盖其中的某类概念时，才新增一个粗粒度中文标签，名称 2-8 个字，"
+        "不得与现有标签同义或包含关系，禁止“其他/综合”等兜底标签。只输出 JSON。"
     )
     user = (
         f"现有标签：{', '.join(topics.names)}\n\n"
         f"待归类文章：\n{items}\n\n"
-        "先判断这些文章是否已被现有标签覆盖；若某类概念反复出现且现有标签都不合适，输出 "
+        "先根据标题与首段提炼文章实际讲的内容，再判断这些文章是否已被现有标签覆盖；"
+        "若某类概念反复出现且现有标签都不合适，输出 "
         '{"cluster":{"name":"2-8字标签","description":"一句话说明","evidence":["文章id"]}}；'
         '否则输出 {"cluster":null}。同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；'
         "是否新增由你根据文章内容判断。"

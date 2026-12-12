@@ -21,6 +21,9 @@ PENDING_TAG = "pending_tag"
 PENDING_STATUSES = ("pending", PENDING_RELEVANCE, PENDING_TAG)
 DONE_STATUSES = ("done", "tip")
 FALLBACK_NAMES = {"其他", "其它", "综合", "其他主题", "综合类", "misc", "other"}
+MIN_CONTEXT_CHARS = 80
+CONTEXT_CHAR_LIMIT = 500
+OUTLINE_LIMIT = 8
 
 
 class TopicSet:
@@ -138,6 +141,42 @@ def _truthy(value: Any) -> bool:
     return str(value).strip().lower() in ("true", "1", "yes")
 
 
+def _context_text(article: dict[str, Any]) -> str:
+    parts: list[str] = []
+    for key in ("intro", "summary"):
+        text = str(article.get(key) or "").strip()
+        if text and text not in parts:
+            parts.append(text)
+    for heading in (article.get("outline") or [])[:OUTLINE_LIMIT]:
+        text = str(heading or "").strip()
+        if text and text not in parts:
+            parts.append(text)
+    return "\n".join(parts)
+
+
+def has_enough_context(article: dict[str, Any]) -> bool:
+    """Require real article content beyond the title before asking the model."""
+    return len(_context_text(article)) >= MIN_CONTEXT_CHARS
+
+
+def _classify_item(article: dict[str, Any]) -> dict[str, Any]:
+    intro = str(article.get("intro") or "").strip()
+    summary = str(article.get("summary") or "").strip()
+    if summary and summary in intro:
+        summary = ""
+    return {
+        "id": article["id"],
+        "title": article.get("title", ""),
+        "intro": intro[:CONTEXT_CHAR_LIMIT],
+        "summary": summary[:CONTEXT_CHAR_LIMIT],
+        "outline": [
+            str(heading).strip()
+            for heading in (article.get("outline") or [])[:OUTLINE_LIMIT]
+            if str(heading).strip()
+        ],
+    }
+
+
 def _confidence(value: Any) -> float:
     try:
         return max(0.0, min(1.0, float(value)))
@@ -149,19 +188,11 @@ def _relevance_call(
     cfg: dict[str, str],
     batch: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    items = [
-        {
-            "id": item["id"],
-            "title": item.get("title", ""),
-            "summary": (item.get("summary") or "")[:160],
-            "intro": (item.get("intro") or "")[:200],
-            "outline": (item.get("outline") or [])[:4],
-        }
-        for item in batch
-    ]
+    items = [_classify_item(item) for item in batch]
     system = (
-        "你是中文技术文章的相关性闸门。只判断文章是否与 Agent / LLM 应用相关"
+        "你是中文技术文章的相关性闸门。必须结合标题、首段（intro）与大纲判断文章是否与 Agent / LLM 应用相关"
         "（智能体、Agent 工程、LLM 应用与落地，不含纯传统前后端/算法/硬件）。"
+        "不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准，摘要和大纲用于补充，首段缺失时作为主要依据。"
         "输出 is_agent、0 到 1 的 confidence 和一句不超过 40 字的中文理由。只输出 JSON，不要解释。"
     )
     user = (
@@ -188,21 +219,16 @@ def _tag_call(
     topics: TopicSet,
     batch: list[dict[str, Any]],
 ) -> dict[str, list[str]]:
-    items = [
-        {
-            "id": item["id"],
-            "title": item.get("title", ""),
-            "intro": (item.get("intro") or item.get("summary") or "")[:240],
-            "outline": (item.get("outline") or [])[:6],
-        }
-        for item in batch
-    ]
+    items = [_classify_item(item) for item in batch]
     system = (
         "你是中文技术文章主题标注器。文章已通过 Agent 相关性闸门。"
-        "只能从给定主题枚举中选择最贴切的主题，数量按文章内容判断；"
-        "同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；"
+        "必须结合标题、首段（intro）与大纲判断，不得仅凭标题关键词下结论；"
+        "首段与标题冲突时以首段语义为准，摘要和大纲用于补充，首段缺失时作为主要依据。"
+        "先提炼文章实际讲的核心内容（例如取数、SQL 生成、评测框架、推理基础设施等），再选择最贴切的现有主题；"
+        "选择数量按文章内容判断；同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；"
         "不能创造、改写或翻译标签；禁止使用“其他/综合”等兜底标签；"
-        "若都不贴切，tags 返回空数组。只输出 JSON，不要解释。"
+        "若现有标签都过于笼统或语义不贴切，不要硬塞，tags 返回空数组，交给标签管理员判断是否新增。"
+        "只输出 JSON，不要解释。"
     )
     user = (
         f"主题枚举：\n{topics.prompt_block()}\n\n"
@@ -291,6 +317,7 @@ def classify_articles(
         "agents": 0,
         "non_agents": 0,
         "untagged": 0,
+        "skipped_no_context": 0,
         "llm_batches": 0,
         "llm_ok": 0,
         "llm_failed": 0,
@@ -301,7 +328,15 @@ def classify_articles(
         mark_pending(articles)
         return _finalize_stats(stats, articles)
 
-    relevance_queue = [item for item in articles if _needs_relevance(item)]
+    relevance_queue: list[dict[str, Any]] = []
+    for item in articles:
+        if not _needs_relevance(item):
+            continue
+        if not has_enough_context(item):
+            _relevance_pending(item)
+            stats["skipped_no_context"] += 1
+            continue
+        relevance_queue.append(item)
     if batch_size:
         relevance_batch_size = batch_size
     for start in range(0, len(relevance_queue), relevance_batch_size):
@@ -330,7 +365,15 @@ def classify_articles(
             for article in batch:
                 _relevance_pending(article)
 
-    tag_queue = [item for item in articles if _needs_tags(item)]
+    tag_queue: list[dict[str, Any]] = []
+    for item in articles:
+        if not _needs_tags(item):
+            continue
+        if not has_enough_context(item):
+            _tag_pending(item)
+            stats["skipped_no_context"] += 1
+            continue
+        tag_queue.append(item)
     for start in range(0, len(tag_queue), tag_batch_size):
         batch = tag_queue[start : start + tag_batch_size]
         stats["tag_batches"] += 1
@@ -354,6 +397,11 @@ def classify_articles(
             for article in batch:
                 _tag_pending(article)
 
+    if stats["skipped_no_context"]:
+        log.info(
+            "%d articles left pending: intro/summary/outline only %d+ chars required",
+            stats["skipped_no_context"], MIN_CONTEXT_CHARS,
+        )
     return _finalize_stats(stats, articles)
 
 
