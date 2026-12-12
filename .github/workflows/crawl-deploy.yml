@@ -87,13 +87,19 @@ jobs:
           npm ci
           npm run build
 
-      - name: Commit data updates
+      - name: Sync build to docs
+        run: |
+          rm -rf docs
+          mkdir -p docs
+          cp -a web/dist/. docs/
+
+      - name: Commit data and docs updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json data/crawl-report.json
+          git add data/articles.json data/crawl-report.json docs
           if git diff --cached --quiet; then
-            echo "No data changes."
+            echo "No data or docs changes."
             exit 0
           fi
           git commit -m "chore(data): scheduled crawl $(date -u +%Y-%m-%dT%H:%MZ)"
