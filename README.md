@@ -170,7 +170,7 @@ python -m crawler.bootstrap_tags
 # 或从各源列表实时采样（不依赖已有数据）
 python -m crawler.bootstrap_tags --from-sources --limit 100
 
-# 2) 按固定主题枚举批量分类（每批 8-10 篇）
+# 2) 两段式分类：相关性闸门（每批 12-16 篇）→ 主题标签（每批 8-10 篇）
 python -m crawler.run --llm on
 ```
 
