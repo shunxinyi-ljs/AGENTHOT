@@ -152,7 +152,8 @@ npm run preview               # 预览构建结果
 
 - 模型只能输出表内标签，规则打标已删除。
 - `config/tag-overrides.json` 按 URL 或标题 hash（`sha1(title_key)[:16]`）强制指定标签，优先级高于模型；命中后直接 `tag_status=done`。
-- 每轮抓取后，若同一语义簇有 ≥3 篇无法归类且总数 <15，允许新增 1 个 2-8 字标签；达到 15 个后只做同义合并。
+- 目标维持 10-12 个生效标签，硬上限 15；每个标签至少 3 篇支撑。
+- 每轮抓取后，若同一语义簇有 ≥3 篇无法归类且当前未达 12 个，允许新增 1 个 2-8 字标签；禁止「其他/综合」等兜底标签。
 - 增补/合并写入 `data/tags-history.json`，站内「主题」页可查看。
 
 ### LLM 分类
@@ -173,9 +174,11 @@ python -m crawler.bootstrap_tags --from-sources --limit 100
 python -m crawler.run --llm on
 ```
 
-- 未配置 key / model 或接口失败时，文章标 `tag_status=pending`，不写任何标签；下次运行自动重试。
-- 模型同时输出 `is_agent` 与置信度；非 Agent 文章保留数据但前端不展示。
-- 已成功的文章不会重复调用模型，失败文章才重试；每批 10 篇。
+- 分类分两段，均只走模型，不做关键词打标：
+  1. 相关性闸门：只输出 `is_agent`、`confidence` 和一句理由，每批 12-16 篇；不相关文章不写标签、前端不展示但保留数据。
+  2. 主题标签：只对通过闸门的文章，用标题 + intro/大纲从 `config/tags.json` 选 1-3 个标签，每批 8-10 篇。
+- 未配置 key / model 或接口失败时，第一段标 `tag_status=pending_relevance`，第二段标 `pending_tag`，不写任何标签；下次运行只重试失败的那一段，已成功的文章不会重复调用模型。
+- 报告中的 `classification_stats` 分别记录 `relevance_batches/relevance_ok/relevance_failed` 与 `tag_batches/tag_ok/tag_failed`，以及两段各自的文章成功/失败数。
 - `OPENAI_BASE_URL` 可填 `https://host/v1`、`https://host` 或完整 `.../chat/completions`。
 
 ## 部署到 GitHub + EdgeOne Pages

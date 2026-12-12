@@ -98,7 +98,7 @@ jobs:
               article = report.get("article", {})
               merge = report.get("merge", {})
               stats = report.get("stats", {})
-              tags = "、".join(article.get("tags") or []) or ("待分类" if article.get("tag_status") == "pending" else "未分类")
+              tags = "、".join(article.get("tags") or []) or ("待分类" if str(article.get("tag_status") or "").startswith("pending") else "未分类")
               print("✅ **AGENTHOT 已收录**\n")
               print(f"- 标题：{article.get('title') or '（未解析到，保留链接）'}")
               print(f"- 公众号：{article.get('account') or '未识别'}")

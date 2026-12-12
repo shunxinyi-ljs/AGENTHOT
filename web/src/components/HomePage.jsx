@@ -53,13 +53,13 @@ export default function HomePage({
   const [sort, setSort] = useState('published_desc')
 
   const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
-  const pendingCount = useMemo(() => visible.filter((item) => item.tag_status === 'pending').length, [visible])
+  const pendingCount = useMemo(() => visible.filter((item) => String(item.tag_status || '').startsWith('pending')).length, [visible])
   const tipCount = useMemo(() => visible.filter((item) => item.tag_status === 'tip').length, [visible])
   const companyCounts = useMemo(() => countBy(visible, (item) => item.company || '其他'), [visible])
   const tagCounts = useMemo(() => {
     const map = new Map()
     for (const item of visible) {
-      if (item.tag_status === 'pending') continue
+      if (String(item.tag_status || '').startsWith('pending')) continue
       for (const tag of item.tags || []) map.set(tag, (map.get(tag) || 0) + 1)
     }
     return map
@@ -81,7 +81,7 @@ export default function HomePage({
     const picked = selectedTopics.filter((tag) => tag !== PENDING_KEY && tag !== TIP_KEY)
     const rows = visible.filter((article) => {
       if (company !== '全部' && article.company !== company) return false
-      if (selectedTopics.includes(PENDING_KEY) && article.tag_status !== 'pending') return false
+      if (selectedTopics.includes(PENDING_KEY) && !String(article.tag_status || '').startsWith('pending')) return false
       if (selectedTopics.includes(TIP_KEY) && article.tag_status !== 'tip') return false
       if (picked.length) {
         const tags = article.tags || []

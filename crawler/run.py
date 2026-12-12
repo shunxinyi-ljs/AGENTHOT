@@ -358,13 +358,14 @@ def crawl_all(args: argparse.Namespace) -> int:
             item["tags"] = old.get("tags", [])
             item["is_agent"] = old.get("is_agent")
             item["agent_confidence"] = old.get("agent_confidence")
+            item["agent_reason"] = old.get("agent_reason", "")
             item["tag_status"] = old.get("tag_status")
         else:
             to_classify.append(item)
 
     kept_ids = {item["id"] for item in all_kept}
     for row in existing_list:
-        if row["id"] not in kept_ids and row.get("tag_status") == "pending":
+        if row["id"] not in kept_ids and row.get("tag_status") in ("pending", "pending_relevance", "pending_tag"):
             retry = {**row}
             all_kept.append(retry)
             to_classify.append(retry)

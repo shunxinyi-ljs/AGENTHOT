@@ -25,7 +25,7 @@ export default function ArticleCard({
 }) {
   const [introOpen, setIntroOpen] = useState(false)
   const tags = article.tags || []
-  const pending = article.tag_status === 'pending'
+  const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
   const intro = article.intro || article.summary || ''
   const outline = article.outline || []

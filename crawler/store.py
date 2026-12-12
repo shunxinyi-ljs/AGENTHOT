@@ -10,7 +10,7 @@ from .util import article_id, dump_json, load_json, now_iso, project_root
 DATA_PATH = project_root() / "data" / "articles.json"
 PUBLIC_FIELDS = (
     "id", "company", "source", "account", "title", "url", "published_at", "intro",
-    "outline", "summary", "tags", "tag_status", "is_agent", "agent_confidence",
+    "outline", "summary", "tags", "tag_status", "is_agent", "agent_confidence", "agent_reason",
     "robots_exception", "manual_status", "collected_at",
 )
 
@@ -44,9 +44,10 @@ def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any
         "outline": [h for h in candidate.get("outline", []) if h][:30],
         "summary": "" if (candidate.get("summary") or "").strip().startswith("点击查看原文") else (candidate.get("summary") or "").strip(),
         "tags": [t for t in candidate.get("tags", []) if t][:3],
-        "tag_status": candidate.get("tag_status") or "pending",
+        "tag_status": candidate.get("tag_status") or "pending_relevance",
         "is_agent": candidate.get("is_agent"),
         "agent_confidence": candidate.get("agent_confidence"),
+        "agent_reason": (candidate.get("agent_reason") or "").strip()[:120],
         "robots_exception": bool(candidate.get("robots_exception")),
         "manual_status": candidate.get("manual_status") or "",
         "collected_at": candidate.get("collected_at") or collected_at,
@@ -90,6 +91,9 @@ def merge_articles(existing: list[dict[str, Any]], candidates: list[dict[str, An
         if record.get("agent_confidence") is not None and record["agent_confidence"] != old.get("agent_confidence"):
             old["agent_confidence"] = record["agent_confidence"]
             changed = True
+        if record.get("agent_reason") and record["agent_reason"] != old.get("agent_reason"):
+            old["agent_reason"] = record["agent_reason"]
+            changed = True
         if len(record["outline"]) > len(old.get("outline") or []):
             old["outline"] = record["outline"]
             changed = True
@@ -116,7 +120,10 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
     sources = Counter(row.get("source") or "" for row in articles)
     outlines = sum(1 for row in articles if row.get("outline"))
     intros = sum(1 for row in articles if row.get("intro"))
-    pending = sum(1 for row in articles if row.get("tag_status") == "pending")
+    pending_relevance = sum(1 for row in articles if row.get("tag_status") == "pending_relevance")
+    pending_tag = sum(1 for row in articles if row.get("tag_status") == "pending_tag")
+    pending_legacy = sum(1 for row in articles if row.get("tag_status") == "pending")
+    pending = pending_relevance + pending_tag + pending_legacy
     tip = sum(1 for row in articles if row.get("tag_status") == "tip")
     dated = [row.get("published_at") for row in articles if row.get("published_at")]
     return {
@@ -127,6 +134,8 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
         "with_outline": outlines,
         "with_intro": intros,
         "pending": pending,
+        "pending_relevance": pending_relevance,
+        "pending_tag": pending_tag,
         "tip": tip,
         "latest": max(dated) if dated else None,
         "earliest": min(dated) if dated else None,

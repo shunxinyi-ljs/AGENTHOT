@@ -6,13 +6,13 @@ export default function TopicsPage({ topics, articles, history, onNavigate }) {
   const counts = useMemo(() => {
     const map = new Map()
     for (const article of articles) {
-      if (article.tag_status === 'pending') continue
+      if (String(article.tag_status || '').startsWith('pending')) continue
       for (const tag of article.tags || []) map.set(tag, (map.get(tag) || 0) + 1)
     }
     return map
   }, [articles])
 
-  const pending = articles.filter((article) => article.tag_status === 'pending').length
+  const pending = articles.filter((article) => String(article.tag_status || '').startsWith('pending')).length
   const tagged = articles.filter((article) => article.tags?.length).length
   const rows = [...topics].sort((a, b) => (counts.get(b.name) || 0) - (counts.get(a.name) || 0))
 
@@ -26,7 +26,7 @@ export default function TopicsPage({ topics, articles, history, onNavigate }) {
           当前 <span className="grad">{topics.length}</span> 个主题
         </h1>
         <p className="hero-sub">
-          标签全部由模型从固定标签表中选出，失败文章标记待分类，不做关键词猜测。标签上限 15 个，仅在同类文章 ≥3 篇时增补。
+          分类分两段：先由模型判定是否与 Agent 相关，再对通过的文章从固定标签表选 1-3 个标签；两段都只走模型，失败分别标记待判定/待打标，不做关键词猜测。目标 10-12 个生效标签，上限 15，仅在同类文章 ≥3 篇时增补。
         </p>
         <div className="hero-stats">
           <div className="stat">

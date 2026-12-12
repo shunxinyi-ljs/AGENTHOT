@@ -1,4 +1,4 @@
-"""LLM-only topic classification and agent relevance judgement."""
+"""Two-stage LLM classification: relevance gate, then topic tagging."""
 
 from __future__ import annotations
 
@@ -15,7 +15,13 @@ from .util import load_json, project_root
 log = logging.getLogger("agentbot.classify")
 
 MAX_TAGS = 3
-BATCH_SIZE = 10
+RELEVANCE_BATCH_SIZE = 14
+TAG_BATCH_SIZE = 9
+PENDING_RELEVANCE = "pending_relevance"
+PENDING_TAG = "pending_tag"
+PENDING_STATUSES = ("pending", PENDING_RELEVANCE, PENDING_TAG)
+DONE_STATUSES = ("done", "tip")
+FALLBACK_NAMES = {"其他", "其它", "综合", "其他主题", "综合类", "misc", "other"}
 
 
 class TopicSet:
@@ -31,8 +37,13 @@ class TopicSet:
     def prompt_block(self) -> str:
         lines = []
         for topic in self.topics:
+            if is_fallback_tag(topic.get("name", "")):
+                continue
             lines.append(f"- {topic['name']}：{topic.get('description', '')}")
         return "\n".join(lines)
+
+    def selectable(self, name: Any) -> bool:
+        return isinstance(name, str) and name in self.by_name and not is_fallback_tag(name)
 
     def reload(self) -> None:
         data = load_json(project_root() / "config" / "tags.json")
@@ -41,6 +52,10 @@ class TopicSet:
             self.topics = data["topics"]
             self.by_name = {t["name"]: t for t in self.topics}
             self.names = [t["name"] for t in self.topics]
+
+
+def is_fallback_tag(name: str) -> bool:
+    return name.strip().lower() in {item.lower() for item in FALLBACK_NAMES}
 
 
 def load_topics(path: str | None = None) -> TopicSet:
@@ -113,112 +128,242 @@ def chat_json(cfg: dict[str, str], system: str, user: str, timeout: int = 90) ->
     return _parse_json_block(content)
 
 
-def _call_llm(cfg: dict[str, str], topics: TopicSet, batch: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def _results(parsed: Any) -> list[dict[str, Any]]:
+    rows = parsed.get("results", []) if isinstance(parsed, dict) else parsed
+    return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+
+
+def _truthy(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in ("true", "1", "yes")
+
+
+def _confidence(value: Any) -> float:
+    try:
+        return max(0.0, min(1.0, float(value)))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _relevance_call(
+    cfg: dict[str, str],
+    batch: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
     items = [
         {
             "id": item["id"],
             "title": item.get("title", ""),
             "summary": (item.get("summary") or "")[:160],
             "intro": (item.get("intro") or "")[:200],
+            "outline": (item.get("outline") or [])[:4],
+        }
+        for item in batch
+    ]
+    system = (
+        "你是中文技术文章的相关性闸门。只判断文章是否与 Agent / LLM 应用相关"
+        "（智能体、Agent 工程、LLM 应用与落地，不含纯传统前后端/算法/硬件）。"
+        "输出 is_agent、0 到 1 的 confidence 和一句不超过 40 字的中文理由。只输出 JSON，不要解释。"
+    )
+    user = (
+        f"文章列表：\n{json.dumps(items, ensure_ascii=False)}\n\n"
+        '输出格式：{"results":[{"id":"文章id","is_agent":true,'
+        '"confidence":0.0到1.0,"reason":"一句理由"}]}'
+    )
+    parsed = chat_json(cfg, system, user)
+    out: dict[str, dict[str, Any]] = {}
+    for row in _results(parsed):
+        aid = str(row.get("id", ""))
+        if not aid:
+            continue
+        out[aid] = {
+            "is_agent": _truthy(row.get("is_agent")),
+            "confidence": _confidence(row.get("confidence")),
+            "reason": str(row.get("reason") or "").strip()[:80],
+        }
+    return out
+
+
+def _tag_call(
+    cfg: dict[str, str],
+    topics: TopicSet,
+    batch: list[dict[str, Any]],
+) -> dict[str, list[str]]:
+    items = [
+        {
+            "id": item["id"],
+            "title": item.get("title", ""),
+            "intro": (item.get("intro") or item.get("summary") or "")[:240],
             "outline": (item.get("outline") or [])[:6],
         }
         for item in batch
     ]
     system = (
-        "你是中文技术文章分类器。先判断文章是否与 Agent / LLM 应用相关（is_agent），"
-        "再从给定主题枚举中选 1-3 个最贴切的主题。只能使用枚举内的主题名，不能创造或改写标签。"
-        "若文章与枚举都不贴切，tags 返回空数组。只输出 JSON，不要解释。"
+        "你是中文技术文章主题标注器。文章已通过 Agent 相关性闸门。"
+        "只能从给定主题枚举中选择 1-3 个最贴切的主题，不能创造、改写或翻译标签；"
+        "禁止使用“其他/综合”等兜底标签；若都不贴切，tags 返回空数组。只输出 JSON，不要解释。"
     )
     user = (
         f"主题枚举：\n{topics.prompt_block()}\n\n"
         f"文章列表：\n{json.dumps(items, ensure_ascii=False)}\n\n"
-        '输出格式：{"results":[{"id":"文章id","is_agent":true,'
-        '"confidence":0.0到1.0,"tags":["主题名"]}]}'
+        '输出格式：{"results":[{"id":"文章id","tags":["主题名"]}]}'
     )
     parsed = chat_json(cfg, system, user)
-    results = parsed.get("results", []) if isinstance(parsed, dict) else parsed
-    out: dict[str, dict[str, Any]] = {}
-    for row in results:
-        if not isinstance(row, dict):
-            continue
+    out: dict[str, list[str]] = {}
+    for row in _results(parsed):
         aid = str(row.get("id", ""))
-        raw_agent = row.get("is_agent")
-        is_agent = raw_agent if isinstance(raw_agent, bool) else str(raw_agent).lower() in ("true", "1", "yes")
-        try:
-            confidence = max(0.0, min(1.0, float(row.get("confidence"))))
-        except (TypeError, ValueError):
-            confidence = 0.0
-        tags = []
+        if not aid:
+            continue
+        tags: list[str] = []
         for tag in row.get("tags", []) or []:
-            if tag in topics.by_name and tag not in tags:
+            if topics.selectable(tag) and tag not in tags:
                 tags.append(tag)
-        if aid:
-            out[aid] = {"is_agent": is_agent, "confidence": confidence, "tags": tags[:MAX_TAGS]}
+        out[aid] = tags[:MAX_TAGS]
     return out
+
+
+def _relevance_pending(article: dict[str, Any]) -> None:
+    article["tags"] = []
+    article["tag_status"] = PENDING_RELEVANCE
+    article["is_agent"] = None
+    article["agent_confidence"] = None
+    article["agent_reason"] = ""
+
+
+def _tag_pending(article: dict[str, Any]) -> None:
+    article["tag_status"] = PENDING_TAG
 
 
 def mark_pending(articles: list[dict[str, Any]]) -> None:
     for article in articles:
-        article["tags"] = []
-        article["tag_status"] = "pending"
-        article["is_agent"] = None
-        article["agent_confidence"] = None
+        if article.get("tag_status") in DONE_STATUSES:
+            continue
+        if article.get("is_agent") is True:
+            _tag_pending(article)
+        else:
+            _relevance_pending(article)
+
+
+def _needs_relevance(article: dict[str, Any]) -> bool:
+    if article.get("tag_status") in DONE_STATUSES:
+        return False
+    if article.get("tag_status") == PENDING_TAG:
+        return False
+    return article.get("is_agent") is None
+
+
+def _needs_tags(article: dict[str, Any]) -> bool:
+    if article.get("tag_status") in DONE_STATUSES:
+        return False
+    if article.get("is_agent") is not True:
+        return False
+    return not article.get("tags") or article.get("tag_status") == PENDING_TAG
 
 
 def classify_articles(
     articles: list[dict[str, Any]],
     topics: TopicSet,
     mode: str = "auto",
-    batch_size: int = BATCH_SIZE,
+    batch_size: int | None = None,
+    relevance_batch_size: int = RELEVANCE_BATCH_SIZE,
+    tag_batch_size: int = TAG_BATCH_SIZE,
 ) -> dict[str, Any]:
-    """Classify in place with the LLM only; failures stay pending for retry."""
-    stats = {
+    """Run relevance and tagging as separate LLM stages, retrying only failed stages."""
+    stats: dict[str, Any] = {
         "mode": "llm",
-        "llm_batches": 0,
-        "llm_ok": 0,
-        "llm_failed": 0,
+        "relevance_batches": 0,
+        "relevance_ok": 0,
+        "relevance_failed": 0,
+        "relevance_articles_ok": 0,
+        "relevance_articles_failed": 0,
+        "tag_batches": 0,
+        "tag_ok": 0,
+        "tag_failed": 0,
+        "tag_articles_ok": 0,
+        "tag_articles_failed": 0,
+        "pending_relevance": 0,
+        "pending_tag": 0,
         "pending": 0,
         "agents": 0,
         "non_agents": 0,
         "untagged": 0,
+        "llm_batches": 0,
+        "llm_ok": 0,
+        "llm_failed": 0,
     }
     cfg = llm_config()
     if mode == "off" or cfg is None:
         stats["mode"] = "pending"
         mark_pending(articles)
-        stats["pending"] = len(articles)
-        return stats
+        return _finalize_stats(stats, articles)
 
-    for start in range(0, len(articles), batch_size):
-        batch = articles[start : start + batch_size]
+    relevance_queue = [item for item in articles if _needs_relevance(item)]
+    if batch_size:
+        relevance_batch_size = batch_size
+    for start in range(0, len(relevance_queue), relevance_batch_size):
+        batch = relevance_queue[start : start + relevance_batch_size]
+        stats["relevance_batches"] += 1
         try:
-            mapping = _call_llm(cfg, topics, batch)
-            stats["llm_batches"] += 1
+            mapping = _relevance_call(cfg, batch)
+            stats["relevance_ok"] += 1
             for article in batch:
                 row = mapping.get(article["id"])
                 if not row:
-                    mark_pending([article])
-                    stats["pending"] += 1
+                    _relevance_pending(article)
+                    stats["relevance_articles_failed"] += 1
                     continue
                 article["is_agent"] = row["is_agent"]
                 article["agent_confidence"] = row["confidence"]
-                article["tags"] = (
-                    [tag for tag in row["tags"] if tag in topics.by_name][:MAX_TAGS]
-                    if row["is_agent"]
-                    else []
-                )
+                article["agent_reason"] = row["reason"]
+                article["tags"] = []
+                article["tag_status"] = PENDING_TAG if row["is_agent"] else "done"
+                stats["relevance_articles_ok"] += 1
+            log.info("relevance gate classified %d/%d articles", len(mapping), len(batch))
+        except Exception as exc:  # noqa: BLE001 - provider failure leaves this stage pending
+            stats["relevance_failed"] += 1
+            stats["relevance_articles_failed"] += len(batch)
+            log.warning("relevance batch failed (%s); %d articles stay %s", exc, len(batch), PENDING_RELEVANCE)
+            for article in batch:
+                _relevance_pending(article)
+
+    tag_queue = [item for item in articles if _needs_tags(item)]
+    for start in range(0, len(tag_queue), tag_batch_size):
+        batch = tag_queue[start : start + tag_batch_size]
+        stats["tag_batches"] += 1
+        try:
+            mapping = _tag_call(cfg, topics, batch)
+            stats["tag_ok"] += 1
+            for article in batch:
+                tags = mapping.get(article["id"])
+                if not tags:
+                    _tag_pending(article)
+                    stats["tag_articles_failed"] += 1
+                    continue
+                article["tags"] = tags
                 article["tag_status"] = "done"
-                stats["llm_ok"] += 1
-                if row["is_agent"]:
-                    stats["agents"] += 1
-                    if not row["tags"]:
-                        stats["untagged"] += 1
-                else:
-                    stats["non_agents"] += 1
-            log.info("LLM classified %d/%d articles", len(mapping), len(batch))
-        except Exception as exc:  # noqa: BLE001 - provider failure leaves pending
-            stats["llm_failed"] += 1
-            log.warning("LLM batch failed (%s); %d articles stay pending", exc, len(batch))
-            mark_pending(batch)
-            stats["pending"] += len(batch)
+                stats["tag_articles_ok"] += 1
+            log.info("tag stage classified %d/%d articles", len([k for k in mapping]), len(batch))
+        except Exception as exc:  # noqa: BLE001 - provider failure leaves this stage pending
+            stats["tag_failed"] += 1
+            stats["tag_articles_failed"] += len(batch)
+            log.warning("tag batch failed (%s); %d articles stay %s", exc, len(batch), PENDING_TAG)
+            for article in batch:
+                _tag_pending(article)
+
+    return _finalize_stats(stats, articles)
+
+
+def _finalize_stats(stats: dict[str, Any], articles: list[dict[str, Any]]) -> dict[str, Any]:
+    stats["pending_relevance"] = sum(1 for a in articles if a.get("tag_status") == PENDING_RELEVANCE)
+    stats["pending_tag"] = sum(1 for a in articles if a.get("tag_status") == PENDING_TAG)
+    stats["pending"] = sum(1 for a in articles if a.get("tag_status") in PENDING_STATUSES)
+    stats["agents"] = sum(1 for a in articles if a.get("is_agent") is True)
+    stats["non_agents"] = sum(1 for a in articles if a.get("is_agent") is False)
+    stats["untagged"] = sum(
+        1 for a in articles
+        if a.get("is_agent") is True and a.get("tag_status") == "done" and not a.get("tags")
+    )
+    stats["llm_batches"] = stats["relevance_batches"] + stats["tag_batches"]
+    stats["llm_ok"] = stats["relevance_ok"] + stats["tag_ok"]
+    stats["llm_failed"] = stats["relevance_failed"] + stats["tag_failed"]
     return stats
