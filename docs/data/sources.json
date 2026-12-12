@@ -9,16 +9,10 @@
     "timeout_sec": 30,
     "min_delay_sec": 2.2,
     "max_pages_per_run": 10,
-    "respect_robots": true
+    "respect_robots": true,
+    "connect_timeout_sec": 15
   },
   "filters": {
-    "agent_keywords": [
-      "agent", "智能体", "大模型", "llm", "rag", "检索增强", "工具调用", "mcp",
-      "多智能体", "推理", "ai coding", "ai-coding", "coding agent", "claude",
-      "cursor", "gpt", "生成式", "aigc", "多模态", "具身", "数字员工",
-      "prompt", "提示词", "向量", "微调", "评测", "benchmark", "ai 助手",
-      "ai助手", "ai 应用", "ai应用", "ai 全栈", "ai开发", "ai 开发", "大模型应用"
-    ],
     "marketing_title_patterns": [
       "优惠", "促销", "代金券", "折扣", "特价", "首购", "续费", "报价", "价格",
       "多少钱", "怎么选", "选购", "购买指南", "采购", "返现", "领取", "活动价",
