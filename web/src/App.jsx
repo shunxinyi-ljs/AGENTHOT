@@ -6,6 +6,8 @@ import FavoritesDrawer from './components/FavoritesDrawer.jsx'
 import TopicsPage from './components/TopicsPage.jsx'
 
 const FAV_KEY = 'agenthot:favorites:v1'
+const QUEUE_KEY = 'agenthot:favorites-queue:v1'
+const IMPORT_KEY = 'agenthot:favorites-import-v1'
 const BASE = import.meta.env.BASE_URL || './'
 export const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'YOUR_GITHUB_NAME/AGENTHOT'
 
@@ -21,6 +23,20 @@ function readFavorites() {
     return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : []
   } catch {
     return []
+  }
+}
+
+function readQueue() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(QUEUE_KEY) || '{}')
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {}
+    const queue = {}
+    for (const [id, action] of Object.entries(parsed)) {
+      if (typeof id === 'string' && (action === 'add' || action === 'remove')) queue[id] = action
+    }
+    return queue
+  } catch {
+    return {}
   }
 }
 
@@ -44,6 +60,11 @@ export default function App() {
     tagHistory: [],
   })
   const [favorites, setFavorites] = useState(readFavorites)
+  const [queue, setQueue] = useState(readQueue)
+  const [favoriteOnly, setFavoriteOnly] = useState(false)
+  const [importPrompt, setImportPrompt] = useState(
+    () => readFavorites().length > 0 && !localStorage.getItem(IMPORT_KEY),
+  )
   const [favoritesOpen, setFavoritesOpen] = useState(false)
   const [toast, setToast] = useState('')
 
@@ -91,13 +112,78 @@ export default function App() {
   }, [favorites])
 
   useEffect(() => {
+    localStorage.setItem(QUEUE_KEY, JSON.stringify(queue))
+  }, [queue])
+
+  useEffect(() => {
     if (!toast) return undefined
     const timer = window.setTimeout(() => setToast(''), 2200)
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  const toggleFavorite = (id) => {
+  const toggleLocalFavorite = (id) => {
     setFavorites((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [id, ...prev]))
+  }
+
+  const favoriteIds = useMemo(() => {
+    const ids = new Set()
+    for (const article of data.articles) {
+      if (article.favorite === true) ids.add(article.id)
+    }
+    return ids
+  }, [data.articles])
+
+  const toggleFavorite = (id) => {
+    setQueue((prev) => {
+      const next = { ...prev }
+      if (next[id]) {
+        delete next[id]
+        return next
+      }
+      const article = data.articles.find((row) => row.id === id)
+      next[id] = article && article.favorite === true ? 'remove' : 'add'
+      return next
+    })
+  }
+
+  const pendingCount = Object.keys(queue).length
+
+  const favoriteIssue = useMemo(() => {
+    const add = []
+    const remove = []
+    for (const [id, action] of Object.entries(queue)) {
+      if (action === 'add') add.push(id)
+      else if (action === 'remove') remove.push(id)
+    }
+    if (!add.length && !remove.length) return null
+    const title = `[收藏] 同步我的收藏（+${add.length} / -${remove.length}）`
+    const lines = ['<!-- favorites-sync -->']
+    if (add.length) lines.push(`add: ${add.join(',')}`)
+    if (remove.length) lines.push(`remove: ${remove.join(',')}`)
+    const body = lines.join('\n')
+    const href = `https://github.com/${GITHUB_REPO}/issues/new?${new URLSearchParams({ title, body }).toString()}`
+    return { title, body, href }
+  }, [queue])
+
+  const importLocalFavorites = () => {
+    localStorage.setItem(IMPORT_KEY, 'imported')
+    setImportPrompt(false)
+    const known = new Map(data.articles.map((article) => [article.id, article]))
+    setQueue((prev) => {
+      const next = { ...prev }
+      for (const id of favorites) {
+        const article = known.get(id)
+        if (!article || article.favorite === true) continue
+        if (!next[id]) next[id] = 'add'
+      }
+      return next
+    })
+    setToast('已加入待提交队列，确认后点「提交收藏」')
+  }
+
+  const dismissImport = () => {
+    localStorage.setItem(IMPORT_KEY, 'dismissed')
+    setImportPrompt(false)
   }
 
   const favoriteArticles = useMemo(
@@ -130,13 +216,32 @@ export default function App() {
       <Header
         route={route}
         onNavigate={go}
-        favoriteCount={favorites.length}
-        onOpenFavorites={() => setFavoritesOpen(true)}
+        favoriteCount={favoriteIds.size}
+        onOpenFavorites={() => {
+          go('home')
+          setFavoriteOnly(true)
+        }}
         updatedAt={data.report?.generated_at}
         total={visibleArticles.length}
       />
 
       <main className="page">
+        {!data.loading && !data.error && route === 'home' && importPrompt ? (
+          <div className="import-banner">
+            <div>
+              <strong>检测到本机旧收藏 {favorites.length} 篇</strong>
+              <span>可以把它们导入待提交队列，确认后统一提交到站点；不会自动提交。</span>
+            </div>
+            <div className="import-actions">
+              <button className="primary-btn" onClick={importLocalFavorites}>
+                导入待提交
+              </button>
+              <button className="ghost-btn" onClick={dismissImport}>
+                暂不
+              </button>
+            </div>
+          </div>
+        ) : null}
         {data.loading ? (
           <div className="state-panel">
             <div className="loader" />
@@ -162,9 +267,15 @@ export default function App() {
             articles={data.articles}
             topics={data.topics}
             companyColors={companyColors}
-            favorites={favorites}
+            favoriteIds={favoriteIds}
+            queue={queue}
+            queuedCount={pendingCount}
+            favoriteIssue={favoriteIssue}
+            favoriteOnly={favoriteOnly}
+            onFavoriteOnlyChange={setFavoriteOnly}
             onToggleFavorite={toggleFavorite}
             onOpenFavorites={() => setFavoritesOpen(true)}
+            localFavoriteCount={favorites.length}
             report={data.report}
           />
         )}
@@ -204,8 +315,9 @@ export default function App() {
         open={favoritesOpen}
         articles={favoriteArticles}
         onClose={() => setFavoritesOpen(false)}
-        onRemove={toggleFavorite}
+        onRemove={toggleLocalFavorite}
         onClear={() => setFavorites([])}
+        onImport={importLocalFavorites}
         onToast={setToast}
       />
 

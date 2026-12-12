@@ -42,9 +42,15 @@ export default function HomePage({
   articles,
   topics,
   companyColors,
-  favorites,
+  favoriteIds,
+  queue,
+  queuedCount,
+  favoriteIssue,
+  favoriteOnly,
+  onFavoriteOnlyChange,
   onToggleFavorite,
   onOpenFavorites,
+  localFavoriteCount,
   report,
 }) {
   const [company, setCompany] = useState('全部')
@@ -53,6 +59,10 @@ export default function HomePage({
   const [sort, setSort] = useState('published_desc')
 
   const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
+  const favoriteCount = useMemo(
+    () => visible.filter((item) => favoriteIds.has(item.id)).length,
+    [visible, favoriteIds],
+  )
   const pendingCount = useMemo(() => visible.filter((item) => String(item.tag_status || '').startsWith('pending')).length, [visible])
   const tipCount = useMemo(() => visible.filter((item) => item.tag_status === 'tip').length, [visible])
   const companyCounts = useMemo(() => countBy(visible, (item) => item.company || '其他'), [visible])
@@ -80,6 +90,7 @@ export default function HomePage({
     const q = query.trim().toLowerCase()
     const picked = selectedTopics.filter((tag) => tag !== PENDING_KEY && tag !== TIP_KEY)
     const rows = visible.filter((article) => {
+      if (favoriteOnly && !favoriteIds.has(article.id)) return false
       if (company !== '全部' && article.company !== company) return false
       if (selectedTopics.includes(PENDING_KEY) && !String(article.tag_status || '').startsWith('pending')) return false
       if (selectedTopics.includes(TIP_KEY) && article.tag_status !== 'tip') return false
@@ -102,7 +113,7 @@ export default function HomePage({
       return haystack.includes(q)
     })
     return sortArticles(rows, sort)
-  }, [visible, company, selectedTopics, query, sort])
+  }, [visible, favoriteOnly, favoriteIds, company, selectedTopics, query, sort])
 
   const latestDate = useMemo(
     () => visible.reduce((max, row) => ((row.published_at || '') > max ? row.published_at : max), ''),
@@ -124,9 +135,10 @@ export default function HomePage({
     setCompany('全部')
     setSelectedTopics([])
     setQuery('')
+    onFavoriteOnlyChange(false)
   }
 
-  const activeFilters = company !== '全部' || selectedTopics.length > 0 || query.trim() !== ''
+  const activeFilters = favoriteOnly || company !== '全部' || selectedTopics.length > 0 || query.trim() !== ''
   const sourceCount = Object.keys(report?.stats?.by_source || {}).length || companies.length
 
   return (
@@ -188,6 +200,25 @@ export default function HomePage({
           </label>
 
           <div className="toolbar-right">
+            <span className={`pending-pill ${queuedCount ? 'is-on' : ''}`}>待提交 {queuedCount} 条</span>
+            {favoriteIssue ? (
+              <a
+                className="primary-btn"
+                href={favoriteIssue.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="生成预填好的 GitHub Issue，提交后一两分钟两端同步"
+              >
+                提交收藏
+              </a>
+            ) : (
+              <button className="primary-btn" disabled>
+                提交收藏
+              </button>
+            )}
+            <button className="ghost-btn" onClick={onOpenFavorites}>
+              本地收藏{localFavoriteCount ? ` ${localFavoriteCount}` : ''}
+            </button>
             <label className="sort-box">
               <span>排序</span>
               <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="排序方式">
@@ -198,8 +229,19 @@ export default function HomePage({
                 ))}
               </select>
             </label>
-            <button className="ghost-btn" onClick={onOpenFavorites}>
-              我的收藏
+          </div>
+        </div>
+
+        <div className="filter-row">
+          <span className="filter-label">我的</span>
+          <div className="chip-scroll">
+            <button
+              className={`chip chip--fav ${favoriteOnly ? 'is-active' : ''}`}
+              onClick={() => onFavoriteOnlyChange(!favoriteOnly)}
+              aria-pressed={favoriteOnly}
+              title="只显示已同步到站点的收藏"
+            >
+              ★ 我的收藏 <em>{favoriteCount}</em>
             </button>
           </div>
         </div>
@@ -265,6 +307,7 @@ export default function HomePage({
         <div className="result-line">
           <span>
             共 <strong>{visible.length}</strong> 篇，当前显示 <strong>{filtered.length}</strong> 篇
+            {favoriteOnly ? ' · 仅看我的收藏' : ''}
             {selectedTopics.length ? ` · 已选 ${selectedTopics.length} 个主题` : ''}
           </span>
           {activeFilters ? (
@@ -282,7 +325,9 @@ export default function HomePage({
               key={article.id}
               article={article}
               color={companyColors[article.company] || hashColor(article.company || '其他')}
-              favorite={favorites.includes(article.id)}
+              favorite={favoriteIds.has(article.id)}
+              publishedFavorite={article.favorite === true}
+              pendingAction={queue[article.id] || ''}
               onToggleFavorite={() => onToggleFavorite(article.id)}
               onTagClick={toggleTopic}
               selectedTopics={selectedTopics}
@@ -292,8 +337,12 @@ export default function HomePage({
       ) : (
         <div className="empty-state">
           <div className="empty-flame">△</div>
-          <h3>这口锅里暂时没有文章</h3>
-          <p>换个关键词，或者清除公司 / 主题筛选试试。</p>
+          <h3>{favoriteOnly ? '我的收藏还是空的' : '这口锅里暂时没有文章'}</h3>
+          <p>
+            {favoriteOnly
+              ? '在卡片上点「收藏」，再到右上角「提交收藏」生成同步 Issue，一两分钟后两端都能看到。'
+              : '换个关键词，或者清除公司 / 主题筛选试试。'}
+          </p>
           {activeFilters ? (
             <button className="primary-btn" onClick={resetFilters}>
               清除筛选

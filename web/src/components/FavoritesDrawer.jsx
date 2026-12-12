@@ -17,7 +17,7 @@ function formatDate(value) {
   return String(value).slice(0, 10)
 }
 
-export default function FavoritesDrawer({ open, articles, onClose, onRemove, onClear, onToast }) {
+export default function FavoritesDrawer({ open, articles, onClose, onRemove, onClear, onImport, onToast }) {
   useEffect(() => {
     if (!open) return undefined
     const onKey = (event) => {
@@ -77,15 +77,23 @@ export default function FavoritesDrawer({ open, articles, onClose, onRemove, onC
       >
         <div className="drawer-head">
           <div>
-            <h2>我的收藏</h2>
-            <p className="muted">{articles.length} 篇文章 · 保存在本机 localStorage</p>
+            <h2>本地收藏（旧）</h2>
+            <p className="muted">{articles.length} 篇 · 只保存在这台设备</p>
           </div>
           <button className="icon-btn" onClick={onClose} aria-label="关闭收藏夹">
             ×
           </button>
         </div>
 
+        <p className="drawer-note">
+          现在「我的收藏」是站点分类：在卡片上点「收藏」，再到工具栏「提交收藏」生成同步 Issue，
+          一两分钟后手机和电脑都能筛到同一批文章。这里的旧收藏可以导入待提交队列。
+        </p>
+
         <div className="drawer-actions">
+          <button className="primary-btn" onClick={onImport} disabled={!articles.length}>
+            导入到待提交
+          </button>
           <button className="ghost-btn" onClick={exportJSON}>
             导出 JSON
           </button>
@@ -123,7 +131,7 @@ export default function FavoritesDrawer({ open, articles, onClose, onRemove, onC
           ) : (
             <div className="drawer-empty">
               <span>♡</span>
-              <p>还没有收藏。点卡片右上角的心形，把想读的文章先囤起来。</p>
+              <p>没有旧版本机收藏。新收藏请在卡片上点「收藏」，再用工具栏「提交收藏」同步到站点。</p>
             </div>
           )}
         </div>

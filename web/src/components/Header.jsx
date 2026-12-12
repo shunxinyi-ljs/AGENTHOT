@@ -35,7 +35,7 @@ export default function Header({ route, onNavigate, favoriteCount, onOpenFavorit
           <span className="header-stat" title={updatedAt ? `数据更新于 ${updatedAt}` : ''}>
             {total ? `${total} 篇` : '—'}
           </span>
-          <button className="favorite-btn" onClick={onOpenFavorites} aria-label="打开收藏夹">
+          <button className="favorite-btn" onClick={onOpenFavorites} aria-label="查看我的收藏">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path
                 d="M12 20.3l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.6 11.4L12 20.3z"

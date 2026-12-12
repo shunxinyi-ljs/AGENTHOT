@@ -81,7 +81,13 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
         "你是技术站点标签管理员。必须结合标题与首段判断待归类文章实际讲的内容，"
         "不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准。"
         "只有当现有标签无法覆盖其中的某类概念时，才新增一个粗粒度中文标签，名称 2-8 个字，"
-        "不得与现有标签同义或包含关系，禁止“其他/综合”等兜底标签。只输出 JSON。"
+        "不得与现有标签同义或包含关系，禁止“其他/综合”等兜底标签。"
+        + (
+            f"禁止新增受保护分类：{'、'.join(sorted(topics.protected))}，它们由用户手动维护。"
+            if topics.protected
+            else ""
+        )
+        + "只输出 JSON。"
     )
     user = (
         f"现有标签：{', '.join(topics.names)}\n\n"
@@ -105,7 +111,13 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
     evidence = [str(aid) for aid in cluster.get("evidence", []) if str(aid)]
     valid_ids = {item["id"] for item in sample}
     evidence = [aid for aid in evidence if aid in valid_ids]
-    if not (2 <= len(name) <= 8) or is_fallback_tag(name) or name in topics.by_name or _similar(name, topics.names):
+    if (
+        not (2 <= len(name) <= 8)
+        or is_fallback_tag(name)
+        or topics.is_protected(name)
+        or name in topics.by_name
+        or _similar(name, topics.names)
+    ):
         return None
 
     data = load_json(TAGS_PATH, default={})
@@ -129,14 +141,23 @@ def maybe_merge_topics(topics: TopicSet, articles: list[dict[str, Any]]) -> dict
     cfg = llm_config()
     if cfg is None or len(topics.topics) < 2:
         return None
-    counts = {name: 0 for name in topics.names}
+    mergeable = [name for name in topics.names if not topics.is_protected(name)]
+    if len(mergeable) < 2:
+        return None
+    counts = {name: 0 for name in mergeable}
     for item in articles:
         for tag in item.get("tags") or []:
             if tag in counts:
                 counts[tag] += 1
     system = (
         "你是技术站点标签管理员。只把语义明显重复或相互包含的标签合并，"
-        "不要为了减少标签数量而合并不同概念，也不能新增标签。只输出 JSON。"
+        "不要为了减少标签数量而合并不同概念，也不能新增标签。"
+        + (
+            f"受保护分类（{'、'.join(sorted(topics.protected))}）不参与合并，也不能作为合并目标。"
+            if topics.protected
+            else ""
+        )
+        + "只输出 JSON。"
     )
     user = (
         f"现有标签（含文章数）：{counts}\n\n"
@@ -153,7 +174,13 @@ def maybe_merge_topics(topics: TopicSet, articles: list[dict[str, Any]]) -> dict
         return None
     source = str(merge.get("from") or "")
     target = str(merge.get("to") or "")
-    if source not in topics.by_name or target not in topics.by_name or source == target:
+    if (
+        source not in topics.by_name
+        or target not in topics.by_name
+        or source == target
+        or topics.is_protected(source)
+        or topics.is_protected(target)
+    ):
         return None
     evidence = [item["id"] for item in articles if source in (item.get("tags") or [])]
 

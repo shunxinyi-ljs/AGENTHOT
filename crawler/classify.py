@@ -32,20 +32,34 @@ class TopicSet:
         self.topics = data.get("topics", [])
         self.by_name = {t["name"]: t for t in self.topics}
         self.names = [t["name"] for t in self.topics]
+        self.protected = {
+            str(name).strip()
+            for name in data.get("protected_tags") or []
+            if str(name).strip()
+        }
 
     def keywords(self, name: str) -> list[str]:
         return self.by_name.get(name, {}).get("keywords", [])
 
+    def is_protected(self, name: Any) -> bool:
+        return isinstance(name, str) and name.strip() in self.protected
+
     def prompt_block(self) -> str:
         lines = []
         for topic in self.topics:
-            if is_fallback_tag(topic.get("name", "")):
+            name = topic.get("name", "")
+            if is_fallback_tag(name) or self.is_protected(name):
                 continue
-            lines.append(f"- {topic['name']}：{topic.get('description', '')}")
+            lines.append(f"- {name}：{topic.get('description', '')}")
         return "\n".join(lines)
 
     def selectable(self, name: Any) -> bool:
-        return isinstance(name, str) and name in self.by_name and not is_fallback_tag(name)
+        return (
+            isinstance(name, str)
+            and name in self.by_name
+            and not is_fallback_tag(name)
+            and not self.is_protected(name)
+        )
 
     def reload(self) -> None:
         data = load_json(project_root() / "config" / "tags.json")
@@ -54,6 +68,11 @@ class TopicSet:
             self.topics = data["topics"]
             self.by_name = {t["name"]: t for t in self.topics}
             self.names = [t["name"] for t in self.topics]
+            self.protected = {
+                str(name).strip()
+                for name in data.get("protected_tags") or []
+                if str(name).strip()
+            }
 
 
 def is_fallback_tag(name: str) -> bool:
@@ -220,6 +239,12 @@ def _tag_call(
     batch: list[dict[str, Any]],
 ) -> dict[str, list[str]]:
     items = [_classify_item(item) for item in batch]
+    protected_note = ""
+    if topics.protected:
+        protected_note = (
+            f"禁止输出受保护分类：{'、'.join(sorted(topics.protected))}"
+            "（这些分类由用户手动维护，不属于主题标签）；"
+        )
     system = (
         "你是中文技术文章主题标注器。文章已通过 Agent 相关性闸门。"
         "必须结合标题、首段（intro）与大纲判断，不得仅凭标题关键词下结论；"
@@ -227,6 +252,7 @@ def _tag_call(
         "先提炼文章实际讲的核心内容（例如取数、SQL 生成、评测框架、推理基础设施等），再选择最贴切的现有主题；"
         "选择数量按文章内容判断；同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；"
         "不能创造、改写或翻译标签；禁止使用“其他/综合”等兜底标签；"
+        f"{protected_note}"
         "若现有标签都过于笼统或语义不贴切，不要硬塞，tags 返回空数组，交给标签管理员判断是否新增。"
         "只输出 JSON，不要解释。"
     )
@@ -246,6 +272,9 @@ def _tag_call(
             raw_tags = [raw_tags]
         tags: list[str] = []
         for tag in raw_tags:
+            if topics.is_protected(tag):
+                log.warning("dropped protected category %r returned for %s", tag, aid)
+                continue
             if topics.selectable(tag) and tag not in tags:
                 tags.append(tag)
         out[aid] = tags

@@ -19,11 +19,15 @@ export default function ArticleCard({
   article,
   color,
   favorite,
+  publishedFavorite,
+  pendingAction,
   onToggleFavorite,
   onTagClick,
   selectedTopics,
 }) {
   const [introOpen, setIntroOpen] = useState(false)
+  const queued = Boolean(pendingAction)
+  const favLabel = queued ? '已加入待提交' : favorite ? '取消收藏' : '收藏'
   const tags = article.tags || []
   const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
@@ -36,18 +40,31 @@ export default function ArticleCard({
   return (
     <article className="card" style={{ '--accent': color }}>
       <div className="card-top">
-        <span className="company-pill">
-          <i className="dot" />
-          {article.company || '其他'}
-        </span>
+        <div className="card-top-left">
+          <span className="company-pill">
+            <i className="dot" />
+            {article.company || '其他'}
+          </span>
+          {publishedFavorite ? (
+            <span className="fav-badge" title="已同步到站点「我的收藏」">
+              ★ 已收藏
+            </span>
+          ) : null}
+        </div>
         <button
-          className={`card-fav ${favorite ? 'is-on' : ''}`}
+          className={`card-fav ${queued ? 'is-pending' : favorite ? 'is-on' : ''}`}
           onClick={onToggleFavorite}
-          aria-pressed={favorite}
-          aria-label={favorite ? '取消收藏' : '收藏文章'}
-          title={favorite ? '取消收藏' : '收藏文章'}
+          aria-pressed={queued || favorite}
+          aria-label={favLabel}
+          title={
+            queued
+              ? '点击从待提交队列移除'
+              : favorite
+                ? '取消收藏（加入待提交队列）'
+                : '收藏（加入待提交队列）'
+          }
         >
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
             <path
               d="M12 20.3l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.6 11.4L12 20.3z"
               fill={favorite ? 'currentColor' : 'none'}
@@ -55,6 +72,7 @@ export default function ArticleCard({
               strokeWidth="1.6"
             />
           </svg>
+          <span>{favLabel}</span>
         </button>
       </div>
 

@@ -2,6 +2,9 @@
   "version": 3,
   "generated_at": "2026-12-13T01:30:00+08:00",
   "source": "llm-only+overrides",
+  "protected_tags": [
+    "我的收藏"
+  ],
   "note": "唯一标签表：种子 10 个领域标签；LLM 只能输出表内标签，失败文章标 pending；config/tag-overrides.json 优先级最高。标签数量由模型按内容判断，不设目标和上限；同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部。",
   "topics": [
     {

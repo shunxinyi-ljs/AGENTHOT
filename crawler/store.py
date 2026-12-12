@@ -11,7 +11,7 @@ DATA_PATH = project_root() / "data" / "articles.json"
 PUBLIC_FIELDS = (
     "id", "company", "source", "account", "title", "url", "published_at", "intro",
     "outline", "summary", "tags", "tag_status", "is_agent", "agent_confidence", "agent_reason",
-    "robots_exception", "manual_status", "collected_at",
+    "robots_exception", "manual_status", "collected_at", "favorite",
 )
 
 
@@ -51,6 +51,7 @@ def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any
         "robots_exception": bool(candidate.get("robots_exception")),
         "manual_status": candidate.get("manual_status") or "",
         "collected_at": candidate.get("collected_at") or collected_at,
+        "favorite": bool(candidate.get("favorite")),
     }
     return {k: record[k] for k in PUBLIC_FIELDS}
 
@@ -137,6 +138,7 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
         "pending_relevance": pending_relevance,
         "pending_tag": pending_tag,
         "tip": tip,
+        "favorites": sum(1 for row in articles if row.get("favorite") is True),
         "latest": max(dated) if dated else None,
         "earliest": min(dated) if dated else None,
     }
