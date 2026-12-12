@@ -214,8 +214,11 @@ def _tag_call(
         aid = str(row.get("id", ""))
         if not aid:
             continue
+        raw_tags = row.get("tags") or []
+        if isinstance(raw_tags, str):
+            raw_tags = [raw_tags]
         tags: list[str] = []
-        for tag in row.get("tags", []) or []:
+        for tag in raw_tags:
             if topics.selectable(tag) and tag not in tags:
                 tags.append(tag)
         out[aid] = tags[:MAX_TAGS]

@@ -404,6 +404,13 @@ def crawl_all(args: argparse.Namespace) -> int:
     save_articles(merged)
     report["merge"] = {**merge_stats, "duplicate": duplicates}
     report["stats"] = dataset_stats(merged)
+    by_tag = report["stats"].get("by_tag", {})
+    report["tag_support"] = {
+        "topic_count": len(topics.names),
+        "active_count": sum(1 for count in by_tag.values() if count >= 3),
+        "active": {name: count for name, count in by_tag.items() if count >= 3},
+        "below_min": {name: count for name, count in by_tag.items() if count < 3},
+    }
     dump_json(REPORT_PATH, report)
     print_summary(report)
     return 0
