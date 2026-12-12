@@ -785,7 +785,6 @@ code {
 }
 
 .card-title a {
-  background-image: linear-gradient(transparent, transparent);
   transition: color 0.16s ease;
 }
 

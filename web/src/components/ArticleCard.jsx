@@ -17,6 +17,8 @@ function hostOf(url) {
 
 export default function ArticleCard({
   article,
+  detail,
+  onNeedDetail,
   color,
   favorite,
   publishedFavorite,
@@ -31,14 +33,19 @@ export default function ArticleCard({
   const tags = article.tags || []
   const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
-  const intro = article.intro || article.summary || ''
-  const outline = article.outline || []
+  const intro = detail?.intro || article.intro || article.summary || ''
+  const outline = detail?.outline || article.outline || []
   const shown = outline.slice(0, 3)
   const rest = outline.length - shown.length
   const host = hostOf(article.url)
 
   return (
-    <article className="card" style={{ '--accent': color }}>
+    <article
+      className="card"
+      style={{ '--accent': color }}
+      onMouseEnter={onNeedDetail}
+      onFocus={onNeedDetail}
+    >
       <div className="card-top">
         <div className="card-top-left">
           <span className="company-pill">
@@ -94,7 +101,12 @@ export default function ArticleCard({
       ) : null}
 
       {outline.length ? (
-        <details className="card-outline">
+        <details
+          className="card-outline"
+          onToggle={(event) => {
+            if (event.currentTarget.open) onNeedDetail?.()
+          }}
+        >
           <summary>
             <span>章节大纲</span>
             <em>{outline.length} 节</em>

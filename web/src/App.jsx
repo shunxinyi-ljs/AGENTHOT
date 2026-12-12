@@ -1,20 +1,42 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Header from './components/Header.jsx'
 import HomePage from './components/HomePage.jsx'
-import SubmitPage from './components/SubmitPage.jsx'
-import FavoritesDrawer from './components/FavoritesDrawer.jsx'
-import TopicsPage from './components/TopicsPage.jsx'
+
+const SubmitPage = lazy(() => import('./components/SubmitPage.jsx'))
+const TopicsPage = lazy(() => import('./components/TopicsPage.jsx'))
+const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer.jsx'))
 
 const FAV_KEY = 'agenthot:favorites:v1'
 const QUEUE_KEY = 'agenthot:favorites-queue:v1'
 const IMPORT_KEY = 'agenthot:favorites-import-v1'
+const INDEX_CACHE_KEY = 'agenthot:articles-index:v1'
+const META_CACHE_KEY = 'agenthot:meta:v1'
+const DETAILS_CACHE_KEY = 'agenthot:articles-details:v1'
 const BASE = import.meta.env.BASE_URL || './'
+const DATA_VERSION = __DATA_VERSION__
 export const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'YOUR_GITHUB_NAME/AGENTHOT'
 
 async function fetchJSON(path) {
   const resp = await fetch(`${BASE}${path}`, { cache: 'no-cache' })
   if (!resp.ok) throw new Error(`加载 ${path} 失败：HTTP ${resp.status}`)
   return resp.json()
+}
+
+function readCache(key) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) || 'null')
+    return parsed && parsed.v === DATA_VERSION ? parsed : null
+  } catch {
+    return null
+  }
+}
+
+function writeCache(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value))
+  } catch {
+    // Ignore quota errors; the network copy is still authoritative.
+  }
 }
 
 function readFavorites() {
@@ -47,18 +69,28 @@ function currentRoute() {
   return 'home'
 }
 
+const PAGE_FALLBACK = (
+  <div className="state-panel">
+    <div className="loader" />
+    <p>正在加载页面…</p>
+  </div>
+)
+
 export default function App() {
   const [route, setRoute] = useState(currentRoute)
-  const [data, setData] = useState({
-    loading: true,
+  const cachedIndex = useMemo(() => readCache(INDEX_CACHE_KEY), [])
+  const cachedMeta = useMemo(() => readCache(META_CACHE_KEY), [])
+  const [data, setData] = useState(() => ({
+    loading: !(cachedIndex && Array.isArray(cachedIndex.rows)),
     error: '',
-    articles: [],
-    topics: [],
-    companies: [],
-    report: null,
-    sources: null,
-    tagHistory: [],
-  })
+    articles: Array.isArray(cachedIndex?.rows) ? cachedIndex.rows : [],
+    topics: cachedMeta?.topics || [],
+    companies: cachedMeta?.companies || [],
+    report: cachedMeta?.report || null,
+    tagHistory: cachedMeta?.tagHistory || [],
+  }))
+  const [details, setDetails] = useState(null)
+  const detailsPromise = useRef(null)
   const [favorites, setFavorites] = useState(readFavorites)
   const [queue, setQueue] = useState(readQueue)
   const [favoriteOnly, setFavoriteOnly] = useState(false)
@@ -80,32 +112,70 @@ export default function App() {
   useEffect(() => {
     let alive = true
     Promise.all([
-      fetchJSON('data/articles.json'),
-      fetchJSON('data/tags.json').catch(() => ({ topics: [] })),
-      fetchJSON('data/sources.json').catch(() => ({ companies: [] })),
-      fetchJSON('data/crawl-report.json').catch(() => null),
-      fetchJSON('data/tags-history.json').catch(() => []),
+      fetchJSON(`data/articles-index.json?v=${DATA_VERSION}`),
+      fetchJSON(`data/site-meta.json?v=${DATA_VERSION}`).catch(() => null),
     ])
-      .then(([articles, tags, sources, report, tagHistory]) => {
+      .then(([articles, meta]) => {
         if (!alive) return
+        const rows = Array.isArray(articles) ? articles : []
+        const topics = Array.isArray(meta?.topics) ? meta.topics : []
+        const companies = Array.isArray(meta?.companies) ? meta.companies : []
+        const report = meta?.report || null
+        const history = Array.isArray(meta?.tagHistory) ? meta.tagHistory : []
         setData({
           loading: false,
           error: '',
-          articles: Array.isArray(articles) ? articles : [],
-          topics: tags.topics || [],
-          companies: sources.companies || [],
+          articles: rows,
+          topics,
+          companies,
           report,
-          sources,
-          tagHistory: Array.isArray(tagHistory) ? tagHistory : [],
+          tagHistory: history,
         })
+        writeCache(INDEX_CACHE_KEY, { v: DATA_VERSION, rows })
+        writeCache(META_CACHE_KEY, { v: DATA_VERSION, topics, companies, report, tagHistory: history })
       })
       .catch((error) => {
-        if (alive) setData((prev) => ({ ...prev, loading: false, error: error.message }))
+        if (!alive) return
+        setData((prev) =>
+          prev.articles.length
+            ? { ...prev, loading: false }
+            : { ...prev, loading: false, error: error.message },
+        )
       })
     return () => {
       alive = false
     }
   }, [])
+
+  const ensureDetails = useCallback(() => {
+    if (detailsPromise.current) return detailsPromise.current
+    const cached = readCache(DETAILS_CACHE_KEY)
+    if (cached && Array.isArray(cached.rows)) {
+      setDetails(new Map(cached.rows.map((row) => [row.id, row])))
+    }
+    detailsPromise.current = fetchJSON(`data/articles-details.json?v=${DATA_VERSION}`)
+      .then((rows) => {
+        const list = Array.isArray(rows) ? rows : []
+        setDetails(new Map(list.map((row) => [row.id, row])))
+        writeCache(DETAILS_CACHE_KEY, { v: DATA_VERSION, rows: list })
+        return list
+      })
+      .catch(() => {
+        detailsPromise.current = null
+        return null
+      })
+    return detailsPromise.current
+  }, [])
+
+  useEffect(() => {
+    if (data.loading) return undefined
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => ensureDetails(), { timeout: 2000 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = window.setTimeout(() => ensureDetails(), 1500)
+    return () => window.clearTimeout(id)
+  }, [data.loading, ensureDetails])
 
   useEffect(() => {
     localStorage.setItem(FAV_KEY, JSON.stringify(favorites))
@@ -254,14 +324,18 @@ export default function App() {
             <p className="muted">请先运行 <code>python -m crawler.run</code> 与 <code>npm run build</code>。</p>
           </div>
         ) : route === 'submit' ? (
-          <SubmitPage repo={GITHUB_REPO} onToast={setToast} companies={data.companies} />
+          <Suspense fallback={PAGE_FALLBACK}>
+            <SubmitPage repo={GITHUB_REPO} onToast={setToast} companies={data.companies} />
+          </Suspense>
         ) : route === 'topics' ? (
-          <TopicsPage
-            topics={data.topics}
-            articles={visibleArticles}
-            history={data.tagHistory}
-            onNavigate={go}
-          />
+          <Suspense fallback={PAGE_FALLBACK}>
+            <TopicsPage
+              topics={data.topics}
+              articles={visibleArticles}
+              history={data.tagHistory}
+              onNavigate={go}
+            />
+          </Suspense>
         ) : (
           <HomePage
             articles={data.articles}
@@ -277,6 +351,8 @@ export default function App() {
             onOpenFavorites={() => setFavoritesOpen(true)}
             localFavoriteCount={favorites.length}
             report={data.report}
+            details={details}
+            onNeedDetail={ensureDetails}
           />
         )}
       </main>
@@ -311,15 +387,19 @@ export default function App() {
         </div>
       </footer>
 
-      <FavoritesDrawer
-        open={favoritesOpen}
-        articles={favoriteArticles}
-        onClose={() => setFavoritesOpen(false)}
-        onRemove={toggleLocalFavorite}
-        onClear={() => setFavorites([])}
-        onImport={importLocalFavorites}
-        onToast={setToast}
-      />
+      {favoritesOpen ? (
+        <Suspense fallback={null}>
+          <FavoritesDrawer
+            open
+            articles={favoriteArticles}
+            onClose={() => setFavoritesOpen(false)}
+            onRemove={toggleLocalFavorite}
+            onClear={() => setFavorites([])}
+            onImport={importLocalFavorites}
+            onToast={setToast}
+          />
+        </Suspense>
+      ) : null}
 
       {toast ? <div className="toast">{toast}</div> : null}
     </div>

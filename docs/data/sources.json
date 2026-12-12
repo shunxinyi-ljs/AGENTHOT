@@ -8,6 +8,7 @@
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
     "timeout_sec": 30,
     "min_delay_sec": 2.2,
+    "concurrency": 5,
     "max_pages_per_run": 10,
     "respect_robots": true,
     "connect_timeout_sec": 15
@@ -93,6 +94,7 @@
       "list_url": "https://hunyuan.tencent.com/research",
       "max_pages": 1,
       "max_items": 12,
+      "content_selector": "main",
       "render": "playwright",
       "notes": "列表卡片无 a 标签，需 Playwright 逐卡点击取详情 URL 与 h2/h3。"
     },
@@ -398,6 +400,13 @@
       "notes": "api.juejin.cn 公开接口；2026-10 仍有更新。"
     }
   ],
+  "skip_sources": {
+    "juejin_xiaohongshu": {"until": "2027-06-12", "reason": "最新文章 2024-07，近一年窗口持续为空"},
+    "juejin_ctrip": {"until": "2027-06-12", "reason": "最新文章 2023-12，近一年窗口持续为空"},
+    "juejin_didi": {"until": "2027-06-12", "reason": "最新文章 2025-01，近一年窗口持续为空"},
+    "juejin_ant_research": {"until": "2027-06-12", "reason": "最新文章 2024-06，近一年窗口持续为空"},
+    "juejin_bytedance": {"until": "2027-06-12", "reason": "最新文章 2025-07，近一年窗口持续为空"}
+  },
   "disabled_sources": [
     {"id": "volcengine_community", "company": "字节", "name": "火山引擎开发者社区", "reason": "列表无日期、链接由 JS 绑定，/rss.xml 返回风控挑战页；避免逆向与高频渲染。"},
     {"id": "bytedance_tech_site", "company": "字节", "name": "字节跳动技术团队官网", "reason": "tech.bytedance.net 海外出口 TCP 超时。"},

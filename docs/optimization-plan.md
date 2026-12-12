@@ -171,7 +171,7 @@
 - `data/articles.json` 仍为 377 篇、无 `favorite` 键、与 `docs/data/articles.json` 完全一致。
 - 未触发真实抓取或模型调用。
 
-### P1 后端合并重构（待确认）
+### P1 后端合并重构（已执行，提交 `bd8ff18`）
 
 范围：站点注册表统一、详情抽取单入口、`classify`+`tags_admin` 合并、`fetch` 重试内核、workflow 复用、条件请求缓存。
 
@@ -181,7 +181,7 @@
 - 377 篇数据零丢失、字段不变；15 个既有测试 + 新增金样测试全绿。
 - 抓取墙钟目标 ≤70s（需一次授权后的真实运行验证）。
 
-### P2 前端瘦身（待确认）
+### P2 前端瘦身（已执行，提交见本文件所在提交）
 
 范围：数据拆分为「索引 + 详情」、组件/hook 收敛、CSS 去重与工具类、缓存策略。
 
@@ -204,3 +204,38 @@
 | 新增 `docs/optimization-plan.md` | 本文档 | +本文件 |
 
 合计：源码净减约 **20 行**（32 行删除 − 12 行保留逻辑），仓库减 **656KB** 构建产物；CSS raw 26,411→26,243（−168B），gzip 6,246→6,239（−7B）。
+
+## 8. P1/P2 执行记录（2026-12-12）
+
+### P1 后端合并（提交 `bd8ff18`）
+
+- 新增 `crawler/sites.py` 作为站点适配器统一入口；`sources.enrich_candidate`、`url_ingest.ingest_url`、`backfill_context.fetch_detail` 三条详情路径合并到 `sites.fetch_detail`，保留每站 referer/headers/selector/Playwright 参数。
+- `fetch.PoliteClient` 支持跨 host 并发、同 host 2.2s 间隔、If-Modified-Since/ETag 条件请求；`run.crawl_all` 按 host 调度，`config/sources.json` 新增 `defaults.concurrency=5` 与可恢复的 `skip_sources`。
+- `bootstrap_tags` 复用 `classify.chat_json` 与 `tags_admin.build_topic`，脚本入口保留。
+- 离线金样：6 个站点 adapter + 通用单链接 + 微信单篇，字段与生产数据一致；`tests/test_sites.py` 5 项、全量 20/20 通过。
+- 抓取墙钟未实测：本阶段明确禁止真实抓取；本地调度模拟验证同 host 串行、跨 host 并行，条件请求返回 304。**≤70s 目标仍待在授权后的真实运行中确认。**
+
+### P2 前端瘦身（本提交）
+
+- 路由级懒加载：`SubmitPage`、`TopicsPage`、`FavoritesDrawer` 独立 chunk；首屏只加载首页必需代码。
+- 数据拆分：`data/articles.json` 保持原样（377 篇、字段不变），构建时生成 `articles-index.json`（卡片字段）与 `articles-details.json`（intro/outline）；首屏只取索引，详情在 idle / hover / 展开 / 搜索时加载。字段逐项语义对比由 `tests/test_web_data_split.py` 覆盖。
+- 小 JSON 合并：tags/sources/report/tags-history 合并为 `site-meta.json`，首屏请求由 8 降到 5。
+- 重复访问：索引、详情、站点元数据写入带数据版本号的 localStorage，SWR 先渲染缓存再后台校验；数据请求保持 `no-cache` 以尽快看到 Issue 同步结果。
+- CSS：审计 119 个类名均有引用；删除一条无效果的 `linear-gradient(transparent, transparent)` 声明。构建产物类名集合前后一致。
+- 功能验证：`tests/ui_matrix.py` 用 Playwright Chromium 对构建产物执行 36 项点击检查，全部通过（公司/主题/搜索/收藏→待提交→Issue 链接/刷新持久化/大纲/贴链接/微信提示/主题页/抽屉/懒加载 chunk）。
+
+| 指标 | P2 前 | P2 后 | 变化 |
+| --- | ---: | ---: | ---: |
+| 首屏 gzip（HTML+JS+CSS+索引+meta） | 234,685B（229.2KiB） | 163,572B（159.7KiB） | −30.3% |
+| 首屏请求数 | 8 | 5 | −3 |
+| 主 JS gzip | 80,135B | 77,850B | −2.8% |
+| CSS gzip | 6,239B | 6,200B | −0.6% |
+| 首屏数据 gzip | 136,816B（完整 articles.json） | 73,562B 索引 + 5,310B meta | −42.4% |
+| 详情文件（按需） | 无 | 88,175B gzip | 冷启动全量访问 +88KB |
+
+未达标项（不牺牲功能的前提下无法再降）：
+
+- 首屏 159.7KiB，未到 ≤100KiB；主 JS 77.85KiB，未到 ≤65KiB；CSS 6.2KiB，未到 ≤4KiB。
+- 原因是 React 19 运行时约占主 JS 绝大部分，剩余数据仍含 377 篇标题/URL/摘要/日期；继续压缩只能删卡片摘要、搜索字段或换框架，属于功能/技术栈取舍，需用户确认。
+- 冷启动若等到 idle 详情加载完成，总传输约 251.7KB，比拆分前多约 17KB；换来首屏更快。重复访问走 localStorage，不再重复下载。
+- GitHub Pages / EdgeOne 的响应头无法由仓库控制；本次缓存不依赖 `immutable` 响应头。

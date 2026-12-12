@@ -52,6 +52,8 @@ export default function HomePage({
   onOpenFavorites,
   localFavoriteCount,
   report,
+  details,
+  onNeedDetail,
 }) {
   const [company, setCompany] = useState('全部')
   const [selectedTopics, setSelectedTopics] = useState([])
@@ -99,21 +101,22 @@ export default function HomePage({
         if (!picked.some((tag) => tags.includes(tag))) return false
       }
       if (!q) return true
+      const detail = details?.get(article.id)
       const haystack = [
         article.title,
-        article.intro,
+        article.intro || detail?.intro,
         article.summary,
         article.company,
         article.source,
         ...(article.tags || []),
-        ...(article.outline || []),
+        ...(article.outline || detail?.outline || []),
       ]
         .join(' ')
         .toLowerCase()
       return haystack.includes(q)
     })
     return sortArticles(rows, sort)
-  }, [visible, favoriteOnly, favoriteIds, company, selectedTopics, query, sort])
+  }, [visible, favoriteOnly, favoriteIds, company, selectedTopics, query, sort, details])
 
   const latestDate = useMemo(
     () => visible.reduce((max, row) => ((row.published_at || '') > max ? row.published_at : max), ''),
@@ -188,7 +191,11 @@ export default function HomePage({
             <input
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                onNeedDetail?.()
+                setQuery(event.target.value)
+              }}
+              onFocus={onNeedDetail}
               placeholder="搜索标题、大纲、主题、公司…"
               aria-label="搜索文章"
             />
@@ -324,6 +331,8 @@ export default function HomePage({
             <ArticleCard
               key={article.id}
               article={article}
+              detail={details?.get(article.id)}
+              onNeedDetail={onNeedDetail}
               color={companyColors[article.company] || hashColor(article.company || '其他')}
               favorite={favoriteIds.has(article.id)}
               publishedFavorite={article.favorite === true}

@@ -134,9 +134,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p docs/data
-          cp data/articles.json docs/data/articles.json
+          node web/scripts/build-articles.mjs --out docs/data
+          node web/scripts/build-site-meta.mjs --out docs/data
           cp data/crawl-report.json docs/data/crawl-report.json
-          git add data/articles.json data/crawl-report.json docs/data/articles.json docs/data/crawl-report.json
+          rm -f docs/data/articles.json
+          git add data/articles.json data/crawl-report.json docs/data
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0

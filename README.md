@@ -20,7 +20,7 @@ AGENTHOT 是一个个人向的「国内大厂 Agent 技术文章」聚合站：�
 | 层 | 选型 |
 | --- | --- |
 | 前端 | Vite 6 + React 19，hash 路由，无后端 |
-| 数据 | `data/articles.json` 静态 JSON，构建时复制到 `web/public/data` |
+| 数据 | `data/articles.json` 静态 JSON；构建时拆成 `articles-index.json`（卡片字段）与 `articles-details.json`（首段/大纲，按需加载） |
 | 爬虫 | Python 3.12 + requests + BeautifulSoup + Playwright（少量 JS 页面） |
 | 自动化 | GitHub Actions（定时抓取 / Issue 补录）+ EdgeOne Pages |
 
@@ -45,7 +45,7 @@ AGENTHOT/
 │   └── crawl-report.json     # 最近一次抓取报告
 ├── web/
 │   ├── src/                  # React 页面与组件
-│   ├── scripts/sync-data.mjs # 构建前同步 JSON
+│   ├── scripts/sync-data.mjs # 构建前同步 JSON，并拆分文章索引/详情
 │   └── .env.example          # VITE_GITHUB_REPO
 ├── .github/workflows/
 │   ├── crawl-deploy.yml      # 定时抓取 + 构建 + EdgeOne 部署
