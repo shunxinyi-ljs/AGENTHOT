@@ -1,0 +1,101 @@
+"""Article dataset merge / dedupe / statistics."""
+
+from __future__ import annotations
+
+from collections import Counter
+from typing import Any
+
+from .util import article_id, dump_json, load_json, now_iso, project_root
+
+DATA_PATH = project_root() / "data" / "articles.json"
+PUBLIC_FIELDS = (
+    "id", "company", "source", "title", "url", "published_at",
+    "outline", "summary", "tags", "collected_at",
+)
+
+
+def load_articles(path=None) -> list[dict[str, Any]]:
+    data = load_json(path or DATA_PATH, default=[])
+    if isinstance(data, dict):
+        data = data.get("articles", [])
+    articles = []
+    for row in data:
+        if not isinstance(row, dict) or not row.get("url"):
+            continue
+        row.setdefault("id", article_id(row["url"]))
+        if (row.get("summary") or "").startswith("点击查看原文"):
+            row["summary"] = ""
+        articles.append(row)
+    return articles
+
+
+def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any]:
+    record = {
+        "id": candidate.get("id") or article_id(candidate["url"]),
+        "company": candidate.get("company") or "其他",
+        "source": candidate.get("source") or "",
+        "title": (candidate.get("title") or "").strip(),
+        "url": candidate.get("url") or "",
+        "published_at": candidate.get("published_at"),
+        "outline": [h for h in candidate.get("outline", []) if h][:30],
+        "summary": "" if (candidate.get("summary") or "").strip().startswith("点击查看原文") else (candidate.get("summary") or "").strip(),
+        "tags": [t for t in candidate.get("tags", []) if t][:3],
+        "collected_at": candidate.get("collected_at") or collected_at,
+    }
+    return {k: record[k] for k in PUBLIC_FIELDS}
+
+
+def merge_articles(existing: list[dict[str, Any]], candidates: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    collected_at = now_iso()
+    index = {row.get("id") or article_id(row["url"]): row for row in existing}
+    stats = {"new": 0, "updated": 0, "unchanged": 0}
+
+    for candidate in candidates:
+        record = _clean_record(candidate, collected_at)
+        old = index.get(record["id"])
+        if old is None:
+            index[record["id"]] = record
+            stats["new"] += 1
+            continue
+
+        changed = False
+        for field in ("company", "source", "title", "url", "published_at", "summary", "tags"):
+            value = record.get(field)
+            if value and value != old.get(field):
+                old[field] = value
+                changed = True
+        if len(record["outline"]) > len(old.get("outline") or []):
+            old["outline"] = record["outline"]
+            changed = True
+        if changed:
+            stats["updated"] += 1
+        else:
+            stats["unchanged"] += 1
+
+    merged = list(index.values())
+    merged.sort(
+        key=lambda row: (row.get("published_at") or "", row.get("collected_at") or ""),
+        reverse=True,
+    )
+    return merged, stats
+
+
+def save_articles(articles: list[dict[str, Any]], path=None) -> None:
+    dump_json(path or DATA_PATH, articles)
+
+
+def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
+    companies = Counter(row.get("company") or "其他" for row in articles)
+    tags = Counter(tag for row in articles for tag in (row.get("tags") or []))
+    sources = Counter(row.get("source") or "" for row in articles)
+    outlines = sum(1 for row in articles if row.get("outline"))
+    dated = [row.get("published_at") for row in articles if row.get("published_at")]
+    return {
+        "total": len(articles),
+        "by_company": dict(companies.most_common()),
+        "by_tag": dict(tags.most_common()),
+        "by_source": dict(sources.most_common()),
+        "with_outline": outlines,
+        "latest": max(dated) if dated else None,
+        "earliest": min(dated) if dated else None,
+    }

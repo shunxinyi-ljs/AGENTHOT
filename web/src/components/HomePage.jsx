@@ -1,0 +1,275 @@
+import React, { useMemo, useState } from 'react'
+import ArticleCard from './ArticleCard.jsx'
+
+const SORT_OPTIONS = [
+  { id: 'published_desc', label: '最新发布' },
+  { id: 'published_asc', label: '最早发布' },
+  { id: 'collected_desc', label: '最新收录' },
+]
+
+function hashColor(name) {
+  let hash = 0
+  for (let i = 0; i < name.length; i += 1) hash = (hash * 31 + name.charCodeAt(i)) % 360
+  return `hsl(${hash} 70% 58%)`
+}
+
+function countBy(items, pick) {
+  const map = new Map()
+  for (const item of items) {
+    const value = pick(item)
+    if (!value) continue
+    map.set(value, (map.get(value) || 0) + 1)
+  }
+  return map
+}
+
+function sortArticles(articles, sort) {
+  const copy = [...articles]
+  if (sort === 'published_asc') {
+    copy.sort((a, b) => (a.published_at || '').localeCompare(b.published_at || ''))
+  } else if (sort === 'collected_desc') {
+    copy.sort((a, b) => (b.collected_at || '').localeCompare(a.collected_at || ''))
+  } else {
+    copy.sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''))
+  }
+  return copy
+}
+
+export default function HomePage({
+  articles,
+  topics,
+  companyColors,
+  favorites,
+  onToggleFavorite,
+  onOpenFavorites,
+  report,
+}) {
+  const [company, setCompany] = useState('全部')
+  const [selectedTopics, setSelectedTopics] = useState([])
+  const [query, setQuery] = useState('')
+  const [sort, setSort] = useState('published_desc')
+
+  const companyCounts = useMemo(() => countBy(articles, (item) => item.company || '其他'), [articles])
+  const tagCounts = useMemo(() => {
+    const map = new Map()
+    for (const item of articles) for (const tag of item.tags || []) map.set(tag, (map.get(tag) || 0) + 1)
+    return map
+  }, [articles])
+
+  const companies = useMemo(
+    () => [...companyCounts.entries()].sort((a, b) => b[1] - a[1]),
+    [companyCounts],
+  )
+
+  const topicList = useMemo(() => {
+    const configured = topics.map((topic) => topic.name)
+    const extra = [...tagCounts.keys()].filter((name) => !configured.includes(name))
+    return [...configured, ...extra].filter((name) => tagCounts.get(name) > 0)
+  }, [topics, tagCounts])
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const rows = articles.filter((article) => {
+      if (company !== '全部' && article.company !== company) return false
+      if (selectedTopics.length) {
+        const tags = article.tags || []
+        if (!selectedTopics.some((tag) => tags.includes(tag))) return false
+      }
+      if (!q) return true
+      const haystack = [
+        article.title,
+        article.summary,
+        article.company,
+        article.source,
+        ...(article.tags || []),
+        ...(article.outline || []),
+      ]
+        .join(' ')
+        .toLowerCase()
+      return haystack.includes(q)
+    })
+    return sortArticles(rows, sort)
+  }, [articles, company, selectedTopics, query, sort])
+
+  const latestDate = useMemo(
+    () => articles.reduce((max, row) => ((row.published_at || '') > max ? row.published_at : max), ''),
+    [articles],
+  )
+  const recentCount = useMemo(() => {
+    if (!latestDate) return 0
+    const cutoff = new Date(latestDate)
+    cutoff.setDate(cutoff.getDate() - 30)
+    const iso = cutoff.toISOString().slice(0, 10)
+    return articles.filter((row) => (row.published_at || '').slice(0, 10) >= iso).length
+  }, [articles, latestDate])
+
+  const toggleTopic = (name) => {
+    setSelectedTopics((prev) => (prev.includes(name) ? prev.filter((tag) => tag !== name) : [...prev, name]))
+  }
+
+  const resetFilters = () => {
+    setCompany('全部')
+    setSelectedTopics([])
+    setQuery('')
+  }
+
+  const activeFilters = company !== '全部' || selectedTopics.length > 0 || query.trim() !== ''
+  const sourceCount = Object.keys(report?.stats?.by_source || {}).length || companies.length
+
+  return (
+    <div className="home">
+      <section className="hero">
+        <div className="hero-kicker">
+          <span className="live-dot" /> 国内大厂 Agent 技术观察站
+        </div>
+        <h1 className="hero-title">
+          把大厂 Agent 实践
+          <br />
+          <span className="grad">烧成一锅热点。</span>
+        </h1>
+        <p className="hero-sub">
+          美团 · 腾讯 · 字节 · 得物 · 蚂蚁 · B站 · InfoQ，每日自动抓取标题、发布时间与章节大纲。
+          只读外站，不存正文，专注做一张可检索的 Agent 技术地图。
+        </p>
+        <div className="hero-stats">
+          <div className="stat">
+            <strong>{articles.length}</strong>
+            <span>篇文章</span>
+          </div>
+          <div className="stat">
+            <strong>{companies.length}</strong>
+            <span>公司 / 来源</span>
+          </div>
+          <div className="stat">
+            <strong>{recentCount}</strong>
+            <span>近 30 天</span>
+          </div>
+          <div className="stat">
+            <strong>{sourceCount}</strong>
+            <span>抓取源</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="filter-panel" aria-label="筛选">
+        <div className="toolbar">
+          <label className="search-box">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path
+                d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"
+                fill="currentColor"
+              />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="搜索标题、大纲、主题、公司…"
+              aria-label="搜索文章"
+            />
+            {query ? (
+              <button className="search-clear" onClick={() => setQuery('')} aria-label="清空搜索">
+                ×
+              </button>
+            ) : null}
+          </label>
+
+          <div className="toolbar-right">
+            <label className="sort-box">
+              <span>排序</span>
+              <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label="排序方式">
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button className="ghost-btn" onClick={onOpenFavorites}>
+              我的收藏
+            </button>
+          </div>
+        </div>
+
+        <div className="filter-row">
+          <span className="filter-label">公司</span>
+          <div className="chip-scroll">
+            <button
+              className={`chip ${company === '全部' ? 'is-active' : ''}`}
+              onClick={() => setCompany('全部')}
+            >
+              全部 <em>{articles.length}</em>
+            </button>
+            {companies.map(([name, count]) => (
+              <button
+                key={name}
+                className={`chip ${company === name ? 'is-active' : ''}`}
+                onClick={() => setCompany(company === name ? '全部' : name)}
+                style={{ '--chip-color': companyColors[name] || hashColor(name) }}
+              >
+                <i className="dot" />
+                {name} <em>{count}</em>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="filter-row">
+          <span className="filter-label">主题</span>
+          <div className="chip-scroll chip-scroll--wrap">
+            {topicList.map((name) => (
+              <button
+                key={name}
+                className={`chip chip--topic ${selectedTopics.includes(name) ? 'is-active' : ''}`}
+                onClick={() => toggleTopic(name)}
+                aria-pressed={selectedTopics.includes(name)}
+              >
+                {name} <em>{tagCounts.get(name)}</em>
+              </button>
+            ))}
+            {topicList.length === 0 ? <span className="muted">暂无主题标签</span> : null}
+          </div>
+        </div>
+
+        <div className="result-line">
+          <span>
+            共 <strong>{articles.length}</strong> 篇，当前显示 <strong>{filtered.length}</strong> 篇
+            {selectedTopics.length ? ` · 已选 ${selectedTopics.length} 个主题` : ''}
+          </span>
+          {activeFilters ? (
+            <button className="text-btn" onClick={resetFilters}>
+              清除筛选
+            </button>
+          ) : null}
+        </div>
+      </section>
+
+      {filtered.length ? (
+        <section className="card-grid">
+          {filtered.map((article) => (
+            <ArticleCard
+              key={article.id}
+              article={article}
+              color={companyColors[article.company] || hashColor(article.company || '其他')}
+              favorite={favorites.includes(article.id)}
+              onToggleFavorite={() => onToggleFavorite(article.id)}
+              onTagClick={toggleTopic}
+              selectedTopics={selectedTopics}
+            />
+          ))}
+        </section>
+      ) : (
+        <div className="empty-state">
+          <div className="empty-flame">△</div>
+          <h3>这口锅里暂时没有文章</h3>
+          <p>换个关键词，或者清除公司 / 主题筛选试试。</p>
+          {activeFilters ? (
+            <button className="primary-btn" onClick={resetFilters}>
+              清除筛选
+            </button>
+          ) : null}
+        </div>
+      )}
+    </div>
+  )
+}

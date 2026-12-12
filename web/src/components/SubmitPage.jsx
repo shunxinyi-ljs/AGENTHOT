@@ -1,0 +1,223 @@
+import React, { useMemo, useState } from 'react'
+
+const SOURCE_HINTS = [
+  { test: /meituan\.com/i, name: '美团技术团队' },
+  { test: /dewu\.com/i, name: '得物技术' },
+  { test: /antgroup\.com|antllm|ant\.com/i, name: '蚂蚁百灵' },
+  { test: /hunyuan\.tencent\.com|tencent\.com/i, name: '腾讯混元 / 腾讯技术' },
+  { test: /aliyun\.com/i, name: '阿里云开发者社区' },
+  { test: /cloud\.tencent\.com/i, name: '腾讯云开发者社区' },
+  { test: /infoq\.cn/i, name: 'InfoQ 中文站' },
+  { test: /bilibili\.com/i, name: '哔哩哔哩技术' },
+  { test: /bytedance\.com|byteDance|jinritemai/i, name: '字节跳动技术' },
+  { test: /mp\.weixin\.qq\.com/i, name: '微信公众号（受 robots 限制）' },
+]
+
+function extractUrl(text) {
+  const match = String(text).match(/https?:\/\/[^\s<>"']+/i)
+  return match ? match[0].replace(/[),.;，。；]+$/, '') : ''
+}
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return ''
+  }
+}
+
+function hintFor(url) {
+  const hit = SOURCE_HINTS.find((item) => item.test.test(url))
+  return hit ? hit.name : ''
+}
+
+export default function SubmitPage({ repo, onToast, companies }) {
+  const [rawUrl, setRawUrl] = useState('')
+  const [company, setCompany] = useState('')
+  const [note, setNote] = useState('')
+
+  const url = extractUrl(rawUrl)
+  const host = hostOf(url)
+  const hint = hintFor(url)
+  const isWechat = /mp\.weixin\.qq\.com/i.test(url)
+  const repoReady = Boolean(repo) && !repo.startsWith('YOUR_GITHUB_NAME')
+  const companyNames = useMemo(
+    () => (companies || []).map((item) => item.name).filter(Boolean),
+    [companies],
+  )
+
+  const issue = useMemo(() => {
+    if (!url) return null
+    const title = `[补录] ${company || hint || host || '新文章'} · ${url.slice(0, 80)}`
+    const body = [
+      `<!-- AGENTHOT_URL: ${url} -->`,
+      '',
+      '## AGENTHOT 补录请求',
+      '',
+      `- 文章链接：${url}`,
+      `- 建议公司：${company || hint || '待自动判断'}`,
+      `- 备注：${note.trim() || '无'}`,
+      '',
+      '> 由 AGENTHOT「贴链接」页生成。Actions 会抓取标题、发布时间与 h2/h3 大纲，不保存正文。',
+    ].join('\n')
+    const base = `https://github.com/${repo}/issues/new`
+    const params = new URLSearchParams({ title, body })
+    return { title, body, href: `${base}?${params.toString()}` }
+  }, [url, company, hint, host, note, repo])
+
+  const copyIssueLink = async () => {
+    if (!issue) {
+      onToast('请先粘贴一个有效链接')
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(issue.href)
+      onToast('Issue 链接已复制')
+    } catch {
+      onToast('复制失败，请手动复制')
+    }
+  }
+
+  return (
+    <div className="submit-page">
+      <section className="submit-hero">
+        <span className="hero-kicker">
+          <span className="live-dot" /> 社区补录通道
+        </span>
+        <h1>
+          看到好文章？
+          <span className="grad">贴个链接进来。</span>
+        </h1>
+        <p>
+          不用登录、不用 token。填好链接后会生成一个预填内容的 GitHub Issue，仓库里的 Actions 抓取标题、发布时间和大纲后自动入库。
+        </p>
+      </section>
+
+      <div className="submit-grid">
+        <section className="submit-card">
+          <label className="field">
+            <span>文章链接</span>
+            <input
+              type="text"
+              value={rawUrl}
+              onChange={(event) => setRawUrl(event.target.value)}
+              placeholder="https://tech.meituan.com/2026/..."
+              spellCheck="false"
+              autoFocus
+            />
+          </label>
+          {rawUrl && !url ? <p className="field-warn">没有识别到 http(s) 链接，请检查粘贴内容。</p> : null}
+          {url ? (
+            <p className="field-ok">
+              识别到 <code>{host}</code>
+              {hint ? ` · 推测来源：${hint}` : ''}
+            </p>
+          ) : null}
+          {isWechat ? (
+            <p className="field-warn">
+              微信公众号文章因 robots.txt 的 <code>Disallow: /</code> 无法自动抓取正文大纲，提交后可能被跳过。
+              建议直接提交原文在其他平台的版本。
+            </p>
+          ) : null}
+
+          <label className="field">
+            <span>建议公司（可选）</span>
+            <input
+              type="text"
+              value={company}
+              onChange={(event) => setCompany(event.target.value)}
+              placeholder={hint || '例如：美团技术团队'}
+              list="company-options"
+            />
+            <datalist id="company-options">
+              {companyNames.map((name) => (
+                <option key={name} value={name} />
+              ))}
+            </datalist>
+          </label>
+
+          <label className="field">
+            <span>备注（可选）</span>
+            <textarea
+              value={note}
+              onChange={(event) => setNote(event.target.value.slice(0, 500))}
+              rows={3}
+              placeholder="例如：这是 Agent 评测系列的第 3 篇；或补充真实发布时间。"
+            />
+            <em className="field-count">{note.length}/500</em>
+          </label>
+
+          {!repoReady ? (
+            <p className="field-warn">
+              当前仓库地址是占位符 <code>{repo}</code>。部署前请在 <code>web/.env</code> 里设置
+              <code>VITE_GITHUB_REPO=你的用户名/AGENTHOT</code> 并重新构建。
+            </p>
+          ) : null}
+
+          <div className="submit-actions">
+            {issue ? (
+              <a className="primary-btn" href={issue.href} target="_blank" rel="noopener noreferrer">
+                打开 GitHub Issue
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                  <path
+                    d="M7 17 17 7M9 7h8v8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            ) : (
+              <button className="primary-btn" disabled>
+                打开 GitHub Issue
+              </button>
+            )}
+            <button className="ghost-btn" onClick={copyIssueLink} disabled={!issue}>
+              复制 Issue 链接
+            </button>
+          </div>
+        </section>
+
+        <aside className="submit-side">
+          <div className="side-card">
+            <h3>它会怎么处理？</h3>
+            <ol className="side-steps">
+              <li>
+                <strong>创建 Issue</strong>
+                <span>预填链接、公司与备注，你确认后提交。</span>
+              </li>
+              <li>
+                <strong>Actions 抓取</strong>
+                <span>只读标题、发布时间、URL 与 h2/h3，不存正文。</span>
+              </li>
+              <li>
+                <strong>自动入库</strong>
+                <span>去重后写入 articles.json，下次构建上线。</span>
+              </li>
+            </ol>
+          </div>
+
+          <div className="side-card">
+            <h3>提交前检查</h3>
+            <ul className="side-list">
+              <li>链接可公开访问，不需要登录或付费。</li>
+              <li>文章发布时间在近半年窗口内。</li>
+              <li>内容与 Agent / LLM 应用相关，而非纯产品营销。</li>
+              <li>优先官方技术博客、官方公众号、技术社区官方号。</li>
+            </ul>
+          </div>
+
+          {issue ? (
+            <div className="side-card side-card--preview">
+              <h3>Issue 预览</h3>
+              <p className="preview-title">{issue.title}</p>
+              <pre>{issue.body}</pre>
+            </div>
+          ) : null}
+        </aside>
+      </div>
+    </div>
+  )
+}

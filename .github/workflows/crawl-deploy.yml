@@ -1,0 +1,112 @@
+name: Crawl and deploy
+
+on:
+  schedule:
+    # 08:00 / 20:00 Asia/Shanghai (UTC 00:00 / 12:00)
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agenthot-data
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: crawler/requirements.txt
+
+      - name: Install crawler dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r crawler/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Crawl sources
+        env:
+          PYTHONUNBUFFERED: '1'
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+        run: python -m crawler.run --llm auto
+
+      - name: Write crawl summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          path = Path("data/crawl-report.json")
+          if not path.exists():
+              print("No crawl report generated.")
+              raise SystemExit(0)
+
+          report = json.loads(path.read_text(encoding="utf-8"))
+          stats = report.get("stats", {})
+          print("## AGENTHOT crawl summary\n")
+          print(f"- Total: **{stats.get('total', 0)}** articles, **{stats.get('with_outline', 0)}** with outline")
+          print(f"- Merge: `{report.get('merge')}`")
+          print(f"- Classification: `{report.get('classification_stats')}`\n")
+          print("| source | status | fetched | kept | outlines |")
+          print("| --- | --- | ---: | ---: | ---: |")
+          for row in report.get("sources", []):
+              print(f"| {row.get('id')} | {row.get('status')} | {row.get('fetched', 0)} | {row.get('kept', 0)} | {row.get('outlines', 0)} |")
+          errors = [row for row in report.get("sources", []) if row.get("errors")]
+          if errors:
+              print("\n### Errors\n")
+              for row in errors:
+                  print(f"- **{row.get('id')}**: {'; '.join(row['errors'][:3])}")
+          PY
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build web
+        working-directory: web
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit data updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json data/crawl-report.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -m "chore(data): scheduled crawl $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - name: Deploy to EdgeOne Pages
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          EDGEONE_PROJECT_NAME: ${{ vars.EDGEONE_PROJECT_NAME || 'agenthot' }}
+        run: |
+          if [ -z "$EDGEONE_API_TOKEN" ]; then
+            echo "::notice::EDGEONE_API_TOKEN is not configured; skip deployment."
+            exit 0
+          fi
+          npm install -g edgeone@latest
+          edgeone makers deploy ./web/dist -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e production

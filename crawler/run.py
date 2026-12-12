@@ -1,0 +1,336 @@
+"""AGENTHOT crawler CLI.
+
+Usage:
+  python -m crawler.run                     # crawl all enabled sources
+  python -m crawler.run --sources meituan_tech,infoq_feed
+  python -m crawler.run --url https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+from .classify import TopicSet, classify_articles, load_topics
+from .fetch import PoliteClient
+from .sources import crawl_source, enrich_candidate
+from .store import dataset_stats, load_articles, merge_articles, save_articles
+from .url_ingest import ingest_url
+from .util import (
+    article_id,
+    contains_any,
+    dump_json,
+    in_window,
+    load_json,
+    now_iso,
+    project_root,
+)
+
+log = logging.getLogger("agentbot")
+
+REPORT_PATH = project_root() / "data" / "crawl-report.json"
+
+
+def configure_logging(verbose: bool) -> None:
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(levelname)-5s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+        stream=sys.stderr,
+    )
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="AGENTHOT crawler")
+    parser.add_argument("--sources", default="all", help="all or comma separated source ids")
+    parser.add_argument("--url", help="ingest a single article URL (issue flow)")
+    parser.add_argument("--max-pages", type=int, help="override max pages per source")
+    parser.add_argument("--max-per-source", type=int, help="cap kept articles per source (debug)")
+    parser.add_argument("--llm", choices=["auto", "on", "off"], default="auto", help="topic classification mode")
+    parser.add_argument("--no-detail", action="store_true", help="skip detail pages, keep outline empty")
+    parser.add_argument("--refresh-details", action="store_true", help="re-fetch details even if stored")
+    parser.add_argument("--dry-run", action="store_true", help="do not write data files")
+    parser.add_argument("--verbose", action="store_true")
+    return parser.parse_args()
+
+
+def prefilter(
+    candidates: list[dict[str, Any]],
+    cfg: dict[str, Any],
+    since: str,
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    filters = cfg["filters"]
+    agent_keywords = filters["agent_keywords"]
+    marketing = filters["marketing_title_patterns"]
+    excluded = filters["exclude_title_patterns"]
+
+    counts = {"fetched": len(candidates), "no_date": 0, "out_of_window": 0, "marketing": 0, "not_agent": 0}
+    kept: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    for item in candidates:
+        title = item.get("title") or ""
+        if not item.get("published_at"):
+            counts["no_date"] += 1
+            continue
+        if not in_window(item["published_at"], since):
+            counts["out_of_window"] += 1
+            continue
+        if contains_any(title, marketing) or contains_any(title, excluded):
+            counts["marketing"] += 1
+            continue
+        if not contains_any(title, agent_keywords):
+            counts["not_agent"] += 1
+            continue
+        aid = article_id(item["url"])
+        if aid in seen:
+            continue
+        seen.add(aid)
+        item["id"] = aid
+        kept.append(item)
+
+    return kept, counts
+
+
+def dedupe_across(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Prefer first-party sources with richer metadata when the same URL appears twice."""
+    best: dict[str, dict[str, Any]] = {}
+    for item in candidates:
+        aid = item["id"]
+        old = best.get(aid)
+        if old is None:
+            best[aid] = item
+            continue
+        old_score = (len(old.get("outline") or []), 0 if old.get("company") == "InfoQ" else 1)
+        new_score = (len(item.get("outline") or []), 0 if item.get("company") == "InfoQ" else 1)
+        if new_score > old_score:
+            best[aid] = item
+    return list(best.values())
+
+
+def enrich_all(
+    candidates: list[dict[str, Any]],
+    source: dict[str, Any],
+    client: PoliteClient,
+    existing: dict[str, dict[str, Any]],
+    *,
+    no_detail: bool,
+    refresh: bool,
+) -> int:
+    enriched = 0
+    for item in candidates:
+        old = existing.get(item["id"])
+        need_infoq_summary = (
+            source.get("adapter") == "infoq"
+            and not item.get("summary")
+            and old is not None
+            and not old.get("summary")
+        )
+        if old and old.get("outline") and not refresh and not need_infoq_summary:
+            item["outline"] = old["outline"]
+            old_summary = old.get("summary", "")
+            if not item.get("summary") and not old_summary.startswith("点击查看原文"):
+                item["summary"] = old_summary
+            if old.get("published_at") and not item.get("published_at"):
+                item["published_at"] = old["published_at"]
+        elif no_detail:
+            continue
+        else:
+            enrich_candidate(item, source, client)
+            if item.get("outline"):
+                enriched += 1
+    return enriched
+
+
+def crawl_all(args: argparse.Namespace) -> int:
+    root = project_root()
+    cfg = load_json(root / "config" / "sources.json")
+    if not cfg:
+        log.error("config/sources.json missing")
+        return 2
+
+    since = cfg["window"]["since"]
+    defaults = cfg["defaults"]
+    topics = load_topics()
+    existing_list = load_articles()
+    existing = {row["id"]: row for row in existing_list}
+
+    client = PoliteClient(
+        user_agent=defaults["user_agent"],
+        timeout=int(defaults.get("timeout_sec", 30)),
+        min_delay=float(defaults.get("min_delay_sec", 2.2)),
+        respect_robots=bool(defaults.get("respect_robots", True)),
+    )
+
+    selected = cfg["sources"]
+    if args.sources != "all":
+        wanted = {s.strip() for s in args.sources.split(",") if s.strip()}
+        selected = [s for s in selected if s["id"] in wanted]
+        missing = wanted - {s["id"] for s in selected}
+        if missing:
+            log.warning("unknown/disabled source ids: %s", ", ".join(sorted(missing)))
+
+    report: dict[str, Any] = {
+        "generated_at": now_iso(),
+        "window_since": since,
+        "classification": args.llm,
+        "sources": [],
+        "disabled_sources": cfg.get("disabled_sources", []),
+    }
+    all_kept: list[dict[str, Any]] = []
+
+    for source in selected:
+        if not source.get("enabled", True):
+            report["sources"].append({"id": source["id"], "name": source["name"], "status": "disabled", "kept": 0})
+            continue
+        log.info("=== %s (%s) ===", source["name"], source["id"])
+        started = time.time()
+        entry: dict[str, Any] = {
+            "id": source["id"],
+            "name": source["name"],
+            "company": source["company"],
+            "status": "ok",
+            "fetched": 0,
+            "kept": 0,
+            "outlines": 0,
+            "errors": [],
+            "notes": [],
+        }
+        try:
+            if args.max_pages:
+                source = {**source, "max_pages": args.max_pages}
+            raw = crawl_source(source, client, cfg.get("official_accounts", {}).get("aliyun", []))
+            entry["fetched"] = len(raw)
+            kept, counts = prefilter(raw, cfg, since)
+            entry.update(counts)
+            if source.get("adapter") == "aliyun_feed":
+                entry["notes"].append("仅官方号白名单；营销/SEO 标题已过滤")
+            if args.max_per_source:
+                kept = kept[: args.max_per_source]
+            entry["kept"] = len(kept)
+            if not kept:
+                entry["status"] = "empty"
+                entry["notes"].append("窗口与 Agent 关键词过滤后无文章")
+            enriched = enrich_all(
+                kept,
+                source,
+                client,
+                existing,
+                no_detail=args.no_detail,
+                refresh=args.refresh_details,
+            )
+            entry["outlines"] = sum(1 for item in kept if item.get("outline"))
+            detail_errors = [item.get("_detail_error") for item in kept if item.get("_detail_error")]
+            if detail_errors:
+                entry["errors"].extend(detail_errors[:5])
+                entry["notes"].append(f"{len(detail_errors)} 篇详情页抓取失败，大纲留空")
+            entry["detail_enriched"] = enriched
+            all_kept.extend(kept)
+            log.info(
+                "%s: fetched=%d window=%d kept=%d outlines=%d",
+                source["id"], len(raw), counts["fetched"] - counts["no_date"] - counts["out_of_window"],
+                len(kept), entry["outlines"],
+            )
+        except Exception as exc:  # noqa: BLE001 - one bad source must not stop the run
+            entry["status"] = "error"
+            entry["errors"].append(f"{type(exc).__name__}: {exc}")
+            log.exception("source %s failed", source["id"])
+        entry["duration_sec"] = round(time.time() - started, 1)
+        report["sources"].append(entry)
+
+    all_kept = dedupe_across(all_kept)
+    llm_stats = classify_articles(all_kept, topics, mode=args.llm)
+    report["classification_stats"] = llm_stats
+
+    if args.dry_run:
+        report["dry_run"] = True
+        report["stats"] = dataset_stats(all_kept)
+        dump_json(REPORT_PATH, report)
+        print_summary(report)
+        return 0
+
+    merged, merge_stats = merge_articles(existing_list, all_kept)
+    save_articles(merged)
+    report["merge"] = merge_stats
+    report["stats"] = dataset_stats(merged)
+    dump_json(REPORT_PATH, report)
+    print_summary(report)
+    return 0
+
+
+def ingest_single(args: argparse.Namespace) -> int:
+    root = project_root()
+    cfg = load_json(root / "config" / "sources.json")
+    defaults = cfg["defaults"]
+    topics = load_topics()
+    client = PoliteClient(
+        user_agent=defaults["user_agent"],
+        timeout=int(defaults.get("timeout_sec", 30)),
+        min_delay=float(defaults.get("min_delay_sec", 2.2)),
+        respect_robots=bool(defaults.get("respect_robots", True)),
+    )
+    try:
+        candidate = ingest_url(args.url, client, topics, mode=args.llm)
+    except Exception as exc:  # noqa: BLE001
+        log.error("ingest failed: %s", exc)
+        report = {
+            "generated_at": now_iso(),
+            "url": args.url,
+            "status": "error",
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+        dump_json(REPORT_PATH, report)
+        return 1
+
+    existing = load_articles()
+    merged, merge_stats = merge_articles(existing, [candidate])
+    if not args.dry_run:
+        save_articles(merged)
+    report = {
+        "generated_at": now_iso(),
+        "url": args.url,
+        "status": "ok",
+        "article": {k: candidate.get(k) for k in ("id", "company", "title", "url", "published_at", "tags")},
+        "merge": merge_stats,
+        "stats": dataset_stats(merged),
+    }
+    dump_json(REPORT_PATH, report)
+    print(f"ingested: {candidate['title']} ({candidate['company']})")
+    print(f"tags: {', '.join(candidate.get('tags', []))}")
+    return 0
+
+
+def print_summary(report: dict[str, Any]) -> None:
+    print("\n=== crawl summary ===")
+    print(f"{'source':30} {'fetched':>8} {'kept':>5} {'outline':>8} {'status':>8}")
+    for entry in report.get("sources", []):
+        print(
+            f"{entry['id'][:30]:30} {entry.get('fetched', 0):>8} {entry.get('kept', 0):>5} "
+            f"{entry.get('outlines', 0):>8} {entry.get('status', ''):>8}"
+        )
+    stats = report.get("stats", {})
+    print(f"\ntotal articles: {stats.get('total')} | with outline: {stats.get('with_outline')}")
+    print("by company:", stats.get("by_company"))
+    print("by tag:", stats.get("by_tag"))
+    if report.get("merge"):
+        print("merge:", report["merge"])
+    if report.get("classification_stats"):
+        print("classification:", report["classification_stats"])
+
+
+def main() -> int:
+    args = parse_args()
+    configure_logging(args.verbose)
+    if args.url:
+        return ingest_single(args)
+    return crawl_all(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
