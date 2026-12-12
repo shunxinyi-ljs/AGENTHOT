@@ -1,0 +1,275 @@
+{
+  "generated_at": "2026-12-13T00:21:38+08:00",
+  "window_since": "2026-06-12",
+  "classification": "auto",
+  "sources": [
+    {
+      "id": "meituan_tech",
+      "name": "美团技术团队",
+      "company": "美团",
+      "status": "ok",
+      "fetched": 667,
+      "kept": 18,
+      "outlines": 18,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 639,
+      "marketing": 0,
+      "not_agent": 10,
+      "detail_enriched": 0,
+      "duration_sec": 3.5
+    },
+    {
+      "id": "dewu_tech",
+      "name": "得物技术",
+      "company": "得物",
+      "status": "ok",
+      "fetched": 30,
+      "kept": 5,
+      "outlines": 5,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 24,
+      "marketing": 0,
+      "not_agent": 1,
+      "detail_enriched": 0,
+      "duration_sec": 8.4
+    },
+    {
+      "id": "antling_blog",
+      "name": "蚂蚁百灵 Ling 博客",
+      "company": "蚂蚁",
+      "status": "ok",
+      "fetched": 4,
+      "kept": 1,
+      "outlines": 0,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 0,
+      "marketing": 0,
+      "not_agent": 3,
+      "detail_enriched": 0,
+      "duration_sec": 4.5
+    },
+    {
+      "id": "hunyuan_research",
+      "name": "腾讯混元研究博客",
+      "company": "腾讯",
+      "status": "ok",
+      "fetched": 4,
+      "kept": 1,
+      "outlines": 1,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 0,
+      "marketing": 0,
+      "not_agent": 3,
+      "detail_enriched": 0,
+      "duration_sec": 21.1
+    },
+    {
+      "id": "aliyun_community_feed",
+      "name": "阿里云开发者社区",
+      "company": "阿里",
+      "status": "empty",
+      "fetched": 1,
+      "kept": 0,
+      "outlines": 0,
+      "errors": [],
+      "notes": [
+        "仅官方号白名单；营销/SEO 标题已过滤",
+        "窗口与 Agent 关键词过滤后无文章"
+      ],
+      "no_date": 0,
+      "out_of_window": 0,
+      "marketing": 0,
+      "not_agent": 1,
+      "detail_enriched": 0,
+      "duration_sec": 25.8
+    },
+    {
+      "id": "tencent_developer",
+      "name": "腾讯云开发者社区",
+      "company": "腾讯",
+      "status": "ok",
+      "fetched": 10,
+      "kept": 3,
+      "outlines": 3,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 0,
+      "marketing": 0,
+      "not_agent": 7,
+      "detail_enriched": 0,
+      "duration_sec": 3.1
+    },
+    {
+      "id": "infoq_feed",
+      "name": "InfoQ 中文站 RSS",
+      "company": "InfoQ",
+      "status": "ok",
+      "fetched": 20,
+      "kept": 8,
+      "outlines": 2,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 0,
+      "marketing": 0,
+      "not_agent": 12,
+      "detail_enriched": 1,
+      "duration_sec": 20.3
+    },
+    {
+      "id": "wechat_bytedance",
+      "name": "字节跳动技术团队（wechat2rss）",
+      "company": "字节",
+      "status": "ok",
+      "fetched": 20,
+      "kept": 13,
+      "outlines": 0,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 0,
+      "marketing": 1,
+      "not_agent": 6,
+      "detail_enriched": 0,
+      "duration_sec": 3.0
+    },
+    {
+      "id": "wechat_bilibili",
+      "name": "哔哩哔哩技术（wechat2rss）",
+      "company": "哔哩哔哩",
+      "status": "ok",
+      "fetched": 20,
+      "kept": 3,
+      "outlines": 0,
+      "errors": [],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 11,
+      "marketing": 2,
+      "not_agent": 4,
+      "detail_enriched": 0,
+      "duration_sec": 2.5
+    }
+  ],
+  "disabled_sources": [
+    {
+      "id": "volcengine_community",
+      "company": "字节",
+      "name": "火山引擎开发者社区",
+      "reason": "列表无日期、链接由 JS 绑定，/rss.xml 返回风控挑战页；避免逆向与高频渲染。"
+    },
+    {
+      "id": "bytedance_tech_site",
+      "company": "字节",
+      "name": "字节跳动技术团队官网",
+      "reason": "tech.bytedance.net 海外出口 TCP 超时。"
+    },
+    {
+      "id": "baidu_developer",
+      "company": "百度",
+      "name": "百度开发者中心",
+      "reason": "列表走 JS 接口，RSS 500，近半年 Agent 文章量低。"
+    },
+    {
+      "id": "aliyun_official_blog",
+      "company": "阿里",
+      "name": "阿里云官方博客",
+      "reason": "最新文章 2026-01，已停更，窗口内 0 条。"
+    },
+    {
+      "id": "qwen_blog",
+      "company": "阿里",
+      "name": "通义 Qwen Blog",
+      "reason": "阿里 AWSC/sufei 风控 SDK，Playwright 渲染后无内容。"
+    },
+    {
+      "id": "jdcloud_community",
+      "company": "京东",
+      "name": "京东云开发者社区",
+      "reason": "仅热门博文、无日期，详情响应 15s+。"
+    },
+    {
+      "id": "netease_sf_blog",
+      "company": "网易",
+      "name": "网易数帆社区",
+      "reason": "最新 2021 年，已停更。"
+    },
+    {
+      "id": "didi_official_blog",
+      "company": "滴滴",
+      "name": "滴滴官网博客",
+      "reason": "企业新闻而非技术博客，最新 2021。"
+    },
+    {
+      "id": "csdn_juejin_zhihu",
+      "company": "淘系/快手/小红书/携程/滴滴",
+      "name": "CSDN / 掘金 / 知乎",
+      "reason": "海外 IP 返回 521/挑战页/403，无法匿名抓取。"
+    },
+    {
+      "id": "sogou_wechat",
+      "company": "微信生态",
+      "name": "搜狗微信",
+      "reason": "返回 200 空 body，无法作为索引。"
+    }
+  ],
+  "classification_stats": {
+    "mode": "rule",
+    "llm_batches": 0,
+    "llm_ok": 0,
+    "llm_failed": 0
+  },
+  "merge": {
+    "new": 0,
+    "updated": 0,
+    "unchanged": 52
+  },
+  "stats": {
+    "total": 52,
+    "by_company": {
+      "美团": 18,
+      "字节": 13,
+      "InfoQ": 6,
+      "得物": 5,
+      "腾讯": 4,
+      "哔哩哔哩": 3,
+      "快手": 1,
+      "货拉拉": 1,
+      "蚂蚁": 1
+    },
+    "by_tag": {
+      "Agent 架构与协同": 26,
+      "模型与推理": 19,
+      "评测与安全": 14,
+      "AI Coding 与研发效能": 12,
+      "落地与行业实践": 9,
+      "多模态与具身智能": 8,
+      "上下文与 RAG": 7,
+      "工具调用与 MCP": 6,
+      "搜索推荐与业务智能": 6,
+      "数据与基础设施": 4
+    },
+    "by_source": {
+      "美团技术团队": 18,
+      "字节跳动技术团队（wechat2rss）": 13,
+      "InfoQ 中文站 RSS": 8,
+      "得物技术": 5,
+      "腾讯云开发者社区": 3,
+      "哔哩哔哩技术（wechat2rss）": 3,
+      "腾讯混元研究博客": 1,
+      "蚂蚁百灵 Ling 博客": 1
+    },
+    "with_outline": 29,
+    "latest": "2026-12-12T23:00:00+08:00",
+    "earliest": "2026-06-12T12:00:00+08:00"
+  }
+}

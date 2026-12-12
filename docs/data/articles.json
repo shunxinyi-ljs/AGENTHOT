@@ -1,0 +1,1262 @@
+[
+  {
+    "id": "57e77f2880aa61df",
+    "company": "快手",
+    "source": "InfoQ 中文站 RSS",
+    "title": "快手 Vision 设计 Agent 的多智能体与人机协同实践｜AICon北京",
+    "url": "https://www.infoq.cn/article/PdR8vDsy5Y5CFo6zMa53",
+    "published_at": "2026-12-12T23:00:00+08:00",
+    "outline": [],
+    "summary": "介绍生产 Agent 与设计、性能专家协作的多智能体架构，探讨 Agent、工具与设计师的职责、人工接管边界，并从质量、修正成本和周期评估系统价值。",
+    "tags": [
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "7a650622ecbc9459",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "title": "面向持续变化的长期工作：数字员工 Agent 的架构设计与落地实践｜AICon北京",
+    "url": "https://www.infoq.cn/article/EL2XLV18hFXzxo9WIqo2",
+    "published_at": "2026-12-12T20:00:00+08:00",
+    "outline": [],
+    "summary": "以 QoderWake 为载体，介绍以 Router、Task Coordinator、Worker 三层分工拆开语义理解与确定性调度的路由机制，分层沉淀、按作用域隔离的上下文与记忆管理，以及专家求助、主动响应、权限约束与多任务协同方案。",
+    "tags": [
+      "落地与行业实践",
+      "Agent 架构与协同",
+      "上下文与 RAG"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "a3b1902ade046b04",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "title": "面向企业 Agent 规模化生产的沙箱运行时：部署、状态与成本治理实践｜AICon北京",
+    "url": "https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY",
+    "published_at": "2026-12-12T18:00:00+08:00",
+    "outline": [],
+    "summary": "基于腾讯云 CubeSandbox 支撑云函数与元宝等 Agent 业务的生产实践分享经验。",
+    "tags": [
+      "Agent 架构与协同",
+      "工具调用与 MCP",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "ed5b8b31b55a18ce",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "title": "业务都在自己搭 Agent，技术团队该做什么？一次 Quick 共创实验",
+    "url": "https://www.infoq.cn/article/xPe4iaMpK3USmh5iTu0b",
+    "published_at": "2026-12-11T23:37:16+08:00",
+    "outline": [
+      "为什么“业务自助造 Agent”这件事值得认真对待",
+      "工作坊设计：从痛点对齐到可运行 Agent 的完整闭环",
+      "谁应该来？",
+      "你将带走什么？",
+      "报名信息"
+    ],
+    "summary": "",
+    "tags": [
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "c4fe31663ca4907b",
+    "company": "货拉拉",
+    "source": "InfoQ 中文站 RSS",
+    "title": "企业级自研 Agent 平台如何从 0 到 1、从 1 到 10：HClaw 货拉拉实践｜AICon北京",
+    "url": "https://www.infoq.cn/article/LVSBYo4UEY6mai0XfOOf",
+    "published_at": "2026-12-11T23:00:00+08:00",
+    "outline": [],
+    "summary": "货拉拉分享其自研 Agent 平台 HClaw 从轻量级飞书助理到企业级通用平台的演进路径与关键取舍。",
+    "tags": [
+      "Agent 架构与协同",
+      "落地与行业实践"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "03f22e2620cb2204",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "title": "DoorDash 把大模型搜索费用砍了 98%，但拼信息时效性，还是原生搜索赢了",
+    "url": "https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp",
+    "published_at": "2026-12-11T22:00:00+08:00",
+    "outline": [],
+    "summary": "DoorDash 将检索与推理解耦，让大模型搜索成本降低 98%。",
+    "tags": [
+      "模型与推理",
+      "搜索推荐与业务智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "0844291eff324878",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "title": "SDDAutopilot：让Agent端到端交付可验收软件的工程范式｜AICon北京",
+    "url": "https://www.infoq.cn/article/zDUe7WeAdyrHDvUH3O98",
+    "published_at": "2026-12-11T20:00:00+08:00",
+    "outline": [],
+    "summary": "聚焦一条规格驱动的流水线如何让 Agent 从需求自主跑到可验收交付，并在迭代中持续演进。",
+    "tags": [
+      "Agent 架构与协同",
+      "AI Coding 与研发效能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "58c8bddbaa1c12f9",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "title": "跑分不及GPT Image 2.6，但网友实测发现 Nano Banana 3 更有生产力",
+    "url": "https://www.infoq.cn/article/PZOkZFrteRTrU2H4XtDH",
+    "published_at": "2026-12-11T02:41:51+08:00",
+    "outline": [
+      "图层分拆，自由修改",
+      "从光影重算到 SVG 编辑",
+      "平面设计一站式解决"
+    ],
+    "summary": "将 AI 生图推向一站式精确设计",
+    "tags": [
+      "落地与行业实践"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "713bd928170bb098",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "EFS Agentic Workspace，面向 AI Agent 的高性能文件工作区",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525515&idx=3&sn=f3ca0b777459d24155c3a7b58a05e4f6",
+    "published_at": "2026-12-10T20:06:00+08:00",
+    "outline": [],
+    "summary": "当 Agent 从回答问题走向交付任务，存储需要同时满足用户体验、运行时状态接续和平台规模化供给三类要求：",
+    "tags": [
+      "Agent 架构与协同",
+      "数据与基础设施"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "b54581ab15cad32c",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "OpenViking 内容理解大模型，刷新 OmniDocBench SOTA 记录",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525515&idx=2&sn=db6f527a77589b1d82909f6658404297",
+    "published_at": "2026-12-10T20:06:00+08:00",
+    "outline": [],
+    "summary": "OpenViking 2026-12-10 20:06 北京",
+    "tags": [
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "a28ade9deab952ce",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "让 Agent “看懂”业务数据：本体（Ontology）在搜索运营中的探索与实践",
+    "url": "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html",
+    "published_at": "2026-12-10T00:00:00+08:00",
+    "outline": [
+      "一、背景与问题",
+      "二、什么是本体论",
+      "从概念定义到业务建模",
+      "AI 数据分析的发展趋势：从 Text-to-SQL 到语义驱动",
+      "三、搜索运营本体的设计与建模",
+      "从数据基建到本体建模",
+      "基于运营本体的 Agent 建设",
+      "语义层的消融实验",
+      "四、运营本体的评测建设",
+      "长工作流程 Agent 评测难点",
+      "评测集及评测标准的制定",
+      "评测流程",
+      "五、总结与展望",
+      "六、注释"
+    ],
+    "summary": "本文分享美团在服务零售搜索运营 Agent 中引入本体（Ontology）的探索与实践：通过实体、关系与指标口径建模，让 Agent 理解业务数据，能够自主完成取数、异动诊断、归因分析等任务；同时搭建面向长程任务的分层评测体系，以评测驱动本体持续优化。",
+    "tags": [
+      "搜索推荐与业务智能",
+      "Agent 架构与协同",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "0b41e87c7d652276",
+    "company": "腾讯",
+    "source": "腾讯云开发者社区",
+    "title": "Playwright MCP 快照机制拆解",
+    "url": "https://cloud.tencent.com/developer/article/2807529",
+    "published_at": "2026-12-10T00:00:00+08:00",
+    "outline": [
+      "一、先把三个问题问清楚",
+      "二、问题一：它看到的，是一份\"语义大纲\"",
+      "三、问题二：ref，一个只在\"此刻\"有效的指针",
+      "3.1 ref 的四个性质",
+      "3.2 target 既收 ref，也收选择器",
+      "3.3 案例一：两个同名的 \"Toggle Todo\"",
+      "四、一次\"看\"的完整往返，在不同版本里长得不一样",
+      "4.1 官方说法，和实测里的差别",
+      "4.2 这对你意味着什么",
+      "五、问题三：每看一眼，账单怎么算",
+      "5.1 三块成本",
+      "5.2 真正的省钱手段：find",
+      "案例二：找一个单元格，从 43,445 到 340",
+      "5.3 三档读取策略",
+      "六、快照看不到的地方，怎么办",
+      "七、落地：把规则写进 Agent 的指令",
+      "八、几个常见的误区",
+      "九、写在最后"
+    ],
+    "summary": "很多人用 Playwright MCP 的方式是：装上，连上 Claude Code 或 Copilot，让 Agent 去点。能跑，就不再追问。",
+    "tags": [
+      "工具调用与 MCP",
+      "AI Coding 与研发效能",
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "a60fc42e4d96175a",
+    "company": "腾讯",
+    "source": "腾讯云开发者社区",
+    "title": "AI体系面试题：MCP 协议安全性设计包含哪些层面？",
+    "url": "https://cloud.tencent.com/developer/article/2807432",
+    "published_at": "2026-12-10T00:00:00+08:00",
+    "outline": [
+      "题目分类",
+      "考察点",
+      "知识讲解",
+      "代码示例",
+      "代码讲解",
+      "面试回答",
+      "面试官追问",
+      "高分回答要点",
+      "常见扣分回答",
+      "项目结合话术",
+      "参考来源"
+    ],
+    "summary": "能否区分传输认证、授权 Scope、Client/Server 信任、能力暴露、工具执行、结果回填和可观测性各层责任",
+    "tags": [
+      "工具调用与 MCP",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "7e80c0b5df8a500f",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "酷开科技 × AgentKit：2 亿终端背后的 Agent 观测评测一体化实践",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525329&idx=1&sn=0ee7b26f929f79d5530400cea24628d4",
+    "published_at": "2026-12-09T21:50:00+08:00",
+    "outline": [],
+    "summary": "原创 AgentKit 2026-12-09 21:50 北京",
+    "tags": [
+      "Agent 架构与协同",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "d04f3fbbcb48ce1e",
+    "company": "腾讯",
+    "source": "腾讯云开发者社区",
+    "title": "重磅！Anthropic公开生产级Engineering实践：Claude一周写完Rust重写，团队却花半年建起这套“盲验证”工程体系",
+    "url": "https://cloud.tencent.com/developer/article/2806105",
+    "published_at": "2026-12-09T00:00:00+08:00",
+    "outline": [
+      "流量暴涨 1800 倍后，教科书式的 FFI 渐进重写为什么失效了",
+      "测试通过率 98%，线上匹配率 24%：静态测试集和 Agent 自测的双重失灵",
+      "把线上旧系统变成活体预言机：单次推理影子回放如何解决非确定性",
+      "看不见用户明文怎么修 Bug：检查点与零明文差分指纹机制",
+      "三环闭环与人类防线：Agent 如何从“写代码”升级为“自修复流水线”",
+      "内环（Inner Loop）：一秒反馈的云端盲推沙盒",
+      "人类接缝（Human Seam）：专抓“聪明坏主意”的裁判",
+      "外环（Outer Loop）：用真实流量给补丁发结业证",
+      "记忆环（Memory Loop）：从软提示词到硬门禁的阶梯升级",
+      "别急着照抄：这套范式在哪些生产系统里会直接翻车",
+      "翻车现场一：强状态写链路的副作用灾难",
+      "翻车现场二：低频长尾业务制造的“99.9% 假安全感”",
+      "翻车现场三：给十年烂代码埋“同构检查点”的无底洞",
+      "翻车现场四：记忆环膨胀引发的上下文腐化（Context Rot）",
+      "企业落地改造指南：有状态业务系统如何借壳这套三环架构",
+      "改造一：用“意图日志对账”替代“真写库”，补上确定性仿真测试",
+      "改造二：搭建“记忆分级编译管道”，根治上下文腐化",
+      "改造三：用仓库权限物理锁死“裁判与选手分离”",
+      "改造四：把改造后的架构落到工程蓝图里",
+      "写给工程团队的判断：代码生成免费之后，你的核心护城河是什么"
+    ],
+    "summary": "Anthropic 公开了一篇重量级工程复盘，把自家最核心的 Messages API 从 Python 全面迁往 Rust 的全过程拆了个底朝天。账面数据足够震撼：单请求 CPU 开销压低约 70%，内存占用降幅超过 80%，Claude Code 客户侧中位首字延迟（TTFT）缩短约 20%。",
+    "tags": [
+      "AI Coding 与研发效能",
+      "上下文与 RAG"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "2b2d8ec96e339cef",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "任务一多，就得排队等？Agent Plan × CUA，让多件事同时推进",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525158&idx=2&sn=2788ea54ac370c3f867b378bad595492",
+    "published_at": "2026-12-08T18:28:00+08:00",
+    "outline": [],
+    "summary": "Agent Plan 2026-12-08 18:28 北京",
+    "tags": [
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "08c54d6da14af0b8",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "从 Interoperable Context 看 AI Agent 演进：跨工具上下文底座该如何落地？",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525158&idx=1&sn=34fbd4652701d4389eac7587c9457c47",
+    "published_at": "2026-12-08T18:28:00+08:00",
+    "outline": [],
+    "summary": "原创 OpenViking 2026-12-08 18:28 北京",
+    "tags": [
+      "上下文与 RAG",
+      "Agent 架构与协同",
+      "落地与行业实践"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "de36fe52e98bf5a4",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "VikingDB：企业知识 Agent 复杂检索实战",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525107&idx=2&sn=a5e6428442fed3274603b1bbf85e24e7",
+    "published_at": "2026-12-03T18:00:00+08:00",
+    "outline": [],
+    "summary": "企业知识 Agent 的回答，很大程度上取决于检索结果。资料是否与问题相关、是否适用于当前设备，都会影响后续判断。",
+    "tags": [
+      "Agent 架构与协同",
+      "落地与行业实践"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "f670a36953791840",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "「多模态 AI 应用论坛」议程公布",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525107&idx=1&sn=b2c55ad5b13dcd616f58f4896be292ba",
+    "published_at": "2026-12-03T18:00:00+08:00",
+    "outline": [],
+    "summary": "",
+    "tags": [
+      "多模态与具身智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "1cd70ebf9d8ecc9d",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践",
+    "url": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
+    "published_at": "2026-12-03T00:00:00+08:00",
+    "outline": [
+      "一、背景与问题：从面向人的复杂 GUI 流程到面向 Agent 的 AI Native 流程",
+      "美团数据研发的发展历程",
+      "数据生产方式变化",
+      "数据生产 Agent 的交付关键点",
+      "二、AIDE 技术路线选择：工具先行，知识跟上",
+      "AIDE核心理念和架构设计",
+      "整体架构与核心设计",
+      "标准流程与非标流程",
+      "多 Agent 协同与专家委派",
+      "三、AIDE 数据研发交付实践：让 Agent 在可控约束下完成生产",
+      "跨系统交付中的人机分工",
+      "约束执行与风险拦截",
+      "验证、有限重试与退出机制",
+      "四、知识飞轮与治理：以业务域组织可信的语义层",
+      "语义层建设：资产知识、业务实体与显式映射",
+      "开发即沉淀：从个人经验到团队共识",
+      "反馈与治理：怎样避免越积累越不可靠？",
+      "五、可持续优化设计与效果：如何从一次成功走向持续可靠？",
+      "数据总线驱动的持续改进",
+      "三层评测体系",
+      "美团内部落地效果",
+      "六、总结与展望：AIDE虚拟专家生态矩阵"
+    ],
+    "summary": "美团 AIDE 将跨多个系统的数据研发工作组织为面向 Agent 的流程，把平台工具、开发规范与业务知识用于需求澄清、方案设计、开发、测试和上线。知识库中的语义层按业务域组织术语、指标口径、实体关系和资产映射，为 Agent 理解业务、选择资产提供依据。数据开发人员的经验经过确认后沉淀，日常反馈与评测用于更新知识和召回策略。",
+    "tags": [
+      "Agent 架构与协同",
+      "AI Coding 与研发效能",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "1eb827f60775a23d",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "OpenViking 在 DolphinBench 记忆评测上领先",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525062&idx=2&sn=f9d64a043c3c3f1d7ed903313ca92a29",
+    "published_at": "2026-12-02T19:06:00+08:00",
+    "outline": [],
+    "summary": "OpenViking 2026-12-02 19:06 北京",
+    "tags": [
+      "评测与安全",
+      "上下文与 RAG"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "29967f80314ddc9d",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "优化器优化优化器：字节 Creative AI 自主研究 Agent 获 Kaggle 金牌",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247524778&idx=2&sn=7089b965cccb2555be5fff9c549a2d3c",
+    "published_at": "2026-12-01T18:00:00+08:00",
+    "outline": [],
+    "summary": "在约 6400 支队伍参加的 Kaggle RSNA Knee Abnormality Detection 竞赛中，字节国际商业化 Creative AI 团队的自主研究 Agent 取得了这一成绩。研究方案的选择、代码实现和实验迭代均由 Agent 自主完成。",
+    "tags": [
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "dd2740f369c0261d",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "AgentKit 实战：从 “能跑” 到 “可信”，让 Skill 经得起生产检验",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247524778&idx=1&sn=4a4780334578a8d6f020a5bf44bc034f",
+    "published_at": "2026-12-01T18:00:00+08:00",
+    "outline": [],
+    "summary": "基于 AgentKit 的企业级 Skill 交付实践",
+    "tags": [
+      "Agent 架构与协同",
+      "工具调用与 MCP"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "7a01269249f4ec7a",
+    "company": "腾讯",
+    "source": "腾讯混元研究博客",
+    "title": "HyBioBench: Evaluating AI Agents on Real-World Life Science Research",
+    "url": "https://hunyuan.tencent.com/research/hybiobench",
+    "published_at": "2026-11-30T00:00:00+08:00",
+    "outline": [
+      "Results",
+      "Benchmark Design",
+      "Evaluation Protocol",
+      "How Agents Solve Real Research Problems",
+      "Case 1: Antibody Epitope Prediction — Writing 3D Docking from Scratch",
+      "Case 2: Mouse Brain Spatial Transcriptomics — Cross-Donor Anatomical Localization",
+      "What These Scores Mean in Practice",
+      "What's Next",
+      "继续阅读"
+    ],
+    "summary": "Biology operates across a tightly coupled hierarchy of scales—from organismal systems, organs, and tissues down to individual cells, organelles, and macromolecular assemblies.",
+    "tags": [
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "99740243895351dc",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "一个向量库，两种检索：VikingDB 关键词检索实践",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247524676&idx=2&sn=d75e8a013600c2a94fb64ae29fde4d7c",
+    "published_at": "2026-11-25T18:11:00+08:00",
+    "outline": [],
+    "summary": "用户搜索内容时，既可能用自然语言描述问题，也可能直接输入关键词。向量检索按语义相似度匹配文本，即使用词不同，也能找到意思相近的内容。",
+    "tags": [
+      "上下文与 RAG"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "ea6d2d91211bcd15",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "OpenViking 3D 理解模型 X 汽车行业 Benchmark 数据库",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247524531&idx=1&sn=389bd912508d0b689da757928f16a91e",
+    "published_at": "2026-11-19T18:00:00+08:00",
+    "outline": [],
+    "summary": "原创 OpenViking 2026-11-19 18:00 北京",
+    "tags": [
+      "评测与安全",
+      "落地与行业实践",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "1f17834e97960339",
+    "company": "字节",
+    "source": "字节跳动技术团队（wechat2rss）",
+    "title": "把 80+ 项音视频能力装进 Claude Code 后，我合上了 FFmpeg 手册",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247524506&idx=1&sn=0d9dab639998e69bde48db3e1dadf652",
+    "published_at": "2026-11-18T18:00:00+08:00",
+    "outline": [],
+    "summary": "AI MediaKit Skill 发布以来，我们陆续收到了许多开发者用户的投稿，他们结合真实使用场景，分享了自己从接入到成片的体验和测试记录。我们从中精选了几篇，陆续与大家分享。",
+    "tags": [
+      "AI Coding 与研发效能",
+      "多模态与具身智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "5c4574dad8769bff",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "《Agent评测白皮书》系列02：商家 AI 助手的评测与优化闭环实践",
+    "url": "https://tech.meituan.com/2026/11/17/Agent-Evaluation-White-Paper-02.html",
+    "published_at": "2026-11-17T00:00:00+08:00",
+    "outline": [
+      "一、背景",
+      "业务背景",
+      "对标业界",
+      "建设目标：可测、可信、可优化",
+      "二、商家广告助手的 Benchmark 设计",
+      "评测场景设计",
+      "定义成功标准与判定方法",
+      "评测Task Schema",
+      "三、评测优化与Agent 迭代（Error Analysis）",
+      "校准评测器",
+      "根因分析",
+      "具体例子——巡检任务优化",
+      "四、评测体系的工程化落地",
+      "构建可信的评测流程",
+      "评测效率：从单次评测到持续回归",
+      "五、Takeaway",
+      "六、结语"
+    ],
+    "summary": "《Agent评测白皮书》系列关注如何将评测方法落到实际项目中。在系列第一篇《 Agent评测全览 》中，我们介绍了评测体系的整体构成，以及评测体系与 Agent 相互促进的两条迭代闭环。",
+    "tags": [
+      "评测与安全",
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "0ed9a82e85a1d197",
+    "company": "得物",
+    "source": "得物技术",
+    "title": "基于 Harness + SDD + 多仓管理模式的 AI 全栈开发实践｜得物技术",
+    "url": "https://tech.dewu.com/article?id=221",
+    "published_at": "2026-11-09T11:15:06+08:00",
+    "outline": [
+      "全栈 AI 开发最容易踩的坑",
+      "Harness 思维的核心：给 AI 一个\"模仿对象\"",
+      "在提示词中体现 Harness",
+      "为什么要搭多仓工作区？",
+      "Codebase Indexing 的价值",
+      "Cursor vs Claude Code：选哪个？",
+      "全栈工作区搭建&SDD初始化–内部全栈研发插件",
+      "全栈 SDD 的特殊之处",
+      "提示词编写范式",
+      "前后端需求点清单分工示例",
+      "前端需求功能点",
+      "后端功能点（含接口清单）",
+      "为什么要把这份清单放进提示词？",
+      "SDD 文档产出",
+      "SDD 指令使用说明",
+      "典型工作流示例",
+      "为什么需要多 Agent",
+      "Cursor 中的多 Agent 协作",
+      "Claude Code 中的 Subagent 能力",
+      "Subagent 模式",
+      "Subagent 配置与使用",
+      "多 Agent 实践建议",
+      "三阶段验证策略",
+      "Mock 数据编写要点",
+      "后端独立构建验证",
+      "前后端联调步骤",
+      "SDD 不等于需求文档",
+      "隐性功能示例",
+      "测试介入建议",
+      "实践效益"
+    ],
+    "summary": "这篇文章总结了一套全栈 AI 开发方法论，核心是 Harness 思维：让 AI 模仿已有实现，而不是凭空创造——避免 AI 从零写出风格跑偏、复用率低的\"外星代码\"。 落地路径分四步：搭多仓工作区 + Codebase Indexing，让 AI 跨前后端理解代码关系；用 SDD 生成前后端两份文档、对齐接口契约；",
+    "tags": [
+      "AI Coding 与研发效能",
+      "Agent 架构与协同",
+      "上下文与 RAG"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "80c5907161fc77dd",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "美团正式发布 LongCat-2.5：面向智能体任务的原生多模态模型",
+    "url": "https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html",
+    "published_at": "2026-11-02T00:00:00+08:00",
+    "outline": [
+      "视觉表征建模",
+      "大规模智能体强化学习",
+      "多专家在线教学",
+      "国产算力上的长上下文训练",
+      "面向超节点的并行策略",
+      "FSDP 与系统优化",
+      "智能体强化学习基础设施",
+      "训推精度一致性",
+      "长上下文 rollout 优化",
+      "W4A4 高效推理",
+      "能力演示",
+      "评测说明",
+      "引用",
+      "体验入口"
+    ],
+    "summary": "美团正式发布 LongCat-2.5 ，这是一个面向长程智能体任务的原生多模态模型。模型总参数量为 1.6 万亿 ，每个 token 激活约 480 亿 参数，在 LongCat-2.0 的基础上进一步强化了原生视觉理解与智能体编程能力。",
+    "tags": [
+      "Agent 架构与协同",
+      "模型与推理",
+      "多模态与具身智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "f78606104efcb452",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "如何在“不能出错”的系统里使用 AI Coding？分布式存储实践与边界",
+    "url": "https://tech.meituan.com/2026/10/29/AI-Coding-IN-Distributed-Storage-System.html",
+    "published_at": "2026-10-29T00:00:00+08:00",
+    "outline": [
+      "背景：为什么分布式存储需要更审慎地使用 AI Coding",
+      "AI 评审（Code Review）：有益补充，但不能替代人对设计背景的判断",
+      "AI 评审擅长的地方",
+      "AI 评审容易出错的地方",
+      "让评审结论可执行：构建测试、集成测试与运行时日志",
+      "使用 AI 评审的建议",
+      "AI Debug：加速定位，但不能直接作为根因结论",
+      "AI Debug 擅长的地方",
+      "AI Debug 容易出错的地方",
+      "使用 AI Debug 的建议：推荐工作方式",
+      "AI 自动化：擅长可验证任务，但关键操作必须受控",
+      "AI 自动化擅长的地方",
+      "AI 自动化容易出错的地方",
+      "使用 AI 自动化的建议",
+      "可复用的方法论",
+      "结语"
+    ],
+    "summary": "AI 能让代码写得更快，但在「不能出错」的分布式存储系统里，如何确保提效不变成风险？本文结合美团基础技术部在 AI 评审、问题排查和自动化开发中的真实实践，分享 AI 能帮上什么忙、容易在哪些地方犯错，以及哪些地方仍需要人来把关。比「多写代码」更重要的，是让代码和结论经得起验证。",
+    "tags": [
+      "AI Coding 与研发效能",
+      "数据与基础设施"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "2f7c289d6dfa4e92",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（wechat2rss）",
+    "title": "Index-Translate：支持 150 种语言的多模态翻译模型是如何炼成的？",
+    "url": "https://mp.weixin.qq.com/s?__biz=Mzg3Njc0NTgwMg%3D%3D&mid=2247504445&idx=1&sn=f75fce7106f8ba37e7ee3918ab5aa787",
+    "published_at": "2026-10-20T12:00:00+08:00",
+    "outline": [],
+    "summary": "哔哩哔哩 Index LLM 团队推出 Index-Translate 系列。文本翻译覆盖 150 种语言，提供 2B、9B 和 35B-A3B（preview） 三种规模，同时支持图文翻译；系列还提供语音翻译、音节控制与长文档翻译能力。",
+    "tags": [
+      "多模态与具身智能",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "f1ea6968e1447ee6",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "SLM 生成式高并发推理引擎：延迟约束下的有效吞吐优化",
+    "url": "https://tech.meituan.com/2026/10/15/Small-Language-Model-in-meituan.html",
+    "published_at": "2026-10-15T00:00:00+08:00",
+    "outline": [
+      "摘要",
+      "有界生成负载的特征与设计约束",
+      "两类在线执行形式",
+      "输入与状态边界",
+      "在线工作负载分析",
+      "负载特征与系统设计",
+      "基于静态 DAG 的分层编译执行架构",
+      "完整业务请求的执行边界",
+      "静态 DAG 的节点执行模型",
+      "固定 Beam Search 的单节点编译",
+      "节点实现的离线编译",
+      "执行资源与在线准入",
+      "有界生成节点的计算与数据路径优化",
+      "变长样本的 Packed Prefill",
+      "请求内共享前缀的 K/V 布局",
+      "Beam 候选计算与状态更新",
+      "密集矩阵计算的选择性 FP8",
+      "CPU 文本处理与结果编码",
+      "完整链路的验证与性能结果",
+      "测试环境与容量口径",
+      "分层正确性验证",
+      "时延约束下的单卡容量",
+      "关键优化的分层 A/B",
+      "混合精度有效 MFU",
+      "适用范围与结论",
+      "框架与节点的复用边界",
+      "专项优化的适用边界",
+      "结论"
+    ],
+    "summary": "搜索和推荐场景中想要使用语言模型提高在线效果，往往面临着在线极低延迟的约束，现有通用大模型推理引擎并非在这一延迟约束下设计，因此本文从「具有确定 decode 次数上界的请求」这一工作负载出发，重新设计在线执行路径：以静态 DAG 组织完整业务请求，结合 AOTInductor 编译、Packed Prefill、请求内 K/V 共享及选择性 FP8，系统性…",
+    "tags": [
+      "模型与推理",
+      "搜索推荐与业务智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "5a670b1ee24dbda1",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（wechat2rss）",
+    "title": "EMNLP 2026 Oral｜HOMURA：面向时间受限场景的 LLM 翻译强化学习优化",
+    "url": "https://mp.weixin.qq.com/s?__biz=Mzg3Njc0NTgwMg%3D%3D&mid=2247504425&idx=1&sn=00e091f6f49d042e070bfb345f4369f6",
+    "published_at": "2026-10-10T11:59:00+08:00",
+    "outline": [],
+    "summary": "当前HOMURA已经大规模应用于bilibili视频原声翻译场景中，为实现高质量、高合规性的时间受限翻译提供了可行的技术路径。",
+    "tags": [
+      "多模态与具身智能",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "c628cda7f178466a",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "MTFM：美团统一推荐基座大模型在外卖多业务场景的落地实践",
+    "url": "https://tech.meituan.com/2026/09/22/Meituan-Foundation-Model-for-Recommendation.html",
+    "published_at": "2026-09-22T00:00:00+08:00",
+    "outline": [
+      "引言",
+      "工业界探索",
+      "MTFM 模型",
+      "异构 Tokenizer",
+      "动态掩码机制",
+      "高效注意力架构",
+      "多场景统一训练",
+      "统一样本与行为序列",
+      "统一 User-Level 样本",
+      "统一行为序列",
+      "训练策略",
+      "深层网络训练稳定性提升",
+      "多业务联合训练优化",
+      "训推性能",
+      "训练性能",
+      "推理性能",
+      "模型效果",
+      "Scaling Law 验证",
+      "各业务离线效果",
+      "各业务线上效果",
+      "总结与展望",
+      "参考文献"
+    ],
+    "summary": "美团在 MTGR 基础上提出统一推荐基座大模型 MTFM，首次实现外卖多个主要业务的统一精排模型。围绕规模可扩展性、场景可延展性与架构高效性三大挑战，MTFM以异构 Tokenizer 与动态掩码实现多场景特征免对齐，通过混合注意力与 Target Scale-Up 提升模型 Scaling 能力，借鉴 LLM 优化实践提升深层网络训练效果，并以 User-…",
+    "tags": [
+      "模型与推理",
+      "搜索推荐与业务智能",
+      "落地与行业实践"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "38fa5c2f6f5ff713",
+    "company": "蚂蚁",
+    "source": "蚂蚁百灵 Ling 博客",
+    "title": "提升大模型智效比，从缩短一次数据验证的等待开始",
+    "url": "https://mp.weixin.qq.com/s/8lLL0KqpDfpdrwdh080euQ",
+    "published_at": "2026-09-17T00:00:00+08:00",
+    "outline": [],
+    "summary": "",
+    "tags": [
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "c588c966b91db0d1",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "《Agent 评测白皮书》系列：Agent 评测全览",
+    "url": "https://tech.meituan.com/2026/09/10/Agent-Evaluation-White-Paper-01.html",
+    "published_at": "2026-09-10T00:00:00+08:00",
+    "outline": [
+      "综述",
+      "搭一个 Agent 正在变得越来越容易",
+      "评测认知的稀缺",
+      "这个系列博客想做什么",
+      "前言",
+      "一、完备的评测体系是什么样子",
+      "回到原点：评测是 Agent 效果的“精密量具”",
+      "两条相互咬合的 Loop",
+      "评测体系的三种能力",
+      "评测体系的构成",
+      "二、离线评测：变更的门控",
+      "评测集：评测体系的核心资产",
+      "回测执行：把评测集用起来",
+      "三、在线评测与在线监控：真实世界的反馈",
+      "在线评测的三种手段",
+      "巡检：两个模块的交集",
+      "在线监控关注什么",
+      "四、Case 挖掘与归因：驱动双环演进的枢纽",
+      "Case 挖掘的四大类来源",
+      "Case 池的分化：Good Case 与 Bad Case",
+      "归因：从“这里出了问题”到“为什么出问题”",
+      "五、Agent 观测基建：一切的地基",
+      "观测基建的建设思路",
+      "六、评测体系成熟度自查",
+      "七、小结与下一篇预告",
+      "八、FAQ"
+    ],
+    "summary": "一是 基座模型的能力持续进化 ，它带来的结果是对使用者的要求在往下降。早期要让模型稳定地按格式输出、正确地选中一个工具，需要反复打磨 Prompt、设计各种兜底。现在这些能力越来越多地由模型本身承担，长上下文、原生工具调用、更强的指令遵循和多步推理，把大量原本需要工程去补的地方补上了。",
+    "tags": [
+      "评测与安全",
+      "Agent 架构与协同",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "4e8227e28349abd9",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "美团搜索3.0：LLM 语义表征在排序模型的探索与应用",
+    "url": "https://tech.meituan.com/2026/08/20/01-meituan-Query-3.0.html",
+    "published_at": "2026-08-20T00:00:00+08:00",
+    "outline": [
+      "一、背景与动机",
+      "二、一期：精排引入大模型语义表征（验证可行性）",
+      "核心思路",
+      "技术方案",
+      "线上效果",
+      "一期的局限性",
+      "三、二期：商家精排表征系统性升级",
+      "核心动机",
+      "表征应用方式",
+      "四、三期：下挂精排引入表征 + 全域交叉统计特征",
+      "五、核心洞察与经验沉淀",
+      "六、业内工作对比与独立创新点",
+      "七、后续展望",
+      "八、总结"
+    ],
+    "summary": "在大语言模型（LLM）技术的深刻影响下，搜索引擎正经历第三次范式跃迁：从 1.0 时代的“关键词文本匹配”，到 2.0 时代的“行为统计与个性化搜索”，再到 3.0 时代向“复杂意图理解与认知决策”的全面进化。",
+    "tags": [
+      "模型与推理",
+      "搜索推荐与业务智能",
+      "上下文与 RAG"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "da1d446c01571a4e",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "KDD'26美团学术论文精选及KDD Cup'26 DataAgents赛道冠军思路解读",
+    "url": "https://tech.meituan.com/2026/08/13/KDD-2026-meituan-papers.html",
+    "published_at": "2026-08-13T00:00:00+08:00",
+    "outline": [
+      "CDRRM: Contrast-Driven Rubric Generation for Reliable and Interpretable Reward Modeling",
+      "LocalSearchBench: Benchmarking Agentic Search in Real-World Local Life Services",
+      "Deterministic-Allocation and Anonymous Joint Advertising in E-commerce Platforms",
+      "UME: A Unified Meta-Generalization Framework for Cross-Domain ETA",
+      "Generative Large-Scale Pre-trained Models for Automated Ad Bidding Optimization",
+      "HMAF: A Hierarchical Multi-Slot GD-RTB Allocation Framework",
+      "| 大众点评技术部荣获2026 KDD Cup 复杂数据分析 Data Agents 国际竞赛冠军、季军"
+    ],
+    "summary": "KDD（ACM SIGKDD Conference on Knowledge Discovery and Data Mining）是数据挖掘与知识发现领域最具影响力的国际顶级学术会议。KDD 以其严格的论文录用标准和深厚的学术影响力著称，是推动数据驱动研究与应用创新的重要平台。",
+    "tags": [
+      "Agent 架构与协同"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "6064b6036f129ffd",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "Agent评测漫谈 —— 由浅入深讲解Agent评测",
+    "url": "https://tech.meituan.com/2026/08/07/Agent-Evaluation.html",
+    "published_at": "2026-08-07T00:00:00+08:00",
+    "outline": [
+      "一、Agent评测是什么",
+      "评测的核心目的",
+      "Agent评测与传统模型评测的不同",
+      "为什么Agent评测不是只看结果，还要看行为和过程",
+      "为什么说观测是评测的基石",
+      "小结：Trajectory Evaluation 与 Response Evaluation",
+      "二、评测的核心方法论",
+      "评测体系的核心不是堆指标，而是搭桥",
+      "客观评测与主观评测并行",
+      "使用“人人一致、人机一致”的方法论对齐主观评测",
+      "Agent评测是一门实践科学",
+      "专家知识补充模型能力在垂域场景的不足",
+      "小结&FAQ",
+      "三、Agent观测评测的演进",
+      "短程Agent时代的观测评测",
+      "长程Agent的观测评测",
+      "四、总结：Agent评测正在从打分动作走向基础设施能力"
+    ],
+    "summary": "本篇博客是一篇科普文章，由浅入深的介绍Agent评测。其中前两章系统介绍了评测是什么，以及如何建立评测体系；其中第二章是美团图灵Agent评测团队深入美团各业务团队BP总结出的实践经验，是我们在两年实践过程中逐步打磨出来的认知。第三章重点介绍了龙虾/爱马仕这类长程Agent框架的出现对评测带来的变化。",
+    "tags": [
+      "Agent 架构与协同",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "cf8524a8a5bf65d8",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "美团正式发布 CatPaw：全场景 AI Agent，从个人提效到企业智能化",
+    "url": "https://tech.meituan.com/2026/07/28/CatPaw-LongCat.html",
+    "published_at": "2026-07-28T00:00:00+08:00",
+    "outline": [
+      "全时段运行，多终端协作的 AI 智能工作台",
+      "移动/PC/云端，全时段多端协作",
+      "深耕本地生活，融合美团业务生态",
+      "专家与技能，丰富能力即装即用",
+      "对话即交付，多 Agent 自主协同",
+      "从 AI 工作台到业务系统：Managed Agents",
+      "数字员工，扫码即用灵活配置",
+      "企业级安全，数据隔离可控",
+      "Agent 托管运行，持续在线",
+      "可视化运维，全链路可观测",
+      "从个人提效到组织智能化：与商家一起探索更多可能"
+    ],
+    "summary": "本月，美团 LongCat 2.0 已 正式开源 ，总参数 1.6T，平均激活约 48B，动态范围 33B 到 56B，原生支持 1M 超长上下文。这是首个在五万张国产算力卡上完成全流程训练与推理的万亿参数模型。开源只是第一步，让 LongCat 2.0 在真实的工作任务中成为可靠的“工作伙伴”，才是真正的考验。",
+    "tags": [
+      "Agent 架构与协同",
+      "落地与行业实践",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "09e62eb15568147b",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "下一代搜索智能体评测基准！美团开源LoHoSearch，用知识图谱校准AI能力认知",
+    "url": "https://tech.meituan.com/2026/07/24/LongCat-LoHoSearch.html",
+    "published_at": "2026-07-24T00:00:00+08:00",
+    "outline": [
+      "LoHoSearch 的核心\"硬核\"看点",
+      "设计原理：让机器出题，需要几部？",
+      "建图：搭建知识图谱，让机器获得全局视野",
+      "控制难度：搜索空间和结构复杂度两个维度",
+      "质量把关：从生成到验证，层层把关",
+      "数据概览：544道题目，11个主题领域",
+      "洞察一：解一道题，平均工具调用从 35 次增至 61 次",
+      "洞察二：重复采样收益可观，但天花板依然很低",
+      "洞察三：现有的上下文管理策略，在这里已失真",
+      "洞察四：知识图谱是系统化构造高难度题目不可或缺的基础",
+      "总结：为下一代智能搜索提供新标尺",
+      "开源链接"
+    ],
+    "summary": "过去一年，我们见证了 Search Agent 能力的显著演进。在 BrowseComp 等评测上，顶尖模型准确率从最初的30%区间迅速攀升至90%以上。然而，当基准迅速饱和，其区分模型能力的价值也随之递减。",
+    "tags": [
+      "评测与安全",
+      "Agent 架构与协同",
+      "搜索推荐与业务智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "20e7c40f70ae20dc",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "让AI离开温室，走向动态世界：MineExplorer揭示顶级多模态大模型被忽视的能力断层",
+    "url": "https://tech.meituan.com/2026/07/24/LongCat-MineExplorer.html",
+    "published_at": "2026-07-24T00:00:00+08:00",
+    "outline": [
+      "MineExplorer设计解密：让AI离开温室，走向动态世界",
+      "创新设计：构建一个动态开放的世界",
+      "构建方法：一套可复用的多智能体数据合成范式",
+      "能力覆盖：MineExplorer 到底在测什么？",
+      "核心洞察：18款顶级大模型测试，为何集体“考砸”了？",
+      "总结：从看见世界到探索世界的鸿沟"
+    ],
+    "summary": "假如你出生在一片未知的森林，太阳即将下山，饥肠辘辘，前方一只蜘蛛正向你缓慢爬来。——这是来自《我的世界》最经典的开局。",
+    "tags": [
+      "模型与推理",
+      "多模态与具身智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "b8ead703ce6206de",
+    "company": "得物",
+    "source": "得物技术",
+    "title": "财务数仓 Claude AI Coding 应用实战",
+    "url": "https://tech.dewu.com/article?id=220",
+    "published_at": "2026-07-13T17:07:05+08:00",
+    "outline": [
+      "财务数仓的特殊性",
+      "痛点聚焦",
+      "AI 大模型能带来什么改变",
+      "场景与提效预期",
+      "人机协作模式：数仓研发的「L3 时刻」",
+      "AI 对于数仓全链路研发的提效作用",
+      "AI OneData 标准化建模（财务核算数据项目）",
+      "背景：财务核算 OneData 为什么难搞？",
+      "建模方法论：规范即 Prompt × 迭代收敛法 × 海量文件阅读",
+      "Prompt 和效果",
+      "收益",
+      "AI SQL Coding 实践（财务 UE 表迭代案例）",
+      "实践思路",
+      "如何理解 SQL Coding 核心能力",
+      "实践中大模型显著提升点",
+      "代码撰写速度大幅度提升：",
+      "AI 数据测试（财务 UE 表邮费迭代案例）",
+      "财务数据测试的特殊挑战",
+      "AI 在数据测试中的应用实践",
+      "实际效果与收益",
+      "AI 需求文档转换（财务 UE 表邮费复杂逻辑解读）",
+      "痛点",
+      "实践案例：邮费 UE 迭代技术文档",
+      "效果",
+      "核心价值",
+      "未来展望"
+    ],
+    "summary": "使用大模型的能力不仅仅局限在财务、局限在个人，也要向整个团队推广，包括：优先选择 1-2 个痛点明确、规范相对清晰的场景做试点；将有效的 Prompt 设计、上下文组织方式、测试用例模板等经验在团队内分享，形成可复用知识库；从「人做」为主转向「人定规则与口径、模型执行环节」的协作模式，让大模型成为数仓同学的日常助手。未来已来。",
+    "tags": [
+      "AI Coding 与研发效能",
+      "数据与基础设施",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "b21dd44a327013cf",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "正式开源！美团 LongCat-2.0 同步开放国产卡推理代码",
+    "url": "https://tech.meituan.com/2026/07/12/LongCat-2.0-Open-source.html",
+    "published_at": "2026-07-12T00:00:00+08:00",
+    "outline": [
+      "模型、芯片适配与部署三个方向逐一突破，实现了万亿参数模型的流畅推理",
+      "模型全面升级，会执行、会推理、懂交互",
+      "LongCat 稀疏注意力机制，提升上下文处理效率",
+      "引入 N-gram Embedding，提升参数利用效率",
+      "通过 MOPD 架构在国产算力集群上无缝融合，让模型会执行、会推理、懂交互",
+      "开源开放",
+      "🚀 开源链接"
+    ],
+    "summary": "本周，美团万亿参数大模型 LongCat-2.0 正式开源！",
+    "tags": [
+      "模型与推理",
+      "AI Coding 与研发效能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "793d59d926f9382d",
+    "company": "得物",
+    "source": "得物技术",
+    "title": "日志诊断 Skill：用 AI + MCP 一键解决BUG",
+    "url": "https://tech.dewu.com/article?id=219",
+    "published_at": "2026-07-08T17:51:54+08:00",
+    "outline": [
+      "MCP 原理",
+      "MCP 环境对照",
+      "核心 MCP 工具",
+      "鉴权流程",
+      "Skill 工作原理",
+      "两种诊断入口",
+      "核心能力",
+      "queryString 语法规则",
+      "安装日志平台 MCP",
+      "Claude Code",
+      "Cursor",
+      "安装 /log-diagnosis Skill",
+      "配置 .diagnosis/config.json",
+      "背景",
+      "AI 自动拉取日志",
+      "AI 还原完整调用链路",
+      "AI 提取组装后的查询 DTO",
+      "AI 从日志中提取实际执行的 SQL 发现根因",
+      "AI 定位代码，给出修复方案",
+      "效率对比"
+    ],
+    "summary": "AI 时代，工程师的核心竞争力不只是「能写代码」，更是「能把自己的经验和流程转化成可复用的 AI 能力」。/log-diagnosis 是一次小小的尝试，但背后的思路，值得在更多场景里延伸。",
+    "tags": [
+      "工具调用与 MCP",
+      "AI Coding 与研发效能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "5c7effdc9843c408",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "美团 LongCat-2.0 正式发布：在国产算力集群上完成全流程训练与推理的万亿参数模型",
+    "url": "https://tech.meituan.com/2026/06/30/LongCat2.0.html",
+    "published_at": "2026-06-30T00:00:00+08:00",
+    "outline": [
+      "国模国芯全栈协同：完成万亿参数 MoE 模型在国产算力上的稳定训练",
+      "让模型在真实 Agentic Coding 任务中更高效、更稳定地完成代码理解、生成与执行",
+      "在编程能力、真实办公场景的复杂任务处理方面表现优异",
+      "在真实工作场景中，成为大家可靠的“工作伙伴”"
+    ],
+    "summary": "6月30日，美团正式发布新一代万亿参数大模型 LongCat-2.0，并将对外开源。",
+    "tags": [
+      "模型与推理",
+      "AI Coding 与研发效能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "f1dd95c5b8c0848f",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "LongCat 开源 VitaBench 2.0：长期动态智能体基准新标杆",
+    "url": "https://tech.meituan.com/2026/06/29/LongCat-VitaBench-2.0.html",
+    "published_at": "2026-06-29T00:00:00+08:00",
+    "outline": [
+      "设计原理：VitaBench 2.0的三维解构",
+      "搭建“人生副本”：让AI在真实用户轨迹中接受考验",
+      "引入“时间标尺”：将持续理解作为核心目标",
+      "设立“记忆擂台”：对决AI的两种记忆模式",
+      "核心洞察：用数据看清模型的短板",
+      "总结：定义下一代智能体评测范式"
+    ],
+    "summary": "一个经常加班的白领，一个带着孩子出游的父亲，你的AI助理能分清他们需要什么样的服务吗？",
+    "tags": [
+      "Agent 架构与协同",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "6e08d4fda8217989",
+    "company": "得物",
+    "source": "得物技术",
+    "title": "Claude在得物App数仓的深度集成与效能演进",
+    "url": "https://tech.dewu.com/article?id=217",
+    "published_at": "2026-06-22T18:00:11+08:00",
+    "outline": [
+      "数据确权边界：管理审批与技术实现的分离",
+      "内部工具演进：从被动式 SaaS 到 Agentic 工作流",
+      "架构范式升级：认知运行时与执行运行时的解耦",
+      "本质洞察：规范化的输入与输出（Standardized I/O）",
+      "MCP 协议：大模型与数仓环境的通信契约",
+      "核心工具集暴露与场景映射",
+      "IDE 深度集成：鉴权链路",
+      "智能视觉埋点：多模态输入到结构化 JSON 的映射",
+      "AI OneData 建模：血缘 CSV 到标准 DDL 的编译",
+      "智能周报生成：SQL 结果集到业务洞察的转化",
+      "策略孵化中心：从单点提效到端到端业务策略流",
+      "智能测试与质量保障：不确定性输出的校验机制",
+      "Spark UI Skill：数仓任务排查与智能调优",
+      "提示词作为系统配置的演进",
+      "结构化提示词的模块化拆解",
+      "幻觉风险的系统性抑制",
+      "数据安全与合规保障"
+    ],
+    "summary": "大模型在企业级数据仓库中的落地核心，主要体现在两大维度：一是数据确权（Data Rights Confirmation），二是规范化输入输出（Standardized I/O）。以此为框架，结合得物App真实数仓建设与研发实践，系统阐述了基于Galaxy MCP的基础设施集成方案，并对智能视觉埋点、AI OneData建模、智能周报生成、策略孵化中心等典型场…",
+    "tags": [
+      "数据与基础设施",
+      "模型与推理",
+      "工具调用与 MCP"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "478400fd36f67f37",
+    "company": "美团",
+    "source": "美团技术团队",
+    "title": "美团海报生成 AIGC 技术创新与实践",
+    "url": "https://tech.meituan.com/2026/06/18/AIGC-poster.html",
+    "published_at": "2026-06-18T00:00:00+08:00",
+    "outline": [
+      "一、背景与挑战",
+      "业务背景：百万商家的\"创意平权\"难题",
+      "技术挑战：高质量海报生成的多维难题",
+      "我们的解法：构建\"生成-编辑-评判\"技术闭环",
+      "二、技术体系全景",
+      "三、端到端高美感海报生成：PosterCraft（ICLR 2026）",
+      "核心思想",
+      "四阶段级联优化工作流",
+      "核心成果",
+      "四、多任务统一的图像到海报创作：PosterOmni（CVPR 2026）",
+      "核心思想：从 Text-to-Poster 到 Image-to-Poster",
+      "统一\"图到海报\"范式：单一模型覆盖六类典型设计需求",
+      "核心难点：多任务冲突的缓解",
+      "方法论：四阶段训练流水线",
+      "PosterOmni-Bench：统一评测基准",
+      "实验结果",
+      "五、海报质量评估：PosterReward（CVPR 2026）",
+      "真实海报的结构化评估：营销海报图像结构化",
+      "生成海报的奖励模型",
+      "评估体系的演进逻辑",
+      "六、技术闭环：各模块如何协同？",
+      "七、落地实践",
+      "八、总结与展望"
+    ],
+    "summary": "一张商业海报，对设计师来说可能是半天工作；对百万中小商家来说，却可能是一道迈不过去的门槛。外包一张专业海报，少则数百、多则数千元；临时促销要求分钟级交付，传统设计流水线却要1到3天；好不容易批量生产出来，质量又参差不齐——这是美团平台上数百万商家每天都在面对的真实困境。",
+    "tags": [
+      "多模态与具身智能",
+      "评测与安全"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "85eb89f153c9d688",
+    "company": "得物",
+    "source": "得物技术",
+    "title": "Claude Code + OpenSpec 正在加速 AICoding 落地：从模型博弈到工程化的范式转移｜得物技术",
+    "url": "https://tech.dewu.com/article?id=216",
+    "published_at": "2026-06-15T14:31:24+08:00",
+    "outline": [
+      "生产力悖论与认知负荷",
+      "上下文工程的兴起",
+      "上下文作为一等系统",
+      "代理循环：收集、行动与验证",
+      "终端原生的工程哲学",
+      "MCP 与“即时上下文”",
+      "CLAUDE.md 与自动记忆",
+      "规格驱动开发 (SDD) 的兴起",
+      "OpenSpec 的工件体系 (Artifacts)",
+      "解决上下文污染：提案、应用与归档",
+      "案例实战：复杂业务逻辑的重构",
+      "第一步：提案初始化",
+      "第二步：规格对齐与边界确认",
+      "第三步：受控应用（Apply）",
+      "第四步：归档与知识固化",
+      "工具链对比：为何选择 OpenSpec",
+      "从个人技能到组织技能",
+      "建立 AICoding 效能飞轮",
+      "角色转变：从 “码农” 到 “规格定义者”"
+    ],
+    "summary": "在软件开发的历史进程中，每一次效率的飞跃都伴随着抽象层次的提升。从汇编语言到高级语言，从手动内存管理到垃圾回收，开发者始终在寻求降低认知负荷的方法。进入 2026 年，生成式人工智能（GenAI）已成为编程领域不可或缺的力量。",
+    "tags": [
+      "AI Coding 与研发效能",
+      "落地与行业实践",
+      "模型与推理"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  },
+  {
+    "id": "f3cb8143a622b3ca",
+    "company": "哔哩哔哩",
+    "source": "哔哩哔哩技术（wechat2rss）",
+    "title": "B站 Index LLM 团队论文开源：170亿次真实用户交互背后的UGC视频评估新范式",
+    "url": "https://mp.weixin.qq.com/s?__biz=Mzg3Njc0NTgwMg%3D%3D&mid=2247504280&idx=1&sn=27cef92a9cd83718b2783adb3a025236",
+    "published_at": "2026-06-12T12:00:00+08:00",
+    "outline": [],
+    "summary": "这项工作已被 ACL 2026 Main Conference 收录，是bilibili Index LLM Team在UGC内容理解方向的最新成果。",
+    "tags": [
+      "模型与推理",
+      "评测与安全",
+      "多模态与具身智能"
+    ],
+    "collected_at": "2026-12-13T00:15:14+08:00"
+  }
+]
