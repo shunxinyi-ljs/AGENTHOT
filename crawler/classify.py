@@ -14,7 +14,6 @@ from .util import load_json, project_root
 
 log = logging.getLogger("agentbot.classify")
 
-MAX_TAGS = 3
 RELEVANCE_BATCH_SIZE = 14
 TAG_BATCH_SIZE = 9
 PENDING_RELEVANCE = "pending_relevance"
@@ -200,8 +199,10 @@ def _tag_call(
     ]
     system = (
         "你是中文技术文章主题标注器。文章已通过 Agent 相关性闸门。"
-        "只能从给定主题枚举中选择 1-3 个最贴切的主题，不能创造、改写或翻译标签；"
-        "禁止使用“其他/综合”等兜底标签；若都不贴切，tags 返回空数组。只输出 JSON，不要解释。"
+        "只能从给定主题枚举中选择最贴切的主题，数量按文章内容判断；"
+        "同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；"
+        "不能创造、改写或翻译标签；禁止使用“其他/综合”等兜底标签；"
+        "若都不贴切，tags 返回空数组。只输出 JSON，不要解释。"
     )
     user = (
         f"主题枚举：\n{topics.prompt_block()}\n\n"
@@ -221,7 +222,7 @@ def _tag_call(
         for tag in raw_tags:
             if topics.selectable(tag) and tag not in tags:
                 tags.append(tag)
-        out[aid] = tags[:MAX_TAGS]
+        out[aid] = tags
     return out
 
 

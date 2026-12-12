@@ -5,14 +5,11 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from .classify import MAX_TAGS, TopicSet, chat_json, is_fallback_tag, llm_config
+from .classify import TopicSet, chat_json, is_fallback_tag, llm_config
 from .util import dump_json, load_json, now_iso, project_root, slugify, title_key
 
 log = logging.getLogger("agentbot.tags")
 
-MAX_TOPICS = 15
-TARGET_TOPICS = 12
-MIN_SUPPORT = 3
 TAGS_PATH = project_root() / "config" / "tags.json"
 HISTORY_PATH = project_root() / "data" / "tags-history.json"
 
@@ -66,7 +63,7 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
     if cfg is None:
         return None
     pool = _untagged(articles)
-    if len(pool) < MIN_SUPPORT or len(topics.topics) >= TARGET_TOPICS:
+    if not pool:
         return None
 
     sample = pool[:40]
@@ -80,15 +77,17 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
         for item in sample
     ]
     system = (
-        "你是技术站点标签管理员。只能在现有标签无法覆盖时新增一个粗粒度中文标签，"
-        "名称 2-8 个字，不得与现有标签同义或包含关系，禁止“其他/综合”等兜底标签。只输出 JSON。"
+        "你是技术站点标签管理员。只有当现有标签无法覆盖待归类文章中的某类概念时，"
+        "才新增一个粗粒度中文标签，名称 2-8 个字，不得与现有标签同义或包含关系，"
+        "禁止“其他/综合”等兜底标签。只输出 JSON。"
     )
     user = (
         f"现有标签：{', '.join(topics.names)}\n\n"
         f"待归类文章：\n{items}\n\n"
-        "目标维持 10-12 个生效标签，上限 15；若其中至少 3 篇属于同一语义簇且现有标签都不合适，输出 "
+        "先判断这些文章是否已被现有标签覆盖；若某类概念反复出现且现有标签都不合适，输出 "
         '{"cluster":{"name":"2-8字标签","description":"一句话说明","evidence":["文章id"]}}；'
-        '否则输出 {"cluster":null}。'
+        '否则输出 {"cluster":null}。同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；'
+        "是否新增由你根据文章内容判断。"
     )
     try:
         parsed = chat_json(cfg, system, user)
@@ -104,8 +103,6 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
     valid_ids = {item["id"] for item in sample}
     evidence = [aid for aid in evidence if aid in valid_ids]
     if not (2 <= len(name) <= 8) or is_fallback_tag(name) or name in topics.by_name or _similar(name, topics.names):
-        return None
-    if len(evidence) < MIN_SUPPORT or len(topics.topics) + 1 > MAX_TOPICS:
         return None
 
     data = load_json(TAGS_PATH, default={})
@@ -127,7 +124,7 @@ def maybe_add_topic(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[st
 
 def maybe_merge_topics(topics: TopicSet, articles: list[dict[str, Any]]) -> dict[str, Any] | None:
     cfg = llm_config()
-    if cfg is None or len(topics.topics) < TARGET_TOPICS:
+    if cfg is None or len(topics.topics) < 2:
         return None
     counts = {name: 0 for name in topics.names}
     for item in articles:
@@ -135,7 +132,8 @@ def maybe_merge_topics(topics: TopicSet, articles: list[dict[str, Any]]) -> dict
             if tag in counts:
                 counts[tag] += 1
     system = (
-        "你是技术站点标签管理员。标签已达上限，只能把语义重复的标签合并，不能新增。只输出 JSON。"
+        "你是技术站点标签管理员。只把语义明显重复或相互包含的标签合并，"
+        "不要为了减少标签数量而合并不同概念，也不能新增标签。只输出 JSON。"
     )
     user = (
         f"现有标签（含文章数）：{counts}\n\n"
@@ -155,8 +153,6 @@ def maybe_merge_topics(topics: TopicSet, articles: list[dict[str, Any]]) -> dict
     if source not in topics.by_name or target not in topics.by_name or source == target:
         return None
     evidence = [item["id"] for item in articles if source in (item.get("tags") or [])]
-    if len(evidence) < MIN_SUPPORT:
-        return None
 
     data = load_json(TAGS_PATH, default={})
     data["topics"] = [t for t in data.get("topics", []) if t.get("name") != source]
@@ -165,7 +161,7 @@ def maybe_merge_topics(topics: TopicSet, articles: list[dict[str, Any]]) -> dict
     dump_json(TAGS_PATH, data)
     for item in articles:
         if source in (item.get("tags") or []):
-            item["tags"] = [target if tag == source else tag for tag in item["tags"]][:MAX_TAGS]
+            item["tags"] = [target if tag == source else tag for tag in item["tags"]]
     topics.reload()
     entry = _record("merge", source, evidence, len(topics.topics), into=target)
     log.info("tag merged: %s -> %s", source, target)

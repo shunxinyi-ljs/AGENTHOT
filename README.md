@@ -37,7 +37,7 @@ AGENTHOT/
 │   ├── fetch.py              # robots、限速、重试、Playwright
 │   ├── extract.py            # h2/h3、RSS、meta、腾讯 __NEXT_DATA__
 │   ├── classify.py           # OpenAI 兼容批量分类 + Agent 判定
-│   ├── bootstrap_tags.py     # 抽样标题让 LLM 提议 8-12 个主题
+│   ├── bootstrap_tags.py     # 抽样标题让 LLM 提议粗粒度主题
 │   ├── store.py              # 去重、增量合并、统计
 │   └── url_ingest.py         # Issue 单链接入库
 ├── data/
@@ -125,7 +125,7 @@ npm run preview               # 预览构建结果
 | `published_at` | ISO 8601；无法识别时可能为 `null` |
 | `outline` | 最多 30 个 h2/h3 标题，不含正文 |
 | `summary` | 页面 meta description 或首段摘要，可能为空 |
-| `tags` | 1-3 个主题，来自 `config/tags.json` 枚举 |
+| `tags` | 若干主题，来自 `config/tags.json` 枚举，数量由模型按内容判断 |
 | `collected_at` | 首次收录时间 |
 
 当前窗口为 **2025-12-12 起近一年**，由 `config/sources.json` 的 `window.since` 控制；早于窗口的文章会被忽略。
@@ -152,8 +152,8 @@ npm run preview               # 预览构建结果
 
 - 模型只能输出表内标签，规则打标已删除。
 - `config/tag-overrides.json` 按 URL 或标题 hash（`sha1(title_key)[:16]`）强制指定标签，优先级高于模型；命中后直接 `tag_status=done`。
-- 目标维持 10-12 个生效标签，硬上限 15；每个标签至少 3 篇支撑。
-- 每轮抓取后，若同一语义簇有 ≥3 篇无法归类且当前未达 12 个，允许新增 1 个 2-8 字标签；禁止「其他/综合」等兜底标签。
+- 标签数量由模型按内容判断，不设固定目标或数量上限；同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部。
+- 每轮抓取后，若待归类文章中反复出现现有标签覆盖不了的同类概念，允许新增 1 个 2-8 字粗粒度标签，不设篇数门槛；禁止「其他/综合」等兜底标签。
 - 增补/合并写入 `data/tags-history.json`，站内「主题」页可查看。
 
 ### LLM 分类
@@ -165,7 +165,7 @@ export OPENAI_BASE_URL="https://api.openai.com/v1"
 export OPENAI_API_KEY="sk-..."
 export OPENAI_MODEL="gpt-4.1-mini"
 
-# 1) 可选：抽样标题，让模型提议 8-12 个主题，覆盖 config/tags.json
+# 1) 可选：抽样标题，让模型提议粗粒度主题，覆盖 config/tags.json
 python -m crawler.bootstrap_tags
 # 或从各源列表实时采样（不依赖已有数据）
 python -m crawler.bootstrap_tags --from-sources --limit 100
@@ -176,7 +176,7 @@ python -m crawler.run --llm on
 
 - 分类分两段，均只走模型，不做关键词打标：
   1. 相关性闸门：只输出 `is_agent`、`confidence` 和一句理由，每批 12-16 篇；不相关文章不写标签、前端不展示但保留数据。
-  2. 主题标签：只对通过闸门的文章，用标题 + intro/大纲从 `config/tags.json` 选 1-3 个标签，每批 8-10 篇。
+  2. 主题标签：只对通过闸门的文章，用标题 + intro/大纲从 `config/tags.json` 选择贴合的标签，数量由模型按内容判断，每批 8-10 篇。
 - 未配置 key / model 或接口失败时，第一段标 `tag_status=pending_relevance`，第二段标 `pending_tag`，不写任何标签；下次运行只重试失败的那一段，已成功的文章不会重复调用模型。
 - 报告中的 `classification_stats` 分别记录 `relevance_batches/relevance_ok/relevance_failed` 与 `tag_batches/tag_ok/tag_failed`，以及两段各自的文章成功/失败数。
 - `OPENAI_BASE_URL` 可填 `https://host/v1`、`https://host` 或完整 `.../chat/completions`。

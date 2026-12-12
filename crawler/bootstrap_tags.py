@@ -1,4 +1,4 @@
-"""Bootstrap 8-12 coarse topics from sampled titles with an OpenAI-compatible LLM.
+"""Bootstrap coarse topics from sampled titles with an OpenAI-compatible LLM.
 
 Run after (or before) the first crawl:
   python -m crawler.bootstrap_tags                    # sample data/articles.json
@@ -72,7 +72,8 @@ def sample_from_sources(limit: int) -> list[str]:
 def propose_topics(titles: list[str], cfg: dict[str, str]) -> list[dict[str, Any]]:
     prompt = (
         "下面是国内大厂近期发布的 Agent / 大模型技术文章标题样本。"
-        "请提出 8-12 个粗粒度、互斥性较好的中文主题，用于聚合站筛选。"
+        "请提出一组粗粒度、互斥性较好的中文主题，用于聚合站筛选，数量由内容覆盖范围决定；"
+        "同类概念合并成一个主题，不要拆到过细，也不要一个主题包住全部。"
         "每个主题包含 name（2-10 字）、description（一句话）、keywords（4-8 个中英文关键词，用于规则匹配）。"
         '只输出 JSON：{"topics":[{"name":"...","description":"...","keywords":["..."]}]}'
     )
@@ -112,8 +113,8 @@ def propose_topics(titles: list[str], cfg: dict[str, str]) -> list[dict[str, Any
                 "keywords": keywords[:10],
             }
         )
-    if not (8 <= len(cleaned) <= 12):
-        raise RuntimeError(f"模型返回 {len(cleaned)} 个主题，不在 8-12 之间；保留原配置")
+    if not cleaned:
+        raise RuntimeError("模型未返回有效主题；保留原配置")
     return cleaned
 
 

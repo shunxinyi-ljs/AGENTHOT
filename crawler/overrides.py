@@ -8,7 +8,6 @@ from typing import Any
 from .util import load_json, normalize_url, project_root, title_key
 
 OVERRIDES_PATH = project_root() / "config" / "tag-overrides.json"
-MAX_TAGS = 3
 
 
 def title_hash(title: str | None) -> str:
@@ -43,7 +42,7 @@ def apply_overrides(
             tags = [tag for tag in tags if tag in allowed_set]
         if not tags:
             continue
-        article["tags"] = tags[:MAX_TAGS]
+        article["tags"] = tags
         article["is_agent"] = True
         article["agent_confidence"] = 1.0
         article["tag_status"] = "done"
