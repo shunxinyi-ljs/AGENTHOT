@@ -146,11 +146,12 @@ npm run preview               # 预览构建结果
 
 ### 主题 `config/tags.json`
 
-`config/tags.json` 是唯一标签表，当前 10 个粗粒度主题：
+`config/tags.json` 是唯一标签表，当前 10 个领域标签：
 
-`Agent 架构与协同`、`上下文与 RAG`、`工具调用与 MCP`、`模型与推理`、`AI Coding 与研发效能`、`搜索推荐与业务智能`、`数据与基础设施`、`评测与安全`、`多模态与具身智能`、`落地与行业实践`。
+`data-agent`、`coding-agent`、`infra`、`agent评测`、`RAG与记忆`、`工具调用与MCP`、`多智能体`、`产品与落地`、`模型与推理`、`多模态与具身`。
 
 - 模型只能输出表内标签，规则打标已删除。
+- `config/tag-overrides.json` 按 URL 或标题 hash（`sha1(title_key)[:16]`）强制指定标签，优先级高于模型；命中后直接 `tag_status=done`。
 - 每轮抓取后，若同一语义簇有 ≥3 篇无法归类且总数 <15，允许新增 1 个 2-8 字标签；达到 15 个后只做同义合并。
 - 增补/合并写入 `data/tags-history.json`，站内「主题」页可查看。
 
@@ -243,14 +244,13 @@ edgeone makers deploy ./web/dist -n agenthot -t "<EDGEONE_API_TOKEN>" -e product
 
 `.github/workflows/ingest-issue.yml` 在 Issue `opened` / `edited` 时：
 
-1. 从正文提取 `AGENTHOT_URL:` 后的第一个 http(s) 链接。
-2. 运行 `python -m crawler.run --url "<链接>"`，抓取标题、发布时间、h2/h3 与摘要。
-3. 成功则提交数据，并在 Issue 下评论标题、公司、主题与当前总数；失败则评论错误原因，不写数据。
+1. 从正文提取 `AGENTHOT_URL:` 后的第一个 http(s) 链接；可选 `AGENTHOT_TITLE:` 作为解析失败时的标题。
+2. 运行 `python -m crawler.run --url "<链接>" --title "<标题>"`，抓取标题、发布时间、首段与 h2/h3。
+3. 成功则提交数据，并在 Issue 下评论标题、公众号、公司、主题与当前总数；失败则保留链接并标为 `tip`，不丢数据。
 4. 同一链接重复提交会按 URL hash 去重，不会产生重复文章。
 
-注意：
+微信链接按「手动单条例外」处理：只对该 Issue 里的这一条 URL 做一次 GET（正常 UA，不递归、不跟随列表页、不批量），从 `#js_content` 取第一个可用 `<p>` 作为 `intro`（≤300 字），只保存标题/公众号/时间/首段，不保存全文；记录 `source=manual`、`account`、`robots_exception=true`。若被风控拦截，则用 Issue 标题兜底并写入 `tag_status=tip`。
 
-- `mp.weixin.qq.com` 的 robots.txt 为 `Disallow: /`，单链接入库会直接拒绝；请提交其他平台的原文。
 - Issue 流程面向零散补录，不要用于批量灌入或压测。
 
 ## 抓取源状态
@@ -259,17 +259,17 @@ edgeone makers deploy ./web/dist -n agenthot -t "<EDGEONE_API_TOKEN>" -e product
 
 | 来源 | 状态 | 抓取 / 保留 | 大纲 | 说明 |
 | --- | --- | ---: | ---: | --- |
-| 美团技术团队 | ok | 667 / 18 | 18 | RSS + 归档，详情页 `.vp-page-content` |
-| 得物技术 | ok | 30 / 5 | 5 | 详情 `#articleCont` |
-| 蚂蚁百灵 Ling 博客 | ok | 4 / 1 | 0 | 文章为微信链接，robots 禁止抓详情 |
-| 腾讯混元研究博客 | ok | 4 / 1 | 1 | 卡片无 a 标签，Playwright 点击取 URL |
-| 阿里云开发者社区 | empty | 500 扫描 / 0 | 0 | 10 页仅 1 条官方号且非 Agent，白名单 + 关键词过滤后为空 |
-| 腾讯云开发者社区 | ok | 10 / 3 | 3 | 需 `Referer` + `Accept: */*`，正文取 `__NEXT_DATA__` |
-| InfoQ 中文站 RSS | ok | 20 / 8 | 2 | RSS 列表 + 详情 meta 摘要；部分文章无 h2/h3 |
-| 字节跳动技术（wechat2rss） | ok | 20 / 13 | 0 | 公开 feed 只有标题/时间/链接，无正文结构 |
-| 哔哩哔哩技术（wechat2rss） | ok | 20 / 3 | 0 | 同上 |
+| 美团技术团队 | ok | 667 / 50 | 22 | RSS + 归档，详情页 `.vp-page-content` |
+| 得物技术 | ok | 30 / 28 | 17 | 详情 `#articleCont` |
+| 蚂蚁百灵 Ling 博客 | ok | 4 / 4 | 0 | 文章为微信链接，robots 禁止抓详情 |
+| 腾讯混元研究博客 | ok | 4 / 4 | 4 | 卡片无 a 标签，Playwright 点击取 URL |
+| 阿里云开发者社区 | ok | 1 / 1 | 1 | 10 页仅 1 条官方号，白名单过滤后保留 |
+| 腾讯云开发者社区 | ok | 10 / 10 | 7 | 需 `Referer` + `Accept: */*`，正文取 `__NEXT_DATA__` |
+| InfoQ 中文站 RSS | ok | 20 / 20 | 12 | RSS 列表 + 详情 meta 摘要；部分文章无 h2/h3 |
+| 6 个 wechat2rss 技术号 | ok | 20 / 18-20 | 0 | 只取 feed 内标题/时间/链接/正文首段 |
+| 13 个掘金企业号 | 新增 | 10-20 / 0-20 | 0 | `api.juejin.cn` 公开接口，匿名可读；按 `account` 记录公众号名 |
 
-已放弃的源记录在 `config/sources.json` 的 `disabled_sources`，包括火山引擎社区、字节官网、百度开发者中心、通义 Qwen Blog、京东云、网易数帆、滴滴博客、CSDN/掘金/知乎、搜狗微信等，原因分别是风控、停更、无日期或海外 IP 不可达。
+掘金已接入快手、小红书、携程、滴滴、京东（云/零售）、网易（智企/伏羲）、百度、蚂蚁（研究院/支付宝体验）、字节、B站共 13 个账号。官网博客除美团/得物/蚂蚁 Ling/腾讯混元/阿里云/腾讯云外，多数 DNS 失败、停更或需要登录；CSDN、知乎、51CTO 匿名访问分别返回 521、登录跳转、567。实测不可用的入口逐条记录在 `config/sources.json` 的 `skipped_sources`，并在 `data/crawl-report.json` 中同步。
 
 外站改版可能导致某次抓取 `empty` 或 `error`；报告会保留原因，其他源继续执行，不会阻塞整轮任务。
 

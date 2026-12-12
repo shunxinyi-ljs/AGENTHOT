@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import ArticleCard from './ArticleCard.jsx'
 
 const PENDING_KEY = '__待分类__'
+const TIP_KEY = '__待补全__'
 
 const SORT_OPTIONS = [
   { id: 'published_desc', label: '最新发布' },
@@ -53,6 +54,7 @@ export default function HomePage({
 
   const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
   const pendingCount = useMemo(() => visible.filter((item) => item.tag_status === 'pending').length, [visible])
+  const tipCount = useMemo(() => visible.filter((item) => item.tag_status === 'tip').length, [visible])
   const companyCounts = useMemo(() => countBy(visible, (item) => item.company || '其他'), [visible])
   const tagCounts = useMemo(() => {
     const map = new Map()
@@ -76,10 +78,11 @@ export default function HomePage({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const picked = selectedTopics.filter((tag) => tag !== PENDING_KEY)
+    const picked = selectedTopics.filter((tag) => tag !== PENDING_KEY && tag !== TIP_KEY)
     const rows = visible.filter((article) => {
       if (company !== '全部' && article.company !== company) return false
       if (selectedTopics.includes(PENDING_KEY) && article.tag_status !== 'pending') return false
+      if (selectedTopics.includes(TIP_KEY) && article.tag_status !== 'tip') return false
       if (picked.length) {
         const tags = article.tags || []
         if (!picked.some((tag) => tags.includes(tag))) return false
@@ -246,7 +249,16 @@ export default function HomePage({
                 待分类 <em>{pendingCount}</em>
               </button>
             ) : null}
-            {topicList.length === 0 && pendingCount === 0 ? <span className="muted">暂无主题标签</span> : null}
+            {tipCount > 0 ? (
+              <button
+                className={`chip chip--topic ${selectedTopics.includes(TIP_KEY) ? 'is-active' : ''}`}
+                onClick={() => toggleTopic(TIP_KEY)}
+                aria-pressed={selectedTopics.includes(TIP_KEY)}
+              >
+                待补全 <em>{tipCount}</em>
+              </button>
+            ) : null}
+            {topicList.length === 0 && pendingCount === 0 && tipCount === 0 ? <span className="muted">暂无主题标签</span> : null}
           </div>
         </div>
 

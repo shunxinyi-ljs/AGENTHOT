@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+from datetime import datetime
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
@@ -26,7 +27,7 @@ from .extract import (
     tencent_article_from_html,
 )
 from .fetch import FetchError, PlaywrightSession, PoliteClient
-from .util import clean_text, normalize_url, to_iso, truncate, unique_keep_order
+from .util import CST, clean_text, normalize_url, to_iso, truncate, unique_keep_order
 
 log = logging.getLogger("agentbot.sources")
 
@@ -405,10 +406,64 @@ def crawl_wechat_rss(source: dict[str, Any], client: PoliteClient) -> list[dict[
 
 
 # ---------------------------------------------------------------------------
+# Juejin public user article list (api.juejin.cn, anonymous)
+# ---------------------------------------------------------------------------
+def crawl_juejin(source: dict[str, Any], client: PoliteClient) -> list[dict[str, Any]]:
+    api = source.get("api", "https://api.juejin.cn/content_api/v1/article/query_list")
+    cursor = "0"
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for page in range(1, int(source.get("max_pages", 2)) + 1):
+        payload = {
+            "cursor": cursor,
+            "id_type": 0,
+            "limit": int(source.get("page_size", 20)),
+            "sort_type": int(source.get("sort_type", 2)),
+            "user_id": source["user_id"],
+        }
+        data = client.post_json(api, payload)
+        rows = data.get("data") or []
+        for row in rows:
+            info = row.get("article_info") or {}
+            aid = str(info.get("article_id") or "")
+            title = clean_text(info.get("title"))
+            if not aid or not title or aid in seen:
+                continue
+            seen.add(aid)
+            ctime = int(info.get("ctime") or 0)
+            published = to_iso(datetime.fromtimestamp(ctime, CST)) if ctime else None
+            brief = clean_text(info.get("brief_content"))
+            candidate = make_candidate(
+                source,
+                title=title,
+                url=f"https://juejin.cn/post/{aid}",
+                published_at=published,
+                summary=brief,
+                company=source["company"],
+                _skip_detail=True,
+            )
+            candidate["intro"] = truncate(brief, 240)
+            out.append(candidate)
+        log.info("juejin %s page %d: %d items", source["id"], page, len(rows))
+        if not data.get("has_more"):
+            break
+        cursor = str(data.get("cursor") or "")
+        if not cursor or cursor == "0":
+            break
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Detail enrichment (outline + optional summary)
 # ---------------------------------------------------------------------------
-def enrich_candidate(candidate: dict[str, Any], source: dict[str, Any], client: PoliteClient) -> None:
-    if candidate.get("_skip_detail") or candidate.get("outline"):
+def enrich_candidate(
+    candidate: dict[str, Any],
+    source: dict[str, Any],
+    client: PoliteClient,
+    *,
+    force_intro: bool = False,
+) -> None:
+    if candidate.get("_skip_detail") or (candidate.get("outline") and not force_intro):
         return
     url = candidate["url"]
     host = urlsplit(url).netloc.lower()
@@ -467,6 +522,7 @@ CRAWLERS = {
     "tencent_community": crawl_tencent,
     "infoq": crawl_infoq,
     "wechat_rss": crawl_wechat_rss,
+    "juejin": crawl_juejin,
 }
 
 

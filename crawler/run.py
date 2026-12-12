@@ -14,8 +14,10 @@ import sys
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from .classify import classify_articles, load_topics
+from .overrides import apply_overrides, load_overrides
 from .tags_admin import maybe_add_topic, maybe_merge_topics
 from .fetch import PoliteClient
 from .sources import crawl_source, enrich_candidate
@@ -51,6 +53,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="AGENTHOT crawler")
     parser.add_argument("--sources", default="all", help="all or comma separated source ids")
     parser.add_argument("--url", help="ingest a single article URL (issue flow)")
+    parser.add_argument("--title", default="", help="fallback title for manual issue ingestion")
     parser.add_argument("--max-pages", type=int, help="override max pages per source")
     parser.add_argument("--max-per-source", type=int, help="cap kept articles per source (debug)")
     parser.add_argument("--llm", choices=["auto", "on", "off"], default="auto", help="topic classification mode")
@@ -187,6 +190,40 @@ def enrich_all(
     return enriched
 
 
+def backfill_intros(
+    rows: list[dict[str, Any]],
+    sources_by_name: dict[str, dict[str, Any]],
+    client: PoliteClient,
+    limit: int = 70,
+) -> dict[str, int]:
+    """Fetch detail pages for stored rows that still miss an intro."""
+    attempted = filled = errors = 0
+    for row in rows:
+        if row.get("intro") or attempted >= limit:
+            continue
+        host = urlsplit(row.get("url") or "").netloc.lower()
+        if host == "mp.weixin.qq.com":
+            continue
+        source = sources_by_name.get(row.get("source") or "")
+        if not source or source.get("adapter") in ("wechat_rss", "juejin", "hunyuan"):
+            continue
+        attempted += 1
+        client.set_source_timeout(
+            source.get("connect_timeout_sec", 15),
+            source.get("timeout_sec", 30),
+        )
+        old_outline = row.get("outline") or []
+        enrich_candidate(row, source, client, force_intro=True)
+        if len(row.get("outline") or []) < len(old_outline):
+            row["outline"] = old_outline
+        if row.get("_detail_error"):
+            errors += 1
+            row.pop("_detail_error", None)
+        elif row.get("intro"):
+            filled += 1
+    return {"attempted": attempted, "filled": filled, "errors": errors}
+
+
 def crawl_all(args: argparse.Namespace) -> int:
     root = project_root()
     cfg = load_json(root / "config" / "sources.json")
@@ -216,12 +253,28 @@ def crawl_all(args: argparse.Namespace) -> int:
         if missing:
             log.warning("unknown/disabled source ids: %s", ", ".join(sorted(missing)))
 
+    overrides = load_overrides()
+    override_hits: dict[str, dict[str, Any]] = {}
+    for row in apply_overrides(existing_list, overrides, topics.names):
+        override_hits[row["id"]] = row
+
+    sources_by_name = {s["name"]: s for s in cfg["sources"]}
+    intro_backfill = {"attempted": 0, "filled": 0, "errors": 0}
+    if not args.no_detail:
+        intro_backfill = backfill_intros(existing_list, sources_by_name, client)
+        log.info(
+            "intro backfill: attempted=%d filled=%d errors=%d",
+            intro_backfill["attempted"], intro_backfill["filled"], intro_backfill["errors"],
+        )
+
     report: dict[str, Any] = {
         "generated_at": now_iso(),
         "window_since": since,
         "classification": args.llm,
         "sources": [],
         "disabled_sources": cfg.get("disabled_sources", []),
+        "skipped_sources": cfg.get("skipped_sources", []),
+        "intro_backfill": intro_backfill,
     }
     all_kept: list[dict[str, Any]] = []
 
@@ -294,22 +347,24 @@ def crawl_all(args: argparse.Namespace) -> int:
 
     all_kept = dedupe_across(all_kept)
     all_kept, duplicates = drop_existing_duplicates(all_kept, existing_list)
+    for row in apply_overrides(all_kept, overrides, topics.names):
+        override_hits[row["id"]] = row
 
     existing_by_id = {row["id"]: row for row in existing_list}
     to_classify: list[dict[str, Any]] = []
     for item in all_kept:
         old = existing_by_id.get(item["id"])
-        if old and old.get("tag_status") == "done":
+        if old and old.get("tag_status") in ("done", "tip"):
             item["tags"] = old.get("tags", [])
             item["is_agent"] = old.get("is_agent")
             item["agent_confidence"] = old.get("agent_confidence")
-            item["tag_status"] = "done"
+            item["tag_status"] = old.get("tag_status")
         else:
             to_classify.append(item)
 
     kept_ids = {item["id"] for item in all_kept}
     for row in existing_list:
-        if row["id"] not in kept_ids and row.get("tag_status") != "done":
+        if row["id"] not in kept_ids and row.get("tag_status") == "pending":
             retry = {**row}
             all_kept.append(retry)
             to_classify.append(retry)
@@ -320,6 +375,19 @@ def crawl_all(args: argparse.Namespace) -> int:
         if change:
             llm_stats["tag_change"] = change
     report["classification_stats"] = llm_stats
+
+    by_override: dict[str, int] = {}
+    for row in override_hits.values():
+        for tag in row.get("tags") or []:
+            by_override[tag] = by_override.get(tag, 0) + 1
+    report["tag_overrides"] = {
+        "count": len(override_hits),
+        "by_tag": by_override,
+        "articles": [
+            {"id": row["id"], "title": row.get("title"), "url": row.get("url"), "tags": row.get("tags")}
+            for row in sorted(override_hits.values(), key=lambda item: item.get("published_at") or "", reverse=True)
+        ],
+    }
 
     report["finished_at"] = now_iso()
     report["failed_sources"] = [row["id"] for row in report["sources"] if row.get("status") == "error"]
@@ -353,7 +421,7 @@ def ingest_single(args: argparse.Namespace) -> int:
         respect_robots=bool(defaults.get("respect_robots", True)),
     )
     try:
-        candidate = ingest_url(args.url, client, topics, mode=args.llm)
+        candidate = ingest_url(args.url, client, topics, mode=args.llm, title=args.title)
     except Exception as exc:  # noqa: BLE001
         log.error("ingest failed: %s", exc)
         report = {
@@ -373,7 +441,13 @@ def ingest_single(args: argparse.Namespace) -> int:
         "generated_at": now_iso(),
         "url": args.url,
         "status": "ok",
-        "article": {k: candidate.get(k) for k in ("id", "company", "title", "url", "published_at", "tags")},
+        "article": {
+            k: candidate.get(k)
+            for k in (
+                "id", "company", "source", "account", "title", "url", "published_at",
+                "intro", "tags", "tag_status", "manual_status", "robots_exception",
+            )
+        },
         "merge": merge_stats,
         "stats": dataset_stats(merged),
     }

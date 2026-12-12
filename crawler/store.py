@@ -9,9 +9,9 @@ from .util import article_id, dump_json, load_json, now_iso, project_root
 
 DATA_PATH = project_root() / "data" / "articles.json"
 PUBLIC_FIELDS = (
-    "id", "company", "source", "title", "url", "published_at", "intro",
+    "id", "company", "source", "account", "title", "url", "published_at", "intro",
     "outline", "summary", "tags", "tag_status", "is_agent", "agent_confidence",
-    "collected_at",
+    "robots_exception", "manual_status", "collected_at",
 )
 
 
@@ -36,6 +36,7 @@ def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any
         "id": candidate.get("id") or article_id(candidate["url"]),
         "company": candidate.get("company") or "其他",
         "source": candidate.get("source") or "",
+        "account": (candidate.get("account") or "").strip(),
         "title": (candidate.get("title") or "").strip(),
         "url": candidate.get("url") or "",
         "published_at": candidate.get("published_at"),
@@ -46,6 +47,8 @@ def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any
         "tag_status": candidate.get("tag_status") or "pending",
         "is_agent": candidate.get("is_agent"),
         "agent_confidence": candidate.get("agent_confidence"),
+        "robots_exception": bool(candidate.get("robots_exception")),
+        "manual_status": candidate.get("manual_status") or "",
         "collected_at": candidate.get("collected_at") or collected_at,
     }
     return {k: record[k] for k in PUBLIC_FIELDS}
@@ -65,11 +68,16 @@ def merge_articles(existing: list[dict[str, Any]], candidates: list[dict[str, An
             continue
 
         changed = False
-        for field in ("company", "source", "title", "url", "published_at", "intro", "summary"):
+        for field in ("company", "source", "account", "title", "url", "published_at", "intro", "summary"):
             value = record.get(field)
             if value and value != old.get(field):
                 old[field] = value
                 changed = True
+        if record.get("robots_exception"):
+            old["robots_exception"] = True
+        if record.get("manual_status") and record["manual_status"] != old.get("manual_status"):
+            old["manual_status"] = record["manual_status"]
+            changed = True
         if record["tags"] != (old.get("tags") or []):
             old["tags"] = record["tags"]
             changed = True
@@ -109,6 +117,7 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
     outlines = sum(1 for row in articles if row.get("outline"))
     intros = sum(1 for row in articles if row.get("intro"))
     pending = sum(1 for row in articles if row.get("tag_status") == "pending")
+    tip = sum(1 for row in articles if row.get("tag_status") == "tip")
     dated = [row.get("published_at") for row in articles if row.get("published_at")]
     return {
         "total": len(articles),
@@ -118,6 +127,7 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
         "with_outline": outlines,
         "with_intro": intros,
         "pending": pending,
+        "tip": tip,
         "latest": max(dated) if dated else None,
         "earliest": min(dated) if dated else None,
     }

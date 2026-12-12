@@ -169,6 +169,43 @@ class PoliteClient:
 
         raise FetchError(url, f"request failed: {last_exc}")
 
+    def post_json(
+        self,
+        url: str,
+        payload: dict,
+        *,
+        headers: dict[str, str] | None = None,
+        retries: int = 2,
+        check_robots: bool = True,
+    ):
+        if check_robots and not self.allowed(url):
+            raise FetchError(url, "blocked by robots.txt")
+        req_headers = {"Content-Type": "application/json", **(headers or {})}
+        last_exc: Exception | None = None
+        for attempt in range(retries + 1):
+            self.attempts += 1
+            self.wait(url)
+            try:
+                resp = self.session.post(url, json=payload, headers=req_headers, timeout=self.timeout)
+            except requests.RequestException as exc:
+                last_exc = exc
+                self.request_errors.append(f"{url}: {exc}")
+                if attempt < retries:
+                    self.retries += 1
+                    time.sleep(2 ** attempt * 3)
+                    continue
+                raise FetchError(url, f"request failed: {exc}") from exc
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
+                self.retries += 1
+                self.request_errors.append(f"{url}: HTTP {resp.status_code}")
+                time.sleep(2 ** attempt * 4)
+                continue
+            if resp.status_code >= 400:
+                self.request_errors.append(f"{url}: HTTP {resp.status_code}")
+                raise FetchError(url, f"HTTP {resp.status_code}", resp.status_code)
+            return resp.json()
+        raise FetchError(url, f"request failed: {last_exc}")
+
     def get_bytes(self, url: str, *, headers: dict[str, str] | None = None, retries: int = 2, check_robots: bool = True) -> bytes:
         if check_robots and not self.allowed(url):
             raise FetchError(url, "blocked by robots.txt")

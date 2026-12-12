@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "note": "URL 或标题 hash 命中即优先于 LLM：强制 is_agent=true、confidence=1.0、tag_status=done。标题 hash = sha1(title_key)[:16]，title_key 为 NFKC 小写并去除空白与符号。",
+  "urls": {
+    "https://tech.meituan.com/2026/12/10/Agent-Ontology-in-meituan.html": [
+      "data-agent"
+    ],
+    "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html": [
+      "data-agent"
+    ],
+    "https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA%3D%3D&mid=2247512538&idx=1&sn=e647beb5607a2116473bddad4cb04719": [
+      "data-agent"
+    ],
+    "https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA%3D%3D&mid=2247512497&idx=1&sn=82924a5a7f2f62006617c12080a83fc2": [
+      "data-agent"
+    ],
+    "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA%3D%3D&mid=2649808188&idx=1&sn=9493b80e2a1e4c6ab409e77f2ac57584": [
+      "data-agent"
+    ],
+    "https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA%3D%3D&mid=2247562668&idx=1&sn=656d481d77033e822c4b34780757cae0": [
+      "data-agent"
+    ],
+    "https://tech.meituan.com/2026/08/13/KDD-2026-meituan-papers.html": [
+      "data-agent"
+    ],
+    "https://tech.meituan.com/2026/03/20/Busniness-Intelligence-practice-in-meituan.html": [
+      "data-agent"
+    ],
+    "https://mp.weixin.qq.com/s?__biz=Mzg3Njc0NTgwMg%3D%3D&mid=2247504028&idx=1&sn=cb78fb155cef1df7bc5447a34b74fab1": [
+      "data-agent"
+    ],
+    "https://tech.dewu.com/article?id=220": [
+      "data-agent"
+    ],
+    "https://tech.dewu.com/article?id=217": [
+      "data-agent"
+    ]
+  },
+  "title_hashes": {
+    "411fa0209a2dbd9d": [
+      "data-agent"
+    ],
+    "d49aee54d7ec41d2": [
+      "data-agent"
+    ],
+    "0a661a20bc7715ff": [
+      "data-agent"
+    ],
+    "d6160dc8b603b19c": [
+      "data-agent"
+    ],
+    "c8e01f33a2186bff": [
+      "data-agent"
+    ],
+    "2b8847bd2b4ad0fd": [
+      "data-agent"
+    ],
+    "45a9c50bdaa5da04": [
+      "data-agent"
+    ],
+    "bf5391f9736a07d1": [
+      "data-agent"
+    ],
+    "2dbc3bfd39cc89d6": [
+      "data-agent"
+    ],
+    "0a043f3c7c7595b8": [
+      "data-agent"
+    ],
+    "a56f89dbf4a0dfe2": [
+      "data-agent"
+    ]
+  }
+}

@@ -10,7 +10,7 @@ const SOURCE_HINTS = [
   { test: /infoq\.cn/i, name: 'InfoQ 中文站' },
   { test: /bilibili\.com/i, name: '哔哩哔哩技术' },
   { test: /bytedance\.com|byteDance|jinritemai/i, name: '字节跳动技术' },
-  { test: /mp\.weixin\.qq\.com/i, name: '微信公众号（受 robots 限制）' },
+  { test: /mp\.weixin\.qq\.com/i, name: '微信公众号（单条入库）' },
 ]
 
 function extractUrl(text) {
@@ -34,6 +34,7 @@ function hintFor(url) {
 export default function SubmitPage({ repo, onToast, companies }) {
   const [rawUrl, setRawUrl] = useState('')
   const [company, setCompany] = useState('')
+  const [articleTitle, setArticleTitle] = useState('')
   const [note, setNote] = useState('')
 
   const url = extractUrl(rawUrl)
@@ -51,6 +52,7 @@ export default function SubmitPage({ repo, onToast, companies }) {
     const title = `[补录] ${company || hint || host || '新文章'} · ${url.slice(0, 80)}`
     const body = [
       `<!-- AGENTHOT_URL: ${url} -->`,
+      articleTitle.trim() ? `AGENTHOT_TITLE: ${articleTitle.trim()}` : '',
       '',
       '## AGENTHOT 补录请求',
       '',
@@ -58,12 +60,12 @@ export default function SubmitPage({ repo, onToast, companies }) {
       `- 建议公司：${company || hint || '待自动判断'}`,
       `- 备注：${note.trim() || '无'}`,
       '',
-      '> 由 AGENTHOT「贴链接」页生成。Actions 会抓取标题、发布时间与 h2/h3 大纲，不保存正文。',
+      '> 由 AGENTHOT「贴链接」页生成。Actions 会抓取标题、发布时间与 h2/h3 大纲，不保存正文。微信链接仅单条抓取。',
     ].join('\n')
     const base = `https://github.com/${repo}/issues/new`
     const params = new URLSearchParams({ title, body })
     return { title, body, href: `${base}?${params.toString()}` }
-  }, [url, company, hint, host, note, repo])
+  }, [url, company, hint, host, note, articleTitle, repo])
 
   const copyIssueLink = async () => {
     if (!issue) {
@@ -90,6 +92,7 @@ export default function SubmitPage({ repo, onToast, companies }) {
         </h1>
         <p>
           不用登录、不用 token。填好链接后会生成一个预填内容的 GitHub Issue，仓库里的 Actions 抓取标题、发布时间和大纲后自动入库。
+          微信链接按单条处理：只抓这一条，不批量。
         </p>
       </section>
 
@@ -114,11 +117,22 @@ export default function SubmitPage({ repo, onToast, companies }) {
             </p>
           ) : null}
           {isWechat ? (
-            <p className="field-warn">
-              微信公众号文章因 robots.txt 的 <code>Disallow: /</code> 无法自动抓取正文大纲，提交后可能被跳过。
-              建议直接提交原文在其他平台的版本。
+            <p className="field-ok">
+              微信链接现在可以提交：Actions 只对这一条链接尝试抓取标题、公众号、发布时间与首段摘录，
+              不做批量、不递归。若被风控拦截，会保留链接并标为「待补全」。
             </p>
           ) : null}
+
+          <label className="field">
+            <span>文章标题（可选，解析失败时使用）</span>
+            <input
+              type="text"
+              value={articleTitle}
+              onChange={(event) => setArticleTitle(event.target.value.slice(0, 120))}
+              placeholder="留空则自动从页面解析"
+              spellCheck="false"
+            />
+          </label>
 
           <label className="field">
             <span>建议公司（可选）</span>
@@ -190,7 +204,7 @@ export default function SubmitPage({ repo, onToast, companies }) {
               </li>
               <li>
                 <strong>Actions 抓取</strong>
-                <span>只读标题、发布时间、URL 与 h2/h3，不存正文。</span>
+                <span>只读标题、发布时间、URL、首段与 h2/h3，不存正文；微信仅单条。</span>
               </li>
               <li>
                 <strong>自动入库</strong>

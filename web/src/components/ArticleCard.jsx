@@ -26,6 +26,7 @@ export default function ArticleCard({
   const [introOpen, setIntroOpen] = useState(false)
   const tags = article.tags || []
   const pending = article.tag_status === 'pending'
+  const tip = article.tag_status === 'tip'
   const intro = article.intro || article.summary || ''
   const outline = article.outline || []
   const shown = outline.slice(0, 3)
@@ -59,7 +60,7 @@ export default function ArticleCard({
 
       <h3 className="card-title">
         <a href={article.url} target="_blank" rel="noopener noreferrer">
-          {article.title}
+          {article.title || '（标题待补全，点击阅读原文）'}
         </a>
       </h3>
 
@@ -92,8 +93,9 @@ export default function ArticleCard({
       ) : null}
 
       {pending ? <span className="pending-badge">待分类</span> : null}
+      {tip ? <span className="pending-badge">待补全</span> : null}
 
-      {!pending && tags.length ? (
+      {!pending && !tip && tags.length ? (
         <div className="card-tags">
           {tags.map((tag) => (
             <button

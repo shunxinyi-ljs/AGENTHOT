@@ -41,6 +41,7 @@ jobs:
         id: extract
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           URL=$(python - <<'PY'
           import os, re
@@ -49,11 +50,22 @@ jobs:
           print(match.group(1) if match else "")
           PY
           )
+          TITLE=$(python - <<'PY'
+          import os, re
+          body = os.environ.get("ISSUE_BODY", "")
+          match = re.search(r"AGENTHOT_TITLE:\s*(.+)", body)
+          if match:
+              print(match.group(1).strip())
+          else:
+              print(os.environ.get("ISSUE_TITLE", "").strip())
+          PY
+          )
           if [ -z "$URL" ]; then
             echo "::error::No AGENTHOT_URL found in issue body."
             exit 1
           fi
           echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "title=$TITLE" >> "$GITHUB_OUTPUT"
           echo "Ingesting $URL"
 
       - name: Ingest URL
@@ -62,10 +74,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: '1'
           ARTICLE_URL: ${{ steps.extract.outputs.url }}
+          ARTICLE_TITLE: ${{ steps.extract.outputs.title }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
-        run: python -m crawler.run --url "$ARTICLE_URL" --llm auto
+        run: python -m crawler.run --url "$ARTICLE_URL" --title "$ARTICLE_TITLE" --llm auto
 
       - name: Prepare issue comment
         if: always()
@@ -85,15 +98,19 @@ jobs:
               article = report.get("article", {})
               merge = report.get("merge", {})
               stats = report.get("stats", {})
-              tags = "、".join(article.get("tags") or []) or "未分类"
+              tags = "、".join(article.get("tags") or []) or ("待分类" if article.get("tag_status") == "pending" else "未分类")
               print("✅ **AGENTHOT 已收录**\n")
-              print(f"- 标题：{article.get('title')}")
+              print(f"- 标题：{article.get('title') or '（未解析到，保留链接）'}")
+              print(f"- 公众号：{article.get('account') or '未识别'}")
               print(f"- 公司：{article.get('company') or '其他'}")
               print(f"- 发布时间：{article.get('published_at') or '未识别'}")
               print(f"- 主题：{tags}")
+              print(f"- 状态：{article.get('manual_status') or 'parsed'}")
               print(f"- 链接：{article.get('url')}")
+              if article.get("robots_exception"):
+                  print("\n> 微信单条入库：仅对该 Issue 中的这一条链接做了一次 GET，未批量、未递归。")
               print(f"\n数据集现有 **{stats.get('total', 0)}** 篇（新增 {merge.get('new', 0)}，更新 {merge.get('updated', 0)}）。")
-              print("\n> 只保存标题、发布时间、URL 与 h2/h3 大纲，不保存正文。")
+              print("\n> 只保存标题、发布时间、URL、首段摘录与 h2/h3 大纲，不保存正文。")
           else:
               error = report.get("error") or "抓取脚本没有生成成功报告，请查看 Actions 日志。"
               print("⚠️ **AGENTHOT 抓取失败**\n")
@@ -116,7 +133,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json data/crawl-report.json
+          mkdir -p docs/data
+          cp data/articles.json docs/data/articles.json
+          cp data/crawl-report.json docs/data/crawl-report.json
+          git add data/articles.json data/crawl-report.json docs/data/articles.json docs/data/crawl-report.json
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
