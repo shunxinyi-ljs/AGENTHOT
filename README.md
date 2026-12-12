@@ -128,7 +128,7 @@ npm run preview               # 预览构建结果
 | `tags` | 1-3 个主题，来自 `config/tags.json` 枚举 |
 | `collected_at` | 首次收录时间 |
 
-当前窗口为 **2026-06-12 起近半年**，由 `config/sources.json` 的 `window.since` 控制；早于窗口的文章会被忽略。
+当前窗口为 **2025-12-12 起近一年**，由 `config/sources.json` 的 `window.since` 控制；早于窗口的文章会被忽略。
 
 ## 配置说明
 

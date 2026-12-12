@@ -98,7 +98,7 @@ jobs:
               error = report.get("error") or "抓取脚本没有生成成功报告，请查看 Actions 日志。"
               print("⚠️ **AGENTHOT 抓取失败**\n")
               print(f"```\n{error}\n```")
-              print("\n常见原因：链接需要登录、页面已删除、发布时间不在近半年窗口，或站点 robots.txt 禁止抓取。")
+              print("\n常见原因：链接需要登录、页面已删除、发布时间不在近一年窗口，或站点 robots.txt 禁止抓取。")
           print("\n<!-- agenthot-result -->")
           PY
 

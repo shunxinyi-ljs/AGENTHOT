@@ -1,8 +1,8 @@
 {
   "version": 1,
   "window": {
-    "since": "2026-06-12",
-    "note": "近半年窗口，滚动更新；crawler 会忽略早于此日期的文章"
+    "since": "2025-12-12",
+    "note": "近一年窗口，滚动更新；crawler 会忽略早于此日期的文章"
   },
   "defaults": {
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -142,6 +142,7 @@
       "id": "wechat_bytedance",
       "company": "字节",
       "name": "字节跳动技术团队（wechat2rss）",
+      "account": "字节跳动技术团队",
       "adapter": "wechat_rss",
       "enabled": true,
       "rss": "https://wechat2rss.xlab.app/feed/4025ea55575daf8bfd8227e68b28d9638b073267.xml",
@@ -152,9 +153,76 @@
       "id": "wechat_bilibili",
       "company": "哔哩哔哩",
       "name": "哔哩哔哩技术（wechat2rss）",
+      "account": "哔哩哔哩技术",
       "adapter": "wechat_rss",
       "enabled": true,
       "rss": "https://wechat2rss.xlab.app/feed/434235d4815fdb8447ff3127fc053ceb8b3aada6.xml",
+      "max_pages": 1,
+      "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "wechat_alibaba_tech",
+      "company": "阿里",
+      "name": "阿里技术（wechat2rss）",
+      "account": "阿里技术",
+      "adapter": "wechat_rss",
+      "enabled": true,
+      "rss": "https://wechat2rss.xlab.app/feed/6e1f9b775f7a5841ac1a94310f0478b45a02ec01.xml",
+      "max_pages": 1,
+      "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "wechat_aliyun_developer",
+      "company": "阿里",
+      "name": "阿里云开发者（wechat2rss）",
+      "account": "阿里云开发者",
+      "adapter": "wechat_rss",
+      "enabled": true,
+      "rss": "https://wechat2rss.xlab.app/feed/c74ed6db00cfbf16f2a048a165b4453f982681f0.xml",
+      "max_pages": 1,
+      "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "wechat_alibaba_middleware",
+      "company": "阿里",
+      "name": "阿里巴巴中间件（wechat2rss）",
+      "account": "阿里巴巴中间件",
+      "adapter": "wechat_rss",
+      "enabled": true,
+      "rss": "https://wechat2rss.xlab.app/feed/ede34e7a9aff5e93ad159ebfd27075710a963f54.xml",
+      "max_pages": 1,
+      "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "wechat_tencent_tech",
+      "company": "腾讯",
+      "name": "腾讯技术工程（wechat2rss）",
+      "account": "腾讯技术工程",
+      "adapter": "wechat_rss",
+      "enabled": true,
+      "rss": "https://wechat2rss.xlab.app/feed/9685937b45fe9c7a526dbc32e4f24ba879a65b9a.xml",
+      "max_pages": 1,
+      "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "wechat_xiaomi_tech",
+      "company": "小米",
+      "name": "小米技术（wechat2rss）",
+      "account": "小米技术",
+      "adapter": "wechat_rss",
+      "enabled": true,
+      "rss": "https://wechat2rss.xlab.app/feed/20bc9c3251b3c4f73d3b53aa1f1ab853d05d4cbc.xml",
+      "max_pages": 1,
+      "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
+    },
+    {
+      "id": "wechat_iqiyi_tech",
+      "company": "爱奇艺",
+      "name": "爱奇艺技术产品团队（wechat2rss）",
+      "account": "爱奇艺技术产品团队",
+      "adapter": "wechat_rss",
+      "enabled": true,
+      "rss": "https://wechat2rss.xlab.app/feed/16a4ec12a83a52e1f6e941bce030a4d64ee26c47.xml",
       "max_pages": 1,
       "notes": "wechat2rss 公开源；只在 RSS 内取标题/时间/链接，不抓微信详情页。"
     }

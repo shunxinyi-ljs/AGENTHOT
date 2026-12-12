@@ -56,6 +56,11 @@ def clean_text(value: str | None) -> str:
     return value.strip()
 
 
+def title_key(value: str | None) -> str:
+    text = unicodedata.normalize("NFKC", value or "").lower()
+    return re.sub(r"[\s\W_]+", "", text, flags=re.UNICODE)
+
+
 def strip_html(value: str | None) -> str:
     return clean_text(value)
 

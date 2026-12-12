@@ -29,6 +29,7 @@ from .util import (
     load_json,
     now_iso,
     project_root,
+    title_key,
 )
 
 log = logging.getLogger("agentbot")
@@ -99,19 +100,55 @@ def prefilter(
 
 
 def dedupe_across(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Prefer first-party sources with richer metadata when the same URL appears twice."""
-    best: dict[str, dict[str, Any]] = {}
+    """Collapse the same article from multiple sources, keeping the richest record."""
+    best_by_url: dict[str, dict[str, Any]] = {}
     for item in candidates:
-        aid = item["id"]
-        old = best.get(aid)
-        if old is None:
-            best[aid] = item
-            continue
-        old_score = (len(old.get("outline") or []), 0 if old.get("company") == "InfoQ" else 1)
-        new_score = (len(item.get("outline") or []), 0 if item.get("company") == "InfoQ" else 1)
-        if new_score > old_score:
-            best[aid] = item
+        old = best_by_url.get(item["id"])
+        if old is None or preference(item) > preference(old):
+            best_by_url[item["id"]] = item
+
+    best: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for item in best_by_url.values():
+        key = title_key(item.get("title"))
+        dedupe_key = ("title", item.get("company") or "", key) if len(key) >= 8 else ("id", item["id"], "")
+        old = best.get(dedupe_key)
+        if old is None or preference(item) > preference(old):
+            best[dedupe_key] = item
     return list(best.values())
+
+
+def preference(item: dict[str, Any]) -> tuple[int, int, int]:
+    return (
+        len(item.get("outline") or []),
+        0 if "mp.weixin.qq.com" in (item.get("url") or "") else 1,
+        0 if item.get("company") == "InfoQ" else 1,
+    )
+
+
+def drop_existing_duplicates(
+    candidates: list[dict[str, Any]], existing: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], int]:
+    """Skip cross-domain duplicates already stored, keeping the richer stored record."""
+    index: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in existing:
+        key = title_key(row.get("title"))
+        if len(key) >= 8:
+            index[(row.get("company") or "", key)] = row
+
+    kept: list[dict[str, Any]] = []
+    absorbed = 0
+    for item in candidates:
+        key = title_key(item.get("title"))
+        old = index.get((item.get("company") or "", key)) if len(key) >= 8 else None
+        if old is None:
+            kept.append(item)
+            continue
+        absorbed += 1
+        if len(item.get("outline") or []) > len(old.get("outline") or []):
+            old["outline"] = item["outline"]
+            if item.get("summary") and not old.get("summary"):
+                old["summary"] = item["summary"]
+    return kept, absorbed
 
 
 def enrich_all(
@@ -245,6 +282,7 @@ def crawl_all(args: argparse.Namespace) -> int:
         report["sources"].append(entry)
 
     all_kept = dedupe_across(all_kept)
+    all_kept, duplicates = drop_existing_duplicates(all_kept, existing_list)
     llm_stats = classify_articles(all_kept, topics, mode=args.llm)
     report["classification_stats"] = llm_stats
 
@@ -257,7 +295,7 @@ def crawl_all(args: argparse.Namespace) -> int:
 
     merged, merge_stats = merge_articles(existing_list, all_kept)
     save_articles(merged)
-    report["merge"] = merge_stats
+    report["merge"] = {**merge_stats, "duplicate": duplicates}
     report["stats"] = dataset_stats(merged)
     dump_json(REPORT_PATH, report)
     print_summary(report)

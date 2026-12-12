@@ -203,7 +203,7 @@ export default function SubmitPage({ repo, onToast, companies }) {
             <h3>提交前检查</h3>
             <ul className="side-list">
               <li>链接可公开访问，不需要登录或付费。</li>
-              <li>文章发布时间在近半年窗口内。</li>
+              <li>文章发布时间在近一年窗口内。</li>
               <li>内容与 Agent / LLM 应用相关，而非纯产品营销。</li>
               <li>优先官方技术博客、官方公众号、技术社区官方号。</li>
             </ul>

@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-12-12",
+  "source_list": "https://wechat2rss.xlab.app/list/all",
+  "total_feeds_parsed": 393,
+  "status_legend": {
+    "free": "wechat2rss 公开 feed，已验证 HTTP 200，可直接接入",
+    "unknown": "feed 存在但可用性待确认",
+    "pending": "wechat2rss 未收录，仅有公开页面佐证公众号名"
+  },
+  "free_by_company": {
+    "阿里": 3,
+    "腾讯": 1,
+    "字节": 1,
+    "美团": 1,
+    "哔哩哔哩": 1,
+    "得物": 1,
+    "小米": 1,
+    "爱奇艺": 1
+  },
+  "accounts": [
+    {
+      "company": "阿里",
+      "account": "阿里云开发者",
+      "feed_url": "https://wechat2rss.xlab.app/feed/c74ed6db00cfbf16f2a048a165b4453f982681f0.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-07",
+      "note": "wechat2rss 公开 feed，可直接接入"
+    },
+    {
+      "company": "阿里",
+      "account": "阿里巴巴中间件",
+      "feed_url": "https://wechat2rss.xlab.app/feed/ede34e7a9aff5e93ad159ebfd27075710a963f54.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-11",
+      "note": "wechat2rss 公开 feed，可直接接入"
+    },
+    {
+      "company": "阿里",
+      "account": "阿里技术",
+      "feed_url": "https://wechat2rss.xlab.app/feed/6e1f9b775f7a5841ac1a94310f0478b45a02ec01.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-10",
+      "note": "wechat2rss 公开 feed，可直接接入"
+    },
+    {
+      "company": "腾讯",
+      "account": "腾讯技术工程",
+      "feed_url": "https://wechat2rss.xlab.app/feed/9685937b45fe9c7a526dbc32e4f24ba879a65b9a.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-11",
+      "note": "wechat2rss 公开 feed，可直接接入"
+    },
+    {
+      "company": "字节",
+      "account": "字节跳动技术团队",
+      "feed_url": "https://wechat2rss.xlab.app/feed/4025ea55575daf8bfd8227e68b28d9638b073267.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-10",
+      "note": "已接入"
+    },
+    {
+      "company": "美团",
+      "account": "美团技术团队",
+      "feed_url": "https://wechat2rss.xlab.app/feed/eb4d04149424a874693a51c6fdda0dba8673f5e4.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-10",
+      "note": "已接入"
+    },
+    {
+      "company": "百度",
+      "account": "百度Geek说",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://github.com/ttttmr/Wechat2RSS/issues/636",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "快手",
+      "account": "快手技术",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://github.com/ttttmr/Wechat2RSS/issues/511",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "小红书",
+      "account": "小红书技术REDtech",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://juejin.cn/user/899824537578279",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "携程",
+      "account": "携程技术",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://blog.csdn.net/ctrip_tech",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "滴滴",
+      "account": "滴滴技术",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://m.leiphone.com/category/private/SCJQ78irO2yRjbEz.html",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "京东",
+      "account": "京东技术",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://github.com/ttttmr/Wechat2RSS/issues/213",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "哔哩哔哩",
+      "account": "哔哩哔哩技术",
+      "feed_url": "https://wechat2rss.xlab.app/feed/434235d4815fdb8447ff3127fc053ceb8b3aada6.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-10-20",
+      "note": "已接入"
+    },
+    {
+      "company": "网易",
+      "account": "网易云音乐技术团队",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://juejin.cn/team/6932010947578069006/posts",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "得物",
+      "account": "得物技术",
+      "feed_url": "https://wechat2rss.xlab.app/feed/f3a42bd249ec6e8834ae761d8d0f85a949950944.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-09",
+      "note": "已接入"
+    },
+    {
+      "company": "蚂蚁",
+      "account": "蚂蚁技术AntTech",
+      "feed_url": null,
+      "status": "pending",
+      "evidence_url": "https://www.secrss.com/articles/43978",
+      "note": "wechat2rss 未收录，公开页面可见该公众号名，需确认后申请/接入"
+    },
+    {
+      "company": "小米",
+      "account": "小米技术",
+      "feed_url": "https://wechat2rss.xlab.app/feed/20bc9c3251b3c4f73d3b53aa1f1ab853d05d4cbc.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-08",
+      "note": "wechat2rss 公开 feed，可直接接入"
+    },
+    {
+      "company": "爱奇艺",
+      "account": "爱奇艺技术产品团队",
+      "feed_url": "https://wechat2rss.xlab.app/feed/16a4ec12a83a52e1f6e941bce030a4d64ee26c47.xml",
+      "status": "free",
+      "http_status": 200,
+      "latest_post": "2026-12-10",
+      "note": "wechat2rss 公开 feed，可直接接入"
+    }
+  ]
+}
