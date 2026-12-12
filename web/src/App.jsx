@@ -3,6 +3,7 @@ import Header from './components/Header.jsx'
 import HomePage from './components/HomePage.jsx'
 import SubmitPage from './components/SubmitPage.jsx'
 import FavoritesDrawer from './components/FavoritesDrawer.jsx'
+import TopicsPage from './components/TopicsPage.jsx'
 
 const FAV_KEY = 'agenthot:favorites:v1'
 const BASE = import.meta.env.BASE_URL || './'
@@ -25,7 +26,9 @@ function readFavorites() {
 
 function currentRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '')
-  return hash.startsWith('submit') ? 'submit' : 'home'
+  if (hash.startsWith('submit')) return 'submit'
+  if (hash.startsWith('topics')) return 'topics'
+  return 'home'
 }
 
 export default function App() {
@@ -38,6 +41,7 @@ export default function App() {
     companies: [],
     report: null,
     sources: null,
+    tagHistory: [],
   })
   const [favorites, setFavorites] = useState(readFavorites)
   const [favoritesOpen, setFavoritesOpen] = useState(false)
@@ -59,8 +63,9 @@ export default function App() {
       fetchJSON('data/tags.json').catch(() => ({ topics: [] })),
       fetchJSON('data/sources.json').catch(() => ({ companies: [] })),
       fetchJSON('data/crawl-report.json').catch(() => null),
+      fetchJSON('data/tags-history.json').catch(() => []),
     ])
-      .then(([articles, tags, sources, report]) => {
+      .then(([articles, tags, sources, report, tagHistory]) => {
         if (!alive) return
         setData({
           loading: false,
@@ -70,6 +75,7 @@ export default function App() {
           companies: sources.companies || [],
           report,
           sources,
+          tagHistory: Array.isArray(tagHistory) ? tagHistory : [],
         })
       })
       .catch((error) => {
@@ -109,8 +115,15 @@ export default function App() {
   }, [data.companies])
 
   const go = (target) => {
-    window.location.hash = target === 'submit' ? '#/submit' : '#/'
+    if (target === 'submit') window.location.hash = '#/submit'
+    else if (target === 'topics') window.location.hash = '#/topics'
+    else window.location.hash = '#/'
   }
+
+  const visibleArticles = useMemo(
+    () => data.articles.filter((article) => article.is_agent !== false),
+    [data.articles],
+  )
 
   return (
     <div className="app-shell">
@@ -120,7 +133,7 @@ export default function App() {
         favoriteCount={favorites.length}
         onOpenFavorites={() => setFavoritesOpen(true)}
         updatedAt={data.report?.generated_at}
-        total={data.articles.length}
+        total={visibleArticles.length}
       />
 
       <main className="page">
@@ -137,6 +150,13 @@ export default function App() {
           </div>
         ) : route === 'submit' ? (
           <SubmitPage repo={GITHUB_REPO} onToast={setToast} companies={data.companies} />
+        ) : route === 'topics' ? (
+          <TopicsPage
+            topics={data.topics}
+            articles={visibleArticles}
+            history={data.tagHistory}
+            onNavigate={go}
+          />
         ) : (
           <HomePage
             articles={data.articles}
@@ -155,7 +175,7 @@ export default function App() {
           <strong>AGENTHOT</strong>
           <span className="muted"> · 国内大厂 Agent 技术文章聚合</span>
           <p className="footer-note">
-            只聚合标题、发布时间、链接与 h2/h3 大纲，不存储正文；抓取遵循 robots.txt 与 ≥2s 限速。
+            只聚合标题、发布时间、链接、首段摘录与 h2/h3 大纲，不存储正文；抓取遵循 robots.txt 与 ≥2s 限速。
           </p>
         </div>
         <div className="footer-meta">
@@ -164,7 +184,19 @@ export default function App() {
               {data.report.stats.total} 篇文章 · {Object.keys(data.report.stats.by_company || {}).length} 个公司/来源
             </span>
           ) : null}
-          {data.report?.generated_at ? <span>更新于 {data.report.generated_at.slice(0, 16).replace('T', ' ')}</span> : null}
+          {data.report?.finished_at ? (
+            <span>上次成功抓取：{data.report.finished_at.slice(0, 16).replace('T', ' ')}（北京时间）</span>
+          ) : null}
+          {data.report?.failed_sources?.length ? (
+            <details className="failed-sources">
+              <summary>{data.report.failed_sources.length} 个源失败</summary>
+              <ul>
+                {data.report.failed_sources.map((id) => (
+                  <li key={id}>{id}</li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </div>
       </footer>
 

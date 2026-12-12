@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 function formatDate(value) {
   if (!value) return '时间未知'
@@ -23,7 +23,10 @@ export default function ArticleCard({
   onTagClick,
   selectedTopics,
 }) {
+  const [introOpen, setIntroOpen] = useState(false)
   const tags = article.tags || []
+  const pending = article.tag_status === 'pending'
+  const intro = article.intro || article.summary || ''
   const outline = article.outline || []
   const shown = outline.slice(0, 3)
   const rest = outline.length - shown.length
@@ -60,7 +63,16 @@ export default function ArticleCard({
         </a>
       </h3>
 
-      {article.summary ? <p className="card-summary">{article.summary}</p> : null}
+      {intro ? (
+        <div className="card-intro-block">
+          <p className={`card-intro ${introOpen ? 'is-open' : ''}`}>{intro}</p>
+          {intro.length > 78 ? (
+            <button className="intro-toggle" onClick={() => setIntroOpen((prev) => !prev)}>
+              {introOpen ? '收起' : '展开'}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {outline.length ? (
         <details className="card-outline">
@@ -79,7 +91,9 @@ export default function ArticleCard({
         </details>
       ) : null}
 
-      {tags.length ? (
+      {pending ? <span className="pending-badge">待分类</span> : null}
+
+      {!pending && tags.length ? (
         <div className="card-tags">
           {tags.map((tag) => (
             <button

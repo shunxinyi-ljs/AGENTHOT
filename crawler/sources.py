@@ -14,8 +14,10 @@ from urllib.parse import urljoin, urlsplit
 
 from .extract import (
     extract_headings,
+    extract_intro,
     extract_summary,
     first_paragraph_from_content,
+    intro_from_tencent,
     headings_from_markdown,
     headings_from_tencent_content,
     page_title,
@@ -396,6 +398,7 @@ def crawl_wechat_rss(source: dict[str, Any], client: PoliteClient) -> list[dict[
             _skip_detail=True,
         )
         candidate["outline"] = outline[:20]
+        candidate["intro"] = first_paragraph_from_content(content_html, 240) or summary
         out.append(candidate)
     log.info("wechat rss %s: %d items", source["id"], len(out))
     return out
@@ -421,6 +424,7 @@ def enrich_candidate(candidate: dict[str, Any], source: dict[str, Any], client: 
             if not candidate.get("summary"):
                 candidate["summary"] = extract_summary(soup)
             candidate["outline"] = extract_headings(soup)
+            candidate["intro"] = extract_intro(soup)
             return
 
         if source["adapter"] == "tencent_community":
@@ -431,6 +435,7 @@ def enrich_candidate(candidate: dict[str, Any], source: dict[str, Any], client: 
             )
             data = tencent_article_from_html(html)
             candidate["outline"] = headings_from_tencent_content(data.get("content", ""))
+            candidate["intro"] = intro_from_tencent(data.get("content", ""))
             if not candidate.get("summary"):
                 candidate["summary"] = truncate(data.get("summary") or "")
             if not candidate.get("published_at") and data.get("published_at"):
@@ -440,6 +445,7 @@ def enrich_candidate(candidate: dict[str, Any], source: dict[str, Any], client: 
         html = client.get_text(url)
         soup = soup_of(html)
         candidate["outline"] = extract_headings(soup, source.get("content_selector"))
+        candidate["intro"] = extract_intro(soup, source.get("content_selector"))
         if not candidate.get("summary"):
             candidate["summary"] = extract_summary(soup, source.get("content_selector"))
         if not candidate.get("title") or len(candidate["title"]) < 4:

@@ -90,6 +90,31 @@ def headings_from_tencent_content(content: Any, limit: int = 30) -> list[str]:
     return []
 
 
+INTRO_SKIP_PREFIXES = ("图", "表", "来源", "编辑", "责编", "作者", "关注", "扫码", "点击", "本文", "声明", "原标题")
+
+
+def _usable_intro(text: str) -> bool:
+    if len(text) < 40:
+        return False
+    if text.startswith(INTRO_SKIP_PREFIXES):
+        return False
+    return not re.match(r"^(图|表)\s*\d", text)
+
+
+def extract_intro(soup: BeautifulSoup, selector: str | None = None, limit: int = 240) -> str:
+    if selector:
+        root = soup.select_one(selector)
+    else:
+        root = soup.select_one("article") or soup.select_one("main") or soup
+    if root:
+        for p in root.select("p"):
+            text = clean_text(p.get_text(" ", strip=True))
+            if _usable_intro(text):
+                return truncate(text, limit)
+    desc = meta_content(soup, "description", "og:description", "twitter:description")
+    return truncate(desc, limit) if desc else ""
+
+
 def extract_summary(soup: BeautifulSoup, selector: str | None = None, limit: int = 180) -> str:
     if selector:
         node = soup.select_one(selector)
@@ -174,4 +199,21 @@ def first_paragraph_from_content(content_html: str, limit: int = 180) -> str:
         text = clean_text(p.get_text(" ", strip=True))
         if len(text) >= 30:
             return truncate(text, limit)
+    return ""
+
+
+def intro_from_tencent(content: Any, limit: int = 240) -> str:
+    if isinstance(content, str):
+        for block in re.split(r"\n{2,}", content):
+            text = clean_text(re.sub(r"^[#>*\-\d\.\s]+", "", block))
+            if _usable_intro(text):
+                return truncate(text, limit)
+        return ""
+    if isinstance(content, dict):
+        for block in content.get("blocks", []):
+            if not isinstance(block, dict) or block.get("type") not in ("unstyled", "paragraph"):
+                continue
+            text = clean_text(block.get("text", ""))
+            if _usable_intro(text):
+                return truncate(text, limit)
     return ""

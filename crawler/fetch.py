@@ -28,13 +28,19 @@ class PoliteClient:
         self,
         user_agent: str,
         timeout: int = 30,
+        connect_timeout: int = 15,
         min_delay: float = 2.2,
         respect_robots: bool = True,
     ):
         self.user_agent = user_agent
-        self.timeout = timeout
+        self.connect_timeout = connect_timeout
+        self.read_timeout = timeout
+        self.timeout = (connect_timeout, timeout)
         self.min_delay = max(2.0, float(min_delay))
         self.respect_robots = respect_robots
+        self.attempts = 0
+        self.retries = 0
+        self.request_errors: list[str] = []
         self.session = requests.Session()
         self.session.headers.update(
             {
@@ -47,6 +53,16 @@ class PoliteClient:
         self._last_request: dict[str, float] = {}
         self._robots: dict[str, Optional[RobotFileParser]] = {}
         self._robots_checked: dict[str, bool] = {}
+
+    def set_source_timeout(self, connect: float, read: float) -> None:
+        self.connect_timeout = max(3.0, float(connect))
+        self.read_timeout = max(5.0, float(read))
+        self.timeout = (self.connect_timeout, self.read_timeout)
+
+    def begin_source(self) -> None:
+        self.attempts = 0
+        self.retries = 0
+        self.request_errors = []
 
     # ---- rate limiting -------------------------------------------------
     @staticmethod
@@ -76,7 +92,7 @@ class PoliteClient:
             resp = requests.get(
                 robots_url,
                 headers={"User-Agent": self.user_agent, "Accept": "*/*"},
-                timeout=15,
+                timeout=(self.connect_timeout, 15),
                 allow_redirects=True,
             )
             text = resp.text or ""
@@ -126,20 +142,26 @@ class PoliteClient:
 
         last_exc: Exception | None = None
         for attempt in range(retries + 1):
+            self.attempts += 1
             self.wait(url)
             try:
                 resp = self.session.get(url, headers=req_headers, timeout=self.timeout)
             except requests.RequestException as exc:
                 last_exc = exc
+                self.request_errors.append(f"{url}: {exc}")
                 if attempt < retries:
-                    time.sleep(3 * (attempt + 1))
+                    self.retries += 1
+                    time.sleep(2 ** attempt * 3)
                     continue
                 raise FetchError(url, f"request failed: {exc}") from exc
 
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(4 * (attempt + 1))
+                self.retries += 1
+                self.request_errors.append(f"{url}: HTTP {resp.status_code}")
+                time.sleep(2 ** attempt * 4)
                 continue
             if resp.status_code >= 400:
+                self.request_errors.append(f"{url}: HTTP {resp.status_code}")
                 raise FetchError(url, f"HTTP {resp.status_code}", resp.status_code)
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
@@ -152,19 +174,25 @@ class PoliteClient:
             raise FetchError(url, "blocked by robots.txt")
         last_exc: Exception | None = None
         for attempt in range(retries + 1):
+            self.attempts += 1
             self.wait(url)
             try:
                 resp = self.session.get(url, headers=headers or {}, timeout=self.timeout)
             except requests.RequestException as exc:
                 last_exc = exc
+                self.request_errors.append(f"{url}: {exc}")
                 if attempt < retries:
-                    time.sleep(3 * (attempt + 1))
+                    self.retries += 1
+                    time.sleep(2 ** attempt * 3)
                     continue
                 raise FetchError(url, f"request failed: {exc}") from exc
             if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
-                time.sleep(4 * (attempt + 1))
+                self.retries += 1
+                self.request_errors.append(f"{url}: HTTP {resp.status_code}")
+                time.sleep(2 ** attempt * 4)
                 continue
             if resp.status_code >= 400:
+                self.request_errors.append(f"{url}: HTTP {resp.status_code}")
                 raise FetchError(url, f"HTTP {resp.status_code}", resp.status_code)
             return resp.content
         raise FetchError(url, f"request failed: {last_exc}")
@@ -203,6 +231,7 @@ class PlaywrightSession:
     def goto(self, page, url: str, *, wait_until: str = "domcontentloaded", settle_ms: int = 2500) -> None:
         if not self.client.allowed(url):
             raise FetchError(url, "blocked by robots.txt")
+        self.client.attempts += 1
         self.client.wait(url)
         page.goto(url, wait_until=wait_until, timeout=60000)
         page.wait_for_timeout(settle_ms)

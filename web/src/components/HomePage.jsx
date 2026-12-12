@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import ArticleCard from './ArticleCard.jsx'
 
+const PENDING_KEY = '__待分类__'
+
 const SORT_OPTIONS = [
   { id: 'published_desc', label: '最新发布' },
   { id: 'published_asc', label: '最早发布' },
@@ -49,12 +51,17 @@ export default function HomePage({
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('published_desc')
 
-  const companyCounts = useMemo(() => countBy(articles, (item) => item.company || '其他'), [articles])
+  const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
+  const pendingCount = useMemo(() => visible.filter((item) => item.tag_status === 'pending').length, [visible])
+  const companyCounts = useMemo(() => countBy(visible, (item) => item.company || '其他'), [visible])
   const tagCounts = useMemo(() => {
     const map = new Map()
-    for (const item of articles) for (const tag of item.tags || []) map.set(tag, (map.get(tag) || 0) + 1)
+    for (const item of visible) {
+      if (item.tag_status === 'pending') continue
+      for (const tag of item.tags || []) map.set(tag, (map.get(tag) || 0) + 1)
+    }
     return map
-  }, [articles])
+  }, [visible])
 
   const companies = useMemo(
     () => [...companyCounts.entries()].sort((a, b) => b[1] - a[1]),
@@ -69,15 +76,18 @@ export default function HomePage({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const rows = articles.filter((article) => {
+    const picked = selectedTopics.filter((tag) => tag !== PENDING_KEY)
+    const rows = visible.filter((article) => {
       if (company !== '全部' && article.company !== company) return false
-      if (selectedTopics.length) {
+      if (selectedTopics.includes(PENDING_KEY) && article.tag_status !== 'pending') return false
+      if (picked.length) {
         const tags = article.tags || []
-        if (!selectedTopics.some((tag) => tags.includes(tag))) return false
+        if (!picked.some((tag) => tags.includes(tag))) return false
       }
       if (!q) return true
       const haystack = [
         article.title,
+        article.intro,
         article.summary,
         article.company,
         article.source,
@@ -89,19 +99,19 @@ export default function HomePage({
       return haystack.includes(q)
     })
     return sortArticles(rows, sort)
-  }, [articles, company, selectedTopics, query, sort])
+  }, [visible, company, selectedTopics, query, sort])
 
   const latestDate = useMemo(
-    () => articles.reduce((max, row) => ((row.published_at || '') > max ? row.published_at : max), ''),
-    [articles],
+    () => visible.reduce((max, row) => ((row.published_at || '') > max ? row.published_at : max), ''),
+    [visible],
   )
   const recentCount = useMemo(() => {
     if (!latestDate) return 0
     const cutoff = new Date(latestDate)
     cutoff.setDate(cutoff.getDate() - 30)
     const iso = cutoff.toISOString().slice(0, 10)
-    return articles.filter((row) => (row.published_at || '').slice(0, 10) >= iso).length
-  }, [articles, latestDate])
+    return visible.filter((row) => (row.published_at || '').slice(0, 10) >= iso).length
+  }, [visible, latestDate])
 
   const toggleTopic = (name) => {
     setSelectedTopics((prev) => (prev.includes(name) ? prev.filter((tag) => tag !== name) : [...prev, name]))
@@ -133,7 +143,7 @@ export default function HomePage({
         </p>
         <div className="hero-stats">
           <div className="stat">
-            <strong>{articles.length}</strong>
+            <strong>{visible.length}</strong>
             <span>篇文章</span>
           </div>
           <div className="stat">
@@ -198,7 +208,7 @@ export default function HomePage({
               className={`chip ${company === '全部' ? 'is-active' : ''}`}
               onClick={() => setCompany('全部')}
             >
-              全部 <em>{articles.length}</em>
+              全部 <em>{visible.length}</em>
             </button>
             {companies.map(([name, count]) => (
               <button
@@ -227,13 +237,22 @@ export default function HomePage({
                 {name} <em>{tagCounts.get(name)}</em>
               </button>
             ))}
-            {topicList.length === 0 ? <span className="muted">暂无主题标签</span> : null}
+            {pendingCount > 0 ? (
+              <button
+                className={`chip chip--topic ${selectedTopics.includes(PENDING_KEY) ? 'is-active' : ''}`}
+                onClick={() => toggleTopic(PENDING_KEY)}
+                aria-pressed={selectedTopics.includes(PENDING_KEY)}
+              >
+                待分类 <em>{pendingCount}</em>
+              </button>
+            ) : null}
+            {topicList.length === 0 && pendingCount === 0 ? <span className="muted">暂无主题标签</span> : null}
           </div>
         </div>
 
         <div className="result-line">
           <span>
-            共 <strong>{articles.length}</strong> 篇，当前显示 <strong>{filtered.length}</strong> 篇
+            共 <strong>{visible.length}</strong> 篇，当前显示 <strong>{filtered.length}</strong> 篇
             {selectedTopics.length ? ` · 已选 ${selectedTopics.length} 个主题` : ''}
           </span>
           {activeFilters ? (

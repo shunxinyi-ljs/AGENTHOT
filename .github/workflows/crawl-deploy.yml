@@ -2,8 +2,8 @@ name: Crawl and deploy
 
 on:
   schedule:
-    # 08:00 / 20:00 Asia/Shanghai (UTC 00:00 / 12:00)
-    - cron: '0 0,12 * * *'
+    # 08:00 Asia/Shanghai (UTC 00:00), once per day
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -58,9 +58,10 @@ jobs:
           report = json.loads(path.read_text(encoding="utf-8"))
           stats = report.get("stats", {})
           print("## AGENTHOT crawl summary\n")
-          print(f"- Total: **{stats.get('total', 0)}** articles, **{stats.get('with_outline', 0)}** with outline")
+          print(f"- Total: **{stats.get('total', 0)}** articles, **{stats.get('with_outline', 0)}** with outline, **{stats.get('with_intro', 0)}** with intro")
           print(f"- Merge: `{report.get('merge')}`")
-          print(f"- Classification: `{report.get('classification_stats')}`\n")
+          print(f"- Classification: `{report.get('classification_stats')}`")
+          print(f"- Failed sources: `{report.get('failed_sources', [])}`\n")
           print("| source | status | fetched | kept | outlines |")
           print("| --- | --- | ---: | ---: | ---: |")
           for row in report.get("sources", []):
@@ -97,7 +98,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json data/crawl-report.json docs
+          git add data/articles.json data/crawl-report.json data/tags-history.json config/tags.json docs
           if git diff --cached --quiet; then
             echo "No data or docs changes."
             exit 0

@@ -2,18 +2,18 @@
 
 > 把大厂 Agent 实践烧成一锅热点。
 
-AGENTHOT 是一个个人向的「国内大厂 Agent 技术文章」聚合站：静态前端 + JSON 数据集 + GitHub Actions 定时抓取，零服务器。只保存标题、发布时间、原文链接与 h2/h3 大纲，不保存正文。
+AGENTHOT 是一个个人向的「国内大厂 Agent 技术文章」聚合站：静态前端 + JSON 数据集 + GitHub Actions 定时抓取，零服务器。只保存标题、发布时间、原文链接、首段摘录与 h2/h3 大纲，不保存正文。
 
 ![AGENTHOT 首页](screenshots/home.png)
 
 ## 功能
 
-- **文章流**：卡片展示公司、标题、摘要、发布时间、来源、主题标签与章节目录。
+- **文章流**：卡片展示公司、标题、首段、发布时间、来源、主题标签与章节目录。
 - **筛选**：公司单选、主题多选、全文关键词搜索、发布时间 / 收录时间排序。
 - **收藏**：localStorage 本地收藏，支持导出 JSON、复制全部链接、一键清空。
 - **贴链接**：无需登录或 token，生成预填内容的 GitHub Issue；Issue 触发 Actions 抓取并入库。
-- **自动更新**：GitHub Actions 每天 08:00 / 20:00（北京时间）抓取、构建并部署到 EdgeOne Pages。
-- **规则 + LLM 分类**：未配置模型时用关键词规则兜底；配置 OpenAI 兼容接口后按固定主题枚举批量分类。
+- **自动更新**：GitHub Actions 每天 08:00（北京时间）抓取、构建并部署到 EdgeOne Pages。
+- **LLM-only 分类**：主题与 Agent 相关性全部由模型判定，只能使用 `config/tags.json` 内的标签；模型不可用时标为待分类，不做关键词猜测。
 
 ## 技术栈
 
@@ -29,14 +29,14 @@ AGENTHOT 是一个个人向的「国内大厂 Agent 技术文章」聚合站：�
 ```text
 AGENTHOT/
 ├── config/
-│   ├── sources.json          # 源、公司色、过滤词、半年窗口、限速
-│   └── tags.json             # 主题枚举与关键词（规则兜底）
+│   ├── sources.json          # 源、公司色、过滤词、一年窗口、限速、重试
+│   └── tags.json             # 唯一标签表（LLM 只能输出表内标签）
 ├── crawler/
 │   ├── run.py                # CLI：全量抓取 / 单 URL 入库
 │   ├── sources.py            # 各站 adapter 与详情补全
 │   ├── fetch.py              # robots、限速、重试、Playwright
 │   ├── extract.py            # h2/h3、RSS、meta、腾讯 __NEXT_DATA__
-│   ├── classify.py           # 规则 + OpenAI 兼容批量分类
+│   ├── classify.py           # OpenAI 兼容批量分类 + Agent 判定
 │   ├── bootstrap_tags.py     # 抽样标题让 LLM 提议 8-12 个主题
 │   ├── store.py              # 去重、增量合并、统计
 │   └── url_ingest.py         # Issue 单链接入库
@@ -138,7 +138,6 @@ npm run preview               # 预览构建结果
 - `disabled_sources[]`：探测后放弃的源及原因，仅作记录，不参与抓取。
 - `defaults.min_delay_sec`：同 host 请求间隔，默认 **2.2s**。
 - `defaults.max_pages_per_run`：每源最多翻页数。
-- `filters.agent_keywords`：标题必须命中至少一个 Agent / LLM 关键词。
 - `filters.marketing_title_patterns` / `exclude_title_patterns`：过滤营销、SEO、招聘等标题。
 - `official_accounts.aliyun`：阿里云开发者社区只收官方号白名单。
 - `companies[]`：前端公司颜色。
@@ -147,11 +146,15 @@ npm run preview               # 预览构建结果
 
 ### 主题 `config/tags.json`
 
-默认 10 个粗粒度主题，规则分类按关键词打分：
+`config/tags.json` 是唯一标签表，当前 10 个粗粒度主题：
 
 `Agent 架构与协同`、`上下文与 RAG`、`工具调用与 MCP`、`模型与推理`、`AI Coding 与研发效能`、`搜索推荐与业务智能`、`数据与基础设施`、`评测与安全`、`多模态与具身智能`、`落地与行业实践`。
 
-### LLM 分类（可选）
+- 模型只能输出表内标签，规则打标已删除。
+- 每轮抓取后，若同一语义簇有 ≥3 篇无法归类且总数 <15，允许新增 1 个 2-8 字标签；达到 15 个后只做同义合并。
+- 增补/合并写入 `data/tags-history.json`，站内「主题」页可查看。
+
+### LLM 分类
 
 分类器读取三个环境变量，兼容 OpenAI Chat Completions 接口：
 
@@ -169,9 +172,9 @@ python -m crawler.bootstrap_tags --from-sources --limit 100
 python -m crawler.run --llm on
 ```
 
-- 未配置 key / model 时自动走规则分类，不影响抓取。
-- `--llm auto`（默认）检测到配置就用 LLM，否则规则；`--llm off` 强制规则。
-- 模型返回的主题必须命中枚举，否则丢弃该批结果并回退规则，避免脏标签。
+- 未配置 key / model 或接口失败时，文章标 `tag_status=pending`，不写任何标签；下次运行自动重试。
+- 模型同时输出 `is_agent` 与置信度；非 Agent 文章保留数据但前端不展示。
+- 已成功的文章不会重复调用模型，失败文章才重试；每批 10 篇。
 - `OPENAI_BASE_URL` 可填 `https://host/v1`、`https://host` 或完整 `.../chat/completions`。
 
 ## 部署到 GitHub + EdgeOne Pages
@@ -198,7 +201,7 @@ git push -u origin main
 | 名称 | 类型 | 必填 | 用途 |
 | --- | --- | --- | --- |
 | `OPENAI_BASE_URL` | Secret | 否 | OpenAI 兼容接口地址 |
-| `OPENAI_API_KEY` | Secret | 否 | 模型 key；不填则规则分类 |
+| `OPENAI_API_KEY` | Secret | 否 | 模型 key；不填则全部标记待分类 |
 | `OPENAI_MODEL` | Secret | 否 | 模型名 |
 | `EDGEONE_API_TOKEN` | Secret | 否 | EdgeOne Pages 部署 token；不填则跳过部署 |
 | `EDGEONE_PROJECT_NAME` | Variable | 否 | EdgeOne 项目名，默认 `agenthot` |
@@ -223,7 +226,7 @@ edgeone makers deploy ./web/dist -n agenthot -t "<EDGEONE_API_TOKEN>" -e product
 
 `.github/workflows/crawl-deploy.yml`：
 
-- `cron: '0 0,12 * * *'`（UTC）= 北京时间每天 **08:00 / 20:00**。
+- `cron: '0 0 * * *'`（UTC）= 北京时间每天 **08:00**。
 - 也支持手动 `workflow_dispatch`。
 - 流程：安装依赖 → 抓取 → 写 Step Summary → `npm ci && npm run build` → 提交数据 → EdgeOne 部署。
 - 与 Issue 流程共享 `concurrency: agenthot-data`，避免同时写数据冲突。
@@ -278,7 +281,7 @@ edgeone makers deploy ./web/dist -n agenthot -t "<EDGEONE_API_TOKEN>" -e product
 - 微信生态来源只使用 wechat2rss 公开 feed 的元数据，不抓微信正文。
 - 阿里云社区只保留官方号白名单，并过滤营销 / SEO 标题。
 - 抓取结果受页面结构、登录墙、地域风控影响；失败源会在报告中标注，不保证每次全量成功。
-- 未配置 LLM 时主题标签为规则结果，粒度较粗；配置后可获得更稳定的语义分类。
+- 未配置 LLM 或模型不可用时，文章标记「待分类」，不会生成猜测标签；模型恢复后自动重试。
 - 本站为个人聚合与检索用途，删除 / 更正请求请通过仓库 Issue 联系。
 
 ## 截图

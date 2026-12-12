@@ -12,11 +12,11 @@ import argparse
 import logging
 import sys
 import time
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from .classify import TopicSet, classify_articles, load_topics
+from .classify import classify_articles, load_topics
+from .tags_admin import maybe_add_topic, maybe_merge_topics
 from .fetch import PoliteClient
 from .sources import crawl_source, enrich_candidate
 from .store import dataset_stats, load_articles, merge_articles, save_articles
@@ -67,11 +67,10 @@ def prefilter(
     since: str,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     filters = cfg["filters"]
-    agent_keywords = filters["agent_keywords"]
     marketing = filters["marketing_title_patterns"]
     excluded = filters["exclude_title_patterns"]
 
-    counts = {"fetched": len(candidates), "no_date": 0, "out_of_window": 0, "marketing": 0, "not_agent": 0}
+    counts = {"fetched": len(candidates), "no_date": 0, "out_of_window": 0, "marketing": 0}
     kept: list[dict[str, Any]] = []
     seen: set[str] = set()
 
@@ -85,9 +84,6 @@ def prefilter(
             continue
         if contains_any(title, marketing) or contains_any(title, excluded):
             counts["marketing"] += 1
-            continue
-        if not contains_any(title, agent_keywords):
-            counts["not_agent"] += 1
             continue
         aid = article_id(item["url"])
         if aid in seen:
@@ -169,7 +165,13 @@ def enrich_all(
             and old is not None
             and not old.get("summary")
         )
-        if old and old.get("outline") and not refresh and not need_infoq_summary:
+        need_intro = (
+            old is not None
+            and not old.get("intro")
+            and not item.get("intro")
+            and not no_detail
+        )
+        if old and old.get("outline") and not refresh and not need_infoq_summary and not need_intro:
             item["outline"] = old["outline"]
             old_summary = old.get("summary", "")
             if not item.get("summary") and not old_summary.startswith("点击查看原文"):
@@ -201,6 +203,7 @@ def crawl_all(args: argparse.Namespace) -> int:
     client = PoliteClient(
         user_agent=defaults["user_agent"],
         timeout=int(defaults.get("timeout_sec", 30)),
+        connect_timeout=int(defaults.get("connect_timeout_sec", 15)),
         min_delay=float(defaults.get("min_delay_sec", 2.2)),
         respect_robots=bool(defaults.get("respect_robots", True)),
     )
@@ -227,6 +230,11 @@ def crawl_all(args: argparse.Namespace) -> int:
             report["sources"].append({"id": source["id"], "name": source["name"], "status": "disabled", "kept": 0})
             continue
         log.info("=== %s (%s) ===", source["name"], source["id"])
+        client.set_source_timeout(
+            source.get("connect_timeout_sec", defaults.get("connect_timeout_sec", 15)),
+            source.get("timeout_sec", defaults.get("timeout_sec", 30)),
+        )
+        client.begin_source()
         started = time.time()
         entry: dict[str, Any] = {
             "id": source["id"],
@@ -278,13 +286,43 @@ def crawl_all(args: argparse.Namespace) -> int:
             entry["status"] = "error"
             entry["errors"].append(f"{type(exc).__name__}: {exc}")
             log.exception("source %s failed", source["id"])
+        entry["attempts"] = client.attempts
+        entry["retries"] = client.retries
+        entry["error"] = "; ".join(entry["errors"][:3]) or (client.request_errors[-1] if client.request_errors else "")
         entry["duration_sec"] = round(time.time() - started, 1)
         report["sources"].append(entry)
 
     all_kept = dedupe_across(all_kept)
     all_kept, duplicates = drop_existing_duplicates(all_kept, existing_list)
-    llm_stats = classify_articles(all_kept, topics, mode=args.llm)
+
+    existing_by_id = {row["id"]: row for row in existing_list}
+    to_classify: list[dict[str, Any]] = []
+    for item in all_kept:
+        old = existing_by_id.get(item["id"])
+        if old and old.get("tag_status") == "done":
+            item["tags"] = old.get("tags", [])
+            item["is_agent"] = old.get("is_agent")
+            item["agent_confidence"] = old.get("agent_confidence")
+            item["tag_status"] = "done"
+        else:
+            to_classify.append(item)
+
+    kept_ids = {item["id"] for item in all_kept}
+    for row in existing_list:
+        if row["id"] not in kept_ids and row.get("tag_status") != "done":
+            retry = {**row}
+            all_kept.append(retry)
+            to_classify.append(retry)
+
+    llm_stats = classify_articles(to_classify, topics, mode=args.llm)
+    if llm_stats.get("llm_ok"):
+        change = maybe_add_topic(topics, all_kept) or maybe_merge_topics(topics, all_kept)
+        if change:
+            llm_stats["tag_change"] = change
     report["classification_stats"] = llm_stats
+
+    report["finished_at"] = now_iso()
+    report["failed_sources"] = [row["id"] for row in report["sources"] if row.get("status") == "error"]
 
     if args.dry_run:
         report["dry_run"] = True
@@ -310,6 +348,7 @@ def ingest_single(args: argparse.Namespace) -> int:
     client = PoliteClient(
         user_agent=defaults["user_agent"],
         timeout=int(defaults.get("timeout_sec", 30)),
+        connect_timeout=int(defaults.get("connect_timeout_sec", 15)),
         min_delay=float(defaults.get("min_delay_sec", 2.2)),
         respect_robots=bool(defaults.get("respect_robots", True)),
     )

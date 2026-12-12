@@ -23,6 +23,9 @@ export default function Header({ route, onNavigate, favoriteCount, onOpenFavorit
           <button className={`nav-link ${route === 'home' ? 'is-active' : ''}`} onClick={() => onNavigate('home')}>
             文章流
           </button>
+          <button className={`nav-link ${route === 'topics' ? 'is-active' : ''}`} onClick={() => onNavigate('topics')}>
+            主题
+          </button>
           <button className={`nav-link ${route === 'submit' ? 'is-active' : ''}`} onClick={() => onNavigate('submit')}>
             贴链接
           </button>

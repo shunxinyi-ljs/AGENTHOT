@@ -13,6 +13,7 @@ const files = [
   ['config/tags.json', 'tags.json'],
   ['config/sources.json', 'sources.json'],
   ['data/crawl-report.json', 'crawl-report.json'],
+  ['data/tags-history.json', 'tags-history.json'],
 ]
 
 for (const [from, to] of files) {

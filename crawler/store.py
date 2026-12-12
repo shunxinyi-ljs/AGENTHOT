@@ -9,8 +9,9 @@ from .util import article_id, dump_json, load_json, now_iso, project_root
 
 DATA_PATH = project_root() / "data" / "articles.json"
 PUBLIC_FIELDS = (
-    "id", "company", "source", "title", "url", "published_at",
-    "outline", "summary", "tags", "collected_at",
+    "id", "company", "source", "title", "url", "published_at", "intro",
+    "outline", "summary", "tags", "tag_status", "is_agent", "agent_confidence",
+    "collected_at",
 )
 
 
@@ -30,6 +31,7 @@ def load_articles(path=None) -> list[dict[str, Any]]:
 
 
 def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any]:
+    intro = (candidate.get("intro") or "").strip()
     record = {
         "id": candidate.get("id") or article_id(candidate["url"]),
         "company": candidate.get("company") or "其他",
@@ -37,9 +39,13 @@ def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any
         "title": (candidate.get("title") or "").strip(),
         "url": candidate.get("url") or "",
         "published_at": candidate.get("published_at"),
+        "intro": intro[:300],
         "outline": [h for h in candidate.get("outline", []) if h][:30],
         "summary": "" if (candidate.get("summary") or "").strip().startswith("点击查看原文") else (candidate.get("summary") or "").strip(),
         "tags": [t for t in candidate.get("tags", []) if t][:3],
+        "tag_status": candidate.get("tag_status") or "pending",
+        "is_agent": candidate.get("is_agent"),
+        "agent_confidence": candidate.get("agent_confidence"),
         "collected_at": candidate.get("collected_at") or collected_at,
     }
     return {k: record[k] for k in PUBLIC_FIELDS}
@@ -59,11 +65,23 @@ def merge_articles(existing: list[dict[str, Any]], candidates: list[dict[str, An
             continue
 
         changed = False
-        for field in ("company", "source", "title", "url", "published_at", "summary", "tags"):
+        for field in ("company", "source", "title", "url", "published_at", "intro", "summary"):
             value = record.get(field)
             if value and value != old.get(field):
                 old[field] = value
                 changed = True
+        if record["tags"] != (old.get("tags") or []):
+            old["tags"] = record["tags"]
+            changed = True
+        if record.get("tag_status") and record["tag_status"] != old.get("tag_status"):
+            old["tag_status"] = record["tag_status"]
+            changed = True
+        if record.get("is_agent") is not None and record["is_agent"] != old.get("is_agent"):
+            old["is_agent"] = record["is_agent"]
+            changed = True
+        if record.get("agent_confidence") is not None and record["agent_confidence"] != old.get("agent_confidence"):
+            old["agent_confidence"] = record["agent_confidence"]
+            changed = True
         if len(record["outline"]) > len(old.get("outline") or []):
             old["outline"] = record["outline"]
             changed = True
@@ -89,6 +107,8 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
     tags = Counter(tag for row in articles for tag in (row.get("tags") or []))
     sources = Counter(row.get("source") or "" for row in articles)
     outlines = sum(1 for row in articles if row.get("outline"))
+    intros = sum(1 for row in articles if row.get("intro"))
+    pending = sum(1 for row in articles if row.get("tag_status") == "pending")
     dated = [row.get("published_at") for row in articles if row.get("published_at")]
     return {
         "total": len(articles),
@@ -96,6 +116,8 @@ def dataset_stats(articles: list[dict[str, Any]]) -> dict[str, Any]:
         "by_tag": dict(tags.most_common()),
         "by_source": dict(sources.most_common()),
         "with_outline": outlines,
+        "with_intro": intros,
+        "pending": pending,
         "latest": max(dated) if dated else None,
         "earliest": min(dated) if dated else None,
     }
