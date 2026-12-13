@@ -169,14 +169,14 @@ def main():
             url_input.fill("https://mp.weixin.qq.com/s/abcdefg")
             check("微信单篇提示", any("只对这一条链接" in text for text in page.locator(".field-ok").all_inner_texts()))
 
-            # 11. 主题页
-            page.locator(".nav-link").filter(has_text="主题").click()
-            page.wait_for_selector(".topics-page")
-            check("主题页懒加载", any("TopicsPage" in url for url in requests))
-            check("主题卡片渲染", page.locator(".topic-card").count() > 0)
-            check("标签变更记录存在", page.locator(".topic-history").count() == 1)
-            page.locator(".topics-page button.primary-btn").filter(has_text="返回文章流").click()
+            # 11. 旧主题页链接兼容
+            page.locator(".nav-link").filter(has_text="文章流").click()
             page.wait_for_selector(".card")
+            check("主题页导航入口已移除", page.locator(".nav-link").filter(has_text="主题").count() == 0)
+            page.goto(f"{base}#/topics", wait_until="networkidle")
+            page.wait_for_selector(".card")
+            check("旧 #/topics 链接重定向首页", page.evaluate("window.location.hash") in ("#/", ""))
+            check("主题页组件已移除", page.locator(".topics-page").count() == 0)
 
             # 12. 本地收藏抽屉
             page.locator("button.ghost-btn").filter(has_text="本地收藏").click()
@@ -218,14 +218,15 @@ def main():
                     page.locator(".low-tag").first.inner_text(),
                 )
                 total_with_low = result_count(page)
+                low_in_view = sum(1 for row in modified if row.get("confidence") == "low")
                 low_chip = page.locator(".chip--low")
                 check("低置信开关默认打开", low_chip.get_attribute("aria-pressed") == "true")
                 low_chip.click()
                 page.wait_for_timeout(150)
                 check(
                     "关闭开关后隐藏低置信文章",
-                    result_count(page) == total_with_low - 1,
-                    f"{result_count(page)}/{total_with_low - 1}",
+                    result_count(page) == total_with_low - low_in_view,
+                    f"{result_count(page)}/{total_with_low - low_in_view}",
                 )
                 check("关闭后结果行提示", "已隐藏低置信" in page.locator(".result-line").inner_text())
                 low_chip.click()

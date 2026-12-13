@@ -17,12 +17,10 @@ export function writeSiteMeta(outDir, root = projectRoot) {
   const tags = readJSON(resolve(root, 'config', 'tags.json'), {})
   const sources = readJSON(resolve(root, 'config', 'sources.json'), {})
   const report = readJSON(resolve(root, 'data', 'crawl-report.json'), null)
-  const tagHistory = readJSON(resolve(root, 'data', 'tags-history.json'), [])
   const meta = {
     topics: Array.isArray(tags.topics) ? tags.topics : [],
     companies: Array.isArray(sources.companies) ? sources.companies : [],
     report,
-    tagHistory: Array.isArray(tagHistory) ? tagHistory : [],
   }
   mkdirSync(outDir, { recursive: true })
   writeFileSync(resolve(outDir, 'site-meta.json'), `${JSON.stringify(meta)}\n`, 'utf8')

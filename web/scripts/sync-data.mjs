@@ -14,7 +14,6 @@ const files = [
   ['config/tags.json', 'tags.json'],
   ['config/sources.json', 'sources.json'],
   ['data/crawl-report.json', 'crawl-report.json'],
-  ['data/tags-history.json', 'tags-history.json'],
 ]
 
 for (const [from, to] of files) {
@@ -30,5 +29,6 @@ for (const [from, to] of files) {
 const { count } = writeArticleData(outDir)
 const meta = writeSiteMeta(outDir)
 rmSync(resolve(outDir, 'articles.json'), { force: true })
+rmSync(resolve(outDir, 'tags-history.json'), { force: true })
 console.log(`[sync-data] data/articles.json -> public/data/articles-index.json + articles-details.json (${count} articles)`)
 console.log(`[sync-data] site meta -> public/data/site-meta.json (${meta.topics.length} topics, ${meta.companies.length} companies)`)

@@ -1726,7 +1726,7 @@ code {
   }
 }
 
-/* Intro, pending state and topics page */
+/* Intro and pending state */
 .card-intro-block {
   margin: 0 0 11px;
 }
@@ -1770,113 +1770,6 @@ code {
   letter-spacing: 0.04em;
 }
 
-.topics-page {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.topics-hero .hero-sub {
-  max-width: 760px;
-}
-
-.topic-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.topic-card {
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--panel);
-}
-
-.topic-card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.topic-card-head h3 {
-  margin: 0;
-  font-size: 0.98rem;
-}
-
-.topic-count {
-  color: #ffb08c;
-  font-size: 0.78rem;
-  white-space: nowrap;
-}
-
-.topic-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.6;
-}
-
-.topic-history {
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--panel);
-}
-
-.topic-history summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  list-style: none;
-  font-weight: 700;
-}
-
-.topic-history summary em {
-  color: var(--muted);
-  font-style: normal;
-  font-size: 0.78rem;
-}
-
-.topic-history ol {
-  margin: 12px 0 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.topic-history li {
-  font-size: 0.8rem;
-  line-height: 1.6;
-}
-
-.history-action {
-  display: inline-block;
-  margin-right: 6px;
-  padding: 1px 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.7rem;
-}
-
-.history-action--add {
-  color: #7ce7b2;
-}
-
-.history-action--merge {
-  color: #ffd479;
-}
-
-.history-meta {
-  display: block;
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
 .failed-sources summary {
   color: #ff9d7a;
   cursor: pointer;
@@ -1888,18 +1781,6 @@ code {
   padding-left: 16px;
   color: var(--muted);
   font-size: 0.75rem;
-}
-
-@media (max-width: 840px) {
-  .topic-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .topic-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .pending-pill {

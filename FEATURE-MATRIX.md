@@ -14,7 +14,7 @@ cd .. && python3 tests/ui_matrix.py
 
 | # | 功能 | 入口 / 组件 | 静态核验方法 | 浏览器验证（`tests/ui_matrix.py`） | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 首页文章流渲染 | `web/src/components/HomePage.jsx`、`ArticleCard.jsx` | 检查 `visible.filter` 与 `card-grid` 渲染分支 | 卡片数 = 首页可见文章数（当前 243 / 381，非 Agent 不展示） | 通过 |
+| 1 | 首页文章流渲染 | `web/src/components/HomePage.jsx`、`ArticleCard.jsx` | 检查 `visible.filter` 与 `card-grid` 渲染分支 | 卡片数 = 首页可见文章数（当前 197 / 382，非 Agent 不展示） | 通过 |
 | 2 | 公司单选筛选 | `HomePage` 公司 `chip` 行 | 检查 `company !== '全部'` 过滤条件 | 点第一个公司 chip，结果数 = chip 计数；点「全部」恢复 | 通过 |
 | 3 | 主题多选筛选 | `HomePage` 主题 `chip` 行 + `toggleTopic` | 检查 `selectedTopics` 与 `article.tags` 交集逻辑 | 点首个主题 chip，结果数在 1..全量之间；再点取消 | 通过 |
 | 4 | 关键词搜索 | `HomePage` `input[aria-label="搜索文章"]` | 检查 haystack 覆盖 title/summary/company/source/tags/outline（details 加载后补 intro/outline） | 输入标题片段后有结果且被收窄；清空恢复全量 | 通过 |
@@ -32,13 +32,13 @@ cd .. && python3 tests/ui_matrix.py
 | 16 | 贴链接页 | `SubmitPage`（懒加载） | 检查 `#/submit` 路由与 lazy import | 导航后 `.submit-page` 出现，且加载 SubmitPage chunk | 通过 |
 | 17 | 单篇文章入库 Issue | `SubmitPage` URL 解析 + `issue.href` | 检查 `AGENTHOT_URL` 模板与 `URLSearchParams` | 输入美团链接后出现来源提示，Issue href 含 `AGENTHOT_URL` | 通过（未真实提交） |
 | 18 | 微信单篇提示 | `SubmitPage` `isWechat` 分支 | 检查 `mp.weixin.qq.com` 正则与提示文案 | 输入微信链接后出现「只对这一条链接」提示 | 通过 |
-| 19 | 主题页 | `TopicsPage`（懒加载） | 检查 `#/topics` 路由与 topic 聚合 | 主题卡片 > 0，标签变更记录存在，返回文章流 | 通过 |
+| 19 | 旧主题页链接兼容 | `App.currentRoute` | 检查 `#/topics` 归一为 `#/`，无主题页组件/入口 | 访问 `#/topics` 后显示首页、hash 变为 `#/`，导航无「主题」 | 通过 |
 | 20 | 每日抓取 / 构建 / 发布 | `.github/workflows/crawl-deploy.yml` | 检查 crawl → sync-data → build → docs → EdgeOne 步骤 | 不执行真实抓取；本地构建产物验证 | 静态 |
 | 21 | Issue 补录快速通路 | `.github/workflows/ingest-issue.yml` | 检查 `build-articles.mjs` + `build-site-meta.mjs` 写入 `docs/data` | 不触发 Actions；脚本本地可运行 | 静态 |
 | 22 | 收藏 Issue 同步 | `.github/workflows/favorites.yml` | 检查 `crawler.favorites` → 重新构建 | 不触发 Actions；`tests/test_favorites.py` 覆盖 | 单测 |
 | 23 | 首屏只取索引 | `App` 数据加载 | 检查只 `fetch articles-index.json` + `site-meta.json` | 首次加载无 `data/articles.json` 请求 | 通过 |
 | 24 | 详情按需加载 | `App.ensureDetails` | 检查 idle / hover / 搜索触发 | 出现 `articles-details.json` 请求后大纲渲染 | 通过 |
-| 25 | 重复访问缓存（SWR） | `INDEX_CACHE_KEY` / `DETAILS_CACHE_KEY` | 检查 localStorage 版本化缓存读写 | 缓存写入 381 条索引与详情 | 通过 |
+| 25 | 重复访问缓存（SWR） | `INDEX_CACHE_KEY` / `DETAILS_CACHE_KEY` | 检查 localStorage 版本化缓存读写 | 缓存写入 382 条索引与详情 | 通过 |
 | 26 | 低置信分类标记 / 开关 | `HomePage` `.chip--low`、`ArticleCard` `.low-tag` | 检查 `confidence === 'low'` 过滤与「仅凭标题」标记 | 拦截索引注入一篇 low 文章：标记出现、开关默认打开、关闭后少一篇并提示、重开恢复 | 通过 |
 
 ## 未在浏览器中覆盖的部分

@@ -3,7 +3,6 @@ import Header from './components/Header.jsx'
 import HomePage from './components/HomePage.jsx'
 
 const SubmitPage = lazy(() => import('./components/SubmitPage.jsx'))
-const TopicsPage = lazy(() => import('./components/TopicsPage.jsx'))
 const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer.jsx'))
 
 const FAV_KEY = 'agenthot:favorites:v1'
@@ -64,8 +63,11 @@ function readQueue() {
 
 function currentRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '')
+  if (hash.startsWith('topics')) {
+    window.history.replaceState(null, '', '#/')
+    return 'home'
+  }
   if (hash.startsWith('submit')) return 'submit'
-  if (hash.startsWith('topics')) return 'topics'
   return 'home'
 }
 
@@ -87,7 +89,6 @@ export default function App() {
     topics: cachedMeta?.topics || [],
     companies: cachedMeta?.companies || [],
     report: cachedMeta?.report || null,
-    tagHistory: cachedMeta?.tagHistory || [],
   }))
   const [details, setDetails] = useState(null)
   const detailsPromise = useRef(null)
@@ -121,7 +122,6 @@ export default function App() {
         const topics = Array.isArray(meta?.topics) ? meta.topics : []
         const companies = Array.isArray(meta?.companies) ? meta.companies : []
         const report = meta?.report || null
-        const history = Array.isArray(meta?.tagHistory) ? meta.tagHistory : []
         setData({
           loading: false,
           error: '',
@@ -129,10 +129,9 @@ export default function App() {
           topics,
           companies,
           report,
-          tagHistory: history,
         })
         writeCache(INDEX_CACHE_KEY, { v: DATA_VERSION, rows })
-        writeCache(META_CACHE_KEY, { v: DATA_VERSION, topics, companies, report, tagHistory: history })
+        writeCache(META_CACHE_KEY, { v: DATA_VERSION, topics, companies, report })
       })
       .catch((error) => {
         if (!alive) return
@@ -272,7 +271,6 @@ export default function App() {
 
   const go = (target) => {
     if (target === 'submit') window.location.hash = '#/submit'
-    else if (target === 'topics') window.location.hash = '#/topics'
     else window.location.hash = '#/'
   }
 
@@ -326,15 +324,6 @@ export default function App() {
         ) : route === 'submit' ? (
           <Suspense fallback={PAGE_FALLBACK}>
             <SubmitPage repo={GITHUB_REPO} onToast={setToast} companies={data.companies} />
-          </Suspense>
-        ) : route === 'topics' ? (
-          <Suspense fallback={PAGE_FALLBACK}>
-            <TopicsPage
-              topics={data.topics}
-              articles={visibleArticles}
-              history={data.tagHistory}
-              onNavigate={go}
-            />
           </Suspense>
         ) : (
           <HomePage

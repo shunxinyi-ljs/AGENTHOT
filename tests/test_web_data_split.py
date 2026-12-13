@@ -105,11 +105,12 @@ class WebDataSplitTest(unittest.TestCase):
         tags = json.loads((ROOT / "config" / "tags.json").read_text(encoding="utf-8"))
         sources = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))
         report = json.loads((ROOT / "data" / "crawl-report.json").read_text(encoding="utf-8"))
-        history = json.loads((ROOT / "data" / "tags-history.json").read_text(encoding="utf-8"))
         self.assertEqual(self.meta["topics"], tags["topics"])
         self.assertEqual(self.meta["companies"], sources["companies"])
         self.assertEqual(self.meta["report"], report)
-        self.assertEqual(self.meta["tagHistory"], history)
+
+    def test_site_meta_drops_removed_topics_page_data(self):
+        self.assertEqual(set(self.meta), {"topics", "companies", "report"})
 
 
 if __name__ == "__main__":
