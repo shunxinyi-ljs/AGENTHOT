@@ -1972,14 +1972,18 @@
     "intro": "阿里云 AgentCore 2026-12-02 16:46 浙江",
     "outline": [],
     "summary": "AutoWonder + Context Lake + AgentCore。",
-    "tags": [],
+    "tags": [
+      "infra",
+      "RAG与记忆",
+      "产品与落地"
+    ],
     "tag_status": "done",
     "is_agent": true,
     "agent_confidence": 0.8,
     "collected_at": "2026-12-13T01:16:51+08:00",
     "agent_reason": "首段含AgentCore，企业智能体平台发布",
-    "confidence": "low",
-    "relevance_confidence": "low"
+    "relevance_confidence": "low",
+    "confidence": "low"
   },
   {
     "id": "3193c3b4d584023e",
@@ -2487,14 +2491,17 @@
     "published_at": "2026-11-27T09:46:00+08:00",
     "outline": [],
     "summary": "欢迎体验！",
-    "tags": [],
+    "tags": [
+      "agent评测",
+      "产品与落地"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "done",
     "is_agent": true,
     "agent_confidence": 0.85,
     "agent_reason": "仅标题，千问智能体接入支付宝生态",
-    "confidence": "low",
-    "relevance_confidence": "low"
+    "relevance_confidence": "low",
+    "confidence": "low"
   },
   {
     "id": "5d8e8d9068636307",
@@ -2528,14 +2535,17 @@
     "published_at": "2026-11-26T18:01:00+08:00",
     "outline": [],
     "summary": "阿里巴巴与业界专家共同起草了 Deferred Token Response（DTR）规范，目前该规范草案已被 OAuth 工作组正式采纳",
-    "tags": [],
+    "tags": [
+      "工具调用与MCP",
+      "agent评测"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "done",
     "is_agent": true,
     "agent_confidence": 0.85,
     "agent_reason": "仅标题，智能体身份与授权规范",
-    "confidence": "low",
-    "relevance_confidence": "low"
+    "relevance_confidence": "low",
+    "confidence": "low"
   },
   {
     "id": "646f5a7ad04e24ce",
@@ -4842,14 +4852,17 @@
     "published_at": "2026-10-16T11:35:00+08:00",
     "outline": [],
     "summary": "千问 AI Arena 第二期正式上线：打造你的智能选购顾问千问 AI Arena 是由千问 AI 平台推出",
-    "tags": [],
+    "tags": [
+      "agent评测",
+      "产品与落地"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
     "tag_status": "done",
     "is_agent": true,
     "agent_confidence": 0.9,
     "agent_reason": "标题明确消费决策助手Agent任务",
-    "confidence": "low",
-    "relevance_confidence": "low"
+    "relevance_confidence": "low",
+    "confidence": "low"
   },
   {
     "id": "38d8cbc4aeb15316",
