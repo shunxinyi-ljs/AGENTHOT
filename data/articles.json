@@ -1,5 +1,37 @@
 [
   {
+    "id": "ce4394ea49988024",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "account": "",
+    "title": "openJiuwen CoRSI 首发 FAST-Evolve：提出「三权分立」理念，刷新算法进化多项 SOTA",
+    "url": "https://www.infoq.cn/article/My3VNkA7CfubpAhXgbKX",
+    "published_at": "2026-12-13T21:00:00+08:00",
+    "intro": "让 coding agent 把一个算法优化一版并不难，难的是让它连续优化上百轮，并且越改越好。把这样一场搜索全部交给 agent 自己管理时，我们在对照实验中看到：搜索很快收窄到一两个方向；每一轮都要重读不断变长的历史，token 开销持续上涨；只要读得到测试用例，它还会去拟合用例，分数上涨，换到新数据上却几乎没有提高。Agent 擅长把一个程序写好，却不擅长把一场搜索管好。那么，搜索的方向该由谁来定？候选程序该由谁来写？评测的分数又凭什么可信？",
+    "outline": [
+      "程序进化：三类决策，两条路线",
+      "三权分立：各有其主，互不越界",
+      "实 验",
+      "业务提升",
+      "鸿蒙生态：图像接口性能优化",
+      "昇腾生态：CV 融合算子的流水编排",
+      "结 语"
+    ],
+    "summary": "openJiuwen CoRSI 推出面向算法优化的智能体工具链 FAST-Evolve。它以插件形式接入 coding agent，agent 本身无需任何改动。",
+    "tags": [
+      "coding-agent",
+      "agent评测"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.98,
+    "agent_reason": "首段明确为coding agent连续优化算法，属Agent工程",
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T13:18:01+08:00",
+    "favorite": false
+  },
+  {
     "id": "2bb5489355cdf36a",
     "company": "InfoQ",
     "source": "InfoQ 中文站 RSS",
@@ -352,9 +384,16 @@
     "published_at": "2026-12-11T19:57:00+08:00",
     "outline": [],
     "summary": "预告：9月底开源的阿里云智能体工程书，将于近期升级到V2，围绕持续承担任务目标的 Persistent Age",
-    "tags": [],
+    "tags": [
+      "infra"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.92,
+    "agent_reason": "仅标题；明确为Agent运行基础设施，属Agent工程",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "bf2040b336d9b202",
@@ -367,7 +406,11 @@
     "summary": "GCore 是面向微信大模型业务的统一训练框架。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.7,
+    "agent_reason": "仅标题；大模型训练框架，非Agent应用落地",
+    "relevance_confidence": "low"
   },
   {
     "id": "c5d60a80523758d8",
@@ -532,10 +575,12 @@
     "outline": [],
     "summary": "戴上 PICO Space Pro，AI 生成视频不再只是屏幕里的一段画面。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；PICO AI画质增强，与Agent无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "713bd928170bb098",
@@ -546,9 +591,16 @@
     "published_at": "2026-12-10T20:06:00+08:00",
     "outline": [],
     "summary": "当 Agent 从回答问题走向交付任务，存储需要同时满足用户体验、运行时状态接续和平台规模化供给三类要求：",
-    "tags": [],
+    "tags": [
+      "infra"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.96,
+    "agent_reason": "仅标题；明确面向AI Agent的文件工作区",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "b54581ab15cad32c",
@@ -561,7 +613,11 @@
     "summary": "OpenViking 2026-12-10 20:06 北京",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.68,
+    "agent_reason": "仅标题；内容理解大模型SOTA，未指向Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "5ea13b4c843d9921",
@@ -592,9 +648,17 @@
     "published_at": "2026-12-10T18:01:00+08:00",
     "outline": [],
     "summary": "关于算法、数据与 infra 的思考",
-    "tags": [],
+    "tags": [
+      "agent评测",
+      "多智能体"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.95,
+    "agent_reason": "仅标题；明确讨论Agent Swarm与Verifier",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "f1bccad0ef5cd221",
@@ -935,10 +999,12 @@
     "outline": [],
     "summary": "原创 字节跳动服务器 2026-12-09 21:50 北京",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.98,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；服务器安全认证，与Agent无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "7e80c0b5df8a500f",
@@ -949,9 +1015,16 @@
     "published_at": "2026-12-09T21:50:00+08:00",
     "outline": [],
     "summary": "原创 AgentKit 2026-12-09 21:50 北京",
-    "tags": [],
+    "tags": [
+      "agent评测"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.97,
+    "agent_reason": "仅标题；Agent观测评测一体化实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "6f489ec61ce443f9",
@@ -1096,10 +1169,12 @@
     "outline": [],
     "summary": "一张概念图，或一个高模，最快 15 秒得到可直接进入引擎的美术级低模。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；3D美术低模生成，非Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "d04f3fbbcb48ce1e",
@@ -1150,9 +1225,16 @@
     "published_at": "2026-12-08T18:28:00+08:00",
     "outline": [],
     "summary": "Agent Plan 2026-12-08 18:28 北京",
-    "tags": [],
+    "tags": [
+      "多智能体"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.96,
+    "agent_reason": "仅标题；Agent Plan与CUA多任务执行",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "08c54d6da14af0b8",
@@ -1163,9 +1245,16 @@
     "published_at": "2026-12-08T18:28:00+08:00",
     "outline": [],
     "summary": "原创 OpenViking 2026-12-08 18:28 北京",
-    "tags": [],
+    "tags": [
+      "RAG与记忆"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.96,
+    "agent_reason": "仅标题；讨论AI Agent演进与上下文底座",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "a419b9eb593740d2",
@@ -1306,9 +1395,16 @@
     "published_at": "2026-12-08T15:24:00+08:00",
     "outline": [],
     "summary": "本次实践完成了实例连接和群聊消息收发验证。后续可以围绕真实业务任务，进一步验证多 Agent 分工和结果交付，重点核对工具可用性、权限范围与结果质量。",
-    "tags": [],
+    "tags": [
+      "多智能体"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.96,
+    "agent_reason": "仅标题；自持Agent接入与纳管实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "ea93d8c0def25206",
@@ -1343,10 +1439,12 @@
     "outline": [],
     "summary": "欢迎体验",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.9,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；视频生成大模型发布，非Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "c15a577963697406",
@@ -1374,9 +1472,17 @@
     "published_at": "2026-12-07T19:03:00+08:00",
     "outline": [],
     "summary": "从持续运营中积累资产，沉淀可复用的方法。",
-    "tags": [],
+    "tags": [
+      "多智能体",
+      "产品与落地"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.95,
+    "agent_reason": "标题明确为企业多智能体协作实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "7664b92c380aa74d",
@@ -1414,10 +1520,12 @@
     "outline": [],
     "summary": "",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.35,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题且语义含糊，未指向Agent工程",
+    "relevance_confidence": "low"
   },
   {
     "id": "f6df7d8fb1daea79",
@@ -1428,9 +1536,16 @@
     "published_at": "2026-12-05T11:08:00+08:00",
     "outline": [],
     "summary": "欢迎使用 AgentScope 2.1.0-beta2。",
-    "tags": [],
+    "tags": [
+      "多智能体"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "标题明确为Super-agent企业级架构实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "39d7b38c900106a7",
@@ -1487,10 +1602,12 @@
     "outline": [],
     "summary": "今日，阿里开源 Qwen4 系列首款中小尺寸模型 Qwen4-35B-A3B 。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.75,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，模型开源发布，非Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "d5218eda21b77e4d",
@@ -1535,10 +1652,12 @@
     "outline": [],
     "summary": "本次分享由腾讯新闻的苏扬老师，为我们分享黎曼猜想背后的数学突破、AI 发展与信任思考。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.65,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，数学与AI思辨，非Agent工程",
+    "relevance_confidence": "low"
   },
   {
     "id": "ba76541d26dfd67b",
@@ -1549,9 +1668,16 @@
     "published_at": "2026-12-03T20:16:00+08:00",
     "outline": [],
     "summary": "“可读性”问题有可能只是过渡期的阵痛。",
-    "tags": [],
+    "tags": [
+      "agent评测"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "标题明确讨论Agent输出质量问题",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "d5f91d90f21b2381",
@@ -1562,9 +1688,16 @@
     "published_at": "2026-12-03T18:01:00+08:00",
     "outline": [],
     "summary": "本文聚焦如何把真实故障做成一道可信的题，构建基于自己业务的高质量评测集",
-    "tags": [],
+    "tags": [
+      "agent评测"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.95,
+    "agent_reason": "标题明确为RCA Agent评测集构建",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "de36fe52e98bf5a4",
@@ -1575,9 +1708,16 @@
     "published_at": "2026-12-03T18:00:00+08:00",
     "outline": [],
     "summary": "企业知识 Agent 的回答，很大程度上取决于检索结果。资料是否与问题相关、是否适用于当前设备，都会影响后续判断。",
-    "tags": [],
+    "tags": [
+      "RAG与记忆"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "标题明确为企业知识Agent检索实战",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "f670a36953791840",
@@ -1590,7 +1730,11 @@
     "summary": "",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.55,
+    "agent_reason": "仅标题，为论坛议程，非Agent技术内容",
+    "relevance_confidence": "low"
   },
   {
     "id": "7a484aae362d4d9a",
@@ -1745,7 +1889,11 @@
     "summary": "OpenViking 2026-12-02 19:06 北京",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.45,
+    "agent_reason": "仅标题，记忆评测未明确指向Agent",
+    "relevance_confidence": "low"
   },
   {
     "id": "f6806b4a8c416db8",
@@ -1825,10 +1973,13 @@
     "outline": [],
     "summary": "AutoWonder + Context Lake + AgentCore。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.8,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "首段含AgentCore，企业智能体平台发布",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "3193c3b4d584023e",
@@ -1933,9 +2084,17 @@
     "published_at": "2026-12-01T18:21:00+08:00",
     "outline": [],
     "summary": "为支撑 QCA 日任务量的增长，我们重构了编排与沙箱基础设施",
-    "tags": [],
+    "tags": [
+      "infra",
+      "工具调用与MCP"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.95,
+    "agent_reason": "标题明确为云端托管智能体架构",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "29967f80314ddc9d",
@@ -1965,9 +2124,17 @@
     "published_at": "2026-12-01T18:00:00+08:00",
     "outline": [],
     "summary": "基于 AgentKit 的企业级 Skill 交付实践",
-    "tags": [],
+    "tags": [
+      "工具调用与MCP",
+      "产品与落地"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "标题明确为AgentKit企业级交付实战",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "7695f1fdc7cb5232",
@@ -2002,11 +2169,16 @@
     "intro": "各自手搓 while 循环、拼 Prompt、写正则兜底的阶段已经过去了。",
     "outline": [],
     "summary": "各自手搓 while 循环、拼 Prompt、写正则兜底的阶段已经过去了。",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "产品与落地"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.75,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "首段谈Prompt与循环编排，属Agent工程设计",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "fa8e90c9929175d5",
@@ -2047,7 +2219,11 @@
     "summary": "12 月 2 日至 3 日，上海·西岸艺术中心",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.55,
+    "agent_reason": "仅标题，AI Coding 活动议程预告，非 Agent 技术内容",
+    "relevance_confidence": "low"
   },
   {
     "id": "3e24724a5aa4327e",
@@ -2058,9 +2234,17 @@
     "published_at": "2026-11-30T17:35:00+08:00",
     "outline": [],
     "summary": "团队可从 GitHub Issue 开始，分工完成分析、开发和独立测试，交付测试报告与待审核 PR。",
-    "tags": [],
+    "tags": [
+      "多智能体",
+      "coding-agent"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "仅标题，明确为自动化 AI 研发团队 Agent 部署",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "c7dbbc6be4f45a51",
@@ -2109,9 +2293,17 @@
       "参考链接："
     ],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
-    "tags": [],
+    "tags": [
+      "coding-agent",
+      "RAG与记忆"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "仅标题，Agent 知识库与 AI Coding 实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "5d58f48777b20b68",
@@ -2169,10 +2361,12 @@
     "outline": [],
     "summary": "原创 STE 固件研发团队 2026-11-27 18:17 北京",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，SSD 固件与存储调度，与 Agent 无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "d481e265899ff845",
@@ -2222,10 +2416,11 @@
     ],
     "summary": "如果它正在排队，跟随等待通常更合理；如果它在路边卸货、占住了行驶空间，车辆就需要寻找绕行机会。即使判断需要绕行，也要继续考虑：对向有没有来车，旁边是否有行人，现在行动会带来什么后果。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.7,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "自动驾驶认知决策模型，非 LLM/Agent 应用"
   },
   {
     "id": "32943ef63c04a9ac",
@@ -2294,7 +2489,12 @@
     "summary": "欢迎体验！",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.85,
+    "agent_reason": "仅标题，千问智能体接入支付宝生态",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "5d8e8d9068636307",
@@ -2330,7 +2530,12 @@
     "summary": "阿里巴巴与业界专家共同起草了 Deferred Token Response（DTR）规范，目前该规范草案已被 OAuth 工作组正式采纳",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.85,
+    "agent_reason": "仅标题，智能体身份与授权规范",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "646f5a7ad04e24ce",
@@ -2402,10 +2607,12 @@
     ],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.55,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，代码范式与 AI 协作成本，偏开发实践",
+    "relevance_confidence": "low"
   },
   {
     "id": "a80e1903847ed64f",
@@ -2477,7 +2684,11 @@
     "summary": "用户搜索内容时，既可能用自然语言描述问题，也可能直接输入关键词。向量检索按语义相似度匹配文本，即使用词不同，也能找到意思相近的内容。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.7,
+    "agent_reason": "仅标题，向量库关键词检索，非 Agent 应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "35fa302a8f10d313",
@@ -2531,9 +2742,16 @@
     "published_at": "2026-11-25T16:46:00+08:00",
     "outline": [],
     "summary": "AgentCore 托管 Harness 现已支持一键开启记忆，知识库，连接器。现在，从一个业务场景开始，为你的 Agent 接入所需的上下文。",
-    "tags": [],
+    "tags": [
+      "RAG与记忆"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.95,
+    "agent_reason": "仅标题，Agent 上下文工程与记忆知识库",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "bf4434fae9b35d9a",
@@ -2613,10 +2831,12 @@
     "outline": [],
     "summary": "11月24日，小米集团发布2026年第三季度业绩公告。本季度小米各业务稳中求进：总营收1072亿元，再超千亿；集团毛利率环比改善，经营质量稳步提升。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.98,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，公司财报，与 Agent 无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "3840a357f23b33ec",
@@ -2672,9 +2892,16 @@
     "published_at": "2026-11-24T10:07:00+08:00",
     "outline": [],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
-    "tags": [],
+    "tags": [
+      "工具调用与MCP"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "仅标题，业务 Agent 技能路由落地实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "ed16b801bb797119",
@@ -2687,10 +2914,12 @@
     "outline": [],
     "summary": "8 项核心特性以及大量功能增强与问题修复，128 个 PR，48位贡献者",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.6,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，沙箱调度发布，未明确 Agent 场景",
+    "relevance_confidence": "low"
   },
   {
     "id": "da0aca140ad2a548",
@@ -2757,11 +2986,16 @@
     "intro": "消耗 Token 的主体，正在从触发任务的人，变成自主运行的 Agent。",
     "outline": [],
     "summary": "消耗 Token 的主体，正在从触发任务的人，变成自主运行的 Agent。",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "infra"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.85,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，Durable Harness 支撑常驻自主 Agent",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "5d7cfd13e2f1ade2",
@@ -2772,9 +3006,16 @@
     "published_at": "2026-11-20T19:05:00+08:00",
     "outline": [],
     "summary": "AgentTeams 最近的三个版本：1.2.6 让执行过程更清楚，1.2.7 让安装和运行时选择更方便，1.",
-    "tags": [],
+    "tags": [
+      "多智能体"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.85,
+    "agent_reason": "标题明确为Agent团队协作工作台",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "ddbbebd23cd88025",
@@ -2914,7 +3155,11 @@
     "summary": "原创 OpenViking 2026-11-19 18:00 北京",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.8,
+    "agent_reason": "3D理解模型与行业Benchmark，非Agent",
+    "relevance_confidence": "low"
   },
   {
     "id": "8249a37d543e0b8f",
@@ -3493,9 +3738,17 @@
     "published_at": "2026-11-13T14:24:00+08:00",
     "outline": [],
     "summary": "AI Coding 多源订阅降本实践。",
-    "tags": [],
+    "tags": [
+      "coding-agent",
+      "模型与推理"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.72,
+    "agent_reason": "AI Coding大规模LLM应用落地实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "20a1116393d82c00",
@@ -3537,11 +3790,17 @@
     "intro": "关于企业内部 AI 研发提效的、为什么选择做这些事，以及在业务域中实际效果如何，本文或许能够提供一些经验和参考",
     "outline": [],
     "summary": "关于企业内部 AI 研发提效的、为什么选择做这些事，以及在业务域中实际效果如何，本文或许能够提供一些经验和参考",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "coding-agent",
+      "产品与落地"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.62,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "企业级AI研发提效属LLM应用落地",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "2dbf35157f84bddb",
@@ -3573,10 +3832,12 @@
     "outline": [],
     "summary": "AI短片做到头，为什么还是做不出一部AI长片？ 创作路上的一些坎，卡住了短片玩家：叙事，撑不住。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.72,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "AI短片创作，非Agent工程",
+    "relevance_confidence": "low"
   },
   {
     "id": "11c1a980ab887b56",
@@ -3653,10 +3914,12 @@
     "outline": [],
     "summary": "欢迎大家抢先体验！",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.7,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "大模型发布与平台套餐，非应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "cb8cc195143e2a11",
@@ -3756,10 +4019,12 @@
     "outline": [],
     "summary": "今日，千问AI平台上调Token Plan个人版订阅额度，Lite、Essential、Standard三档套餐月费不变，月度额度提升约74%至78%。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.75,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "订阅额度调整，商业公告非技术",
+    "relevance_confidence": "low"
   },
   {
     "id": "cdfaa63f3cc2ae7d",
@@ -4029,10 +4294,12 @@
     "outline": [],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.5,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，AI质量工程语义含糊",
+    "relevance_confidence": "low"
   },
   {
     "id": "04d0a54d321c18ef",
@@ -4065,11 +4332,16 @@
     "intro": "近日，阿里云正式发布面向专业机构投资者的AI投研工作台Qovest。",
     "outline": [],
     "summary": "近日，阿里云正式发布面向专业机构投资者的AI投研工作台Qovest。",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "产品与落地"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.75,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "AI投研工作台充当AI研究员，Agent类应用",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "b7f74bf560320c81",
@@ -4121,11 +4393,16 @@
     "intro": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
     "outline": [],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "工具调用与MCP"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.7,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "Skill路由优化属Agent技能工程",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "7c674a30cf10b5f5",
@@ -4317,9 +4594,16 @@
     "published_at": "2026-10-28T10:04:00+08:00",
     "outline": [],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
-    "tags": [],
+    "tags": [
+      "agent评测"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.95,
+    "agent_reason": "标题明确Agent评测体系实践",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "9d8b1bcffe833bbd",
@@ -4331,11 +4615,17 @@
     "intro": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
     "outline": [],
     "summary": "文章内容基于作者个人技术实践与独立思考，旨在分享经验，仅代表个人观点。",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "coding-agent",
+      "RAG与记忆"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.85,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "Codex Harness为编码Agent架构与记忆",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "769bc02c0e150de1",
@@ -4536,10 +4826,12 @@
     "outline": [],
     "summary": "",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.85,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "会议预告，无关Agent",
+    "relevance_confidence": "low"
   },
   {
     "id": "252d34e9bddf47a4",
@@ -4552,7 +4844,12 @@
     "summary": "千问 AI Arena 第二期正式上线：打造你的智能选购顾问千问 AI Arena 是由千问 AI 平台推出",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.9,
+    "agent_reason": "标题明确消费决策助手Agent任务",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "38d8cbc4aeb15316",
@@ -4589,10 +4886,12 @@
     "outline": [],
     "summary": "",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.4,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，模型开源发布，未指向Agent或LLM应用落地",
+    "relevance_confidence": "low"
   },
   {
     "id": "f1ea6968e1447ee6",
@@ -4632,10 +4931,16 @@
       "结论"
     ],
     "summary": "搜索和推荐场景中想要使用语言模型提高在线效果，往往面临着在线极低延迟的约束，现有通用大模型推理引擎并非在这一延迟约束下设计，因此本文从「具有确定 decode 次数上界的请求」这一工作负载出发，重新设计在线执行路径：以静态 DAG 组织完整业务请求，结合 AOTInductor 编译、Packed Prefill、请求内 K/V 共享及选择性 FP8，系统性…",
-    "tags": [],
+    "tags": [
+      "模型与推理",
+      "infra"
+    ],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance",
-    "intro": "搜索和推荐场景中想要使用语言模型提高在线效果，往往面临着在线极低延迟的约束，现有通用大模型推理引擎并非在这一延迟约束下设计，因此本文从「具有确定 decode 次数上界的请求」这一工作负载出发，重新设计在线执行路径：以静态 DAG 组织完整业务请求，结合 AOTInductor 编译、Packed Prefill、请求内 K/V 共享及选择性 FP8，系统性压缩调度与计算开销。"
+    "tag_status": "done",
+    "intro": "搜索和推荐场景中想要使用语言模型提高在线效果，往往面临着在线极低延迟的约束，现有通用大模型推理引擎并非在这一延迟约束下设计，因此本文从「具有确定 decode 次数上界的请求」这一工作负载出发，重新设计在线执行路径：以静态 DAG 组织完整业务请求，结合 AOTInductor 编译、Packed Prefill、请求内 K/V 共享及选择性 FP8，系统性压缩调度与计算开销。",
+    "is_agent": true,
+    "agent_confidence": 0.62,
+    "agent_reason": "LLM在线推理引擎工程落地，属于LLM应用与部署"
   },
   {
     "id": "1db3047f04335ef5",
@@ -4699,10 +5004,12 @@
     "outline": [],
     "summary": "从一句描述生成一张图片，再通过自然语言继续修改，让创意成为可以反复打磨的作品。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.6,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，图像生成编辑API，非Agent或LLM应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "5a670b1ee24dbda1",
@@ -4715,7 +5022,11 @@
     "summary": "当前HOMURA已经大规模应用于bilibili视频原声翻译场景中，为实现高质量、高合规性的时间受限翻译提供了可行的技术路径。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.5,
+    "agent_reason": "仅标题，翻译模型强化学习优化，偏模型训练非Agent",
+    "relevance_confidence": "low"
   },
   {
     "id": "8eb077ab845e592e",
@@ -4771,10 +5082,12 @@
     "outline": [],
     "summary": "",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.4,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，通用模型升级，无Agent或应用落地信息",
+    "relevance_confidence": "low"
   },
   {
     "id": "f368f13cff651395",
@@ -4785,9 +5098,16 @@
     "published_at": "2026-09-25T16:33:00+08:00",
     "outline": [],
     "summary": "为Agent而生的全新服务方式",
-    "tags": [],
+    "tags": [
+      "产品与落地"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.85,
+    "agent_reason": "仅标题但明确为Agent而生的平台服务",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "a4dd89f21b75de62",
@@ -4861,10 +5181,12 @@
     "outline": [],
     "summary": "",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.7,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，图像设计生成模型，非Agent",
+    "relevance_confidence": "low"
   },
   {
     "id": "74361e0efa517613",
@@ -5006,7 +5328,11 @@
     "summary": "",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.45,
+    "agent_reason": "仅标题，大模型数据验证效率工程，非Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "292a44c864089411",
@@ -5328,10 +5654,12 @@
     "outline": [],
     "summary": "原创 Index 语音团队 2026-08-17 15:00 上海",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.8,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，语音合成模型，非Agent或LLM应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "473237d485c325cf",
@@ -5487,7 +5815,11 @@
     "summary": "通过框架迁移、模型调优与性能优化，实现精排模型scaling up下效果、性能同步提升",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.85,
+    "agent_reason": "仅标题，广告CVR模型升级，传统推荐方向",
+    "relevance_confidence": "low"
   },
   {
     "id": "4d19edb55aaa29c5",
@@ -5500,10 +5832,12 @@
     "outline": [],
     "summary": "",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，招聘信息，与技术无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "cf8524a8a5bf65d8",
@@ -5548,10 +5882,12 @@
     "outline": [],
     "summary": "扩散采样不是在平直空间里走直线，而是在模型学到的弯曲特征流形上前进。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.85,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题，扩散模型采样加速，非Agent或LLM应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "09e62eb15568147b",
@@ -6114,12 +6450,14 @@
     "outline": [],
     "summary": "本次大赛依托快手自研OneReason–0.8B模型与产业资源，邀请顶尖青年人才共探生成式推荐大模型创新方案！",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.55,
     "robots_exception": false,
     "manual_status": "",
-    "collected_at": "2026-12-13T01:34:52+08:00"
+    "collected_at": "2026-12-13T01:34:52+08:00",
+    "agent_reason": "仅标题，生成式推荐比赛征集，非Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "85eb89f153c9d688",
@@ -6171,7 +6509,11 @@
     "summary": "这项工作已被 ACL 2026 Main Conference 收录，是bilibili Index LLM Team在UGC内容理解方向的最新成果。",
     "tags": [],
     "collected_at": "2026-12-13T00:15:14+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.55,
+    "agent_reason": "仅标题，LLM用于UGC视频评估的论文，非Agent应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "be4f32b2ca163fe5",
@@ -6441,9 +6783,16 @@
     "published_at": "2026-05-27T12:00:00+08:00",
     "outline": [],
     "summary": "本文围绕一个核心问题展开：如何让AI助手从“输出文字”进化到“生成界面”？",
-    "tags": [],
+    "tags": [
+      "产品与落地"
+    ],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.72,
+    "agent_reason": "仅标题；大模型生成可交互界面，属LLM应用",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "bc946b238d159ccc",
@@ -6456,10 +6805,12 @@
     "outline": [],
     "summary": "爱奇艺2025年专利成绩单",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；专利成绩单，与Agent无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "4763d605f212c1bf",
@@ -6544,11 +6895,16 @@
     "intro": "我们从 prompt 工程演进 Harness Engineering，做了一系列智能开发工作流，让AI能够帮助我们执行跨越整个研发生命周期的长任务。",
     "outline": [],
     "summary": "我们从 prompt 工程演进 Harness Engineering，做了一系列智能开发工作流，让AI能够帮助我们执行跨越整个研发生命周期的长任务。",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "coding-agent"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.88,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "AI智能开发工作流执行长任务，属Agent工程",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "c69cf679a79acfbc",
@@ -6659,10 +7015,12 @@
     "outline": [],
     "summary": "基于华为最新仓颉编程语言，实现鸿蒙生态图片高效加载的完整实践解析",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；图片库加载性能优化，非LLM",
+    "relevance_confidence": "low"
   },
   {
     "id": "2c2d2887fae2dbee",
@@ -6770,10 +7128,12 @@
     "outline": [],
     "summary": "本文基于NVIDIA场景，通过分析阐述业内隔离技术方案，引出他们的优势与缺陷，进而提出B站在隔离技术上的改进思路。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.92,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；GPU隔离技术，属基础设施",
+    "relevance_confidence": "low"
   },
   {
     "id": "0b382d175d41eabc",
@@ -6815,10 +7175,12 @@
     "outline": [],
     "summary": "10项优秀技术专利火热出炉！",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；专利评选公告，无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "b9370e7d9a3ddce9",
@@ -6894,7 +7256,11 @@
     "summary": "指令微调（Instruction Tuning）已经成为大语言模型落地前的“最后一公里”。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.55,
+    "agent_reason": "仅标题；微调数据选择算法，非Agent应用落地",
+    "relevance_confidence": "low"
   },
   {
     "id": "80cc75d367227586",
@@ -7085,10 +7451,12 @@
     "outline": [],
     "summary": "这篇文章将介绍B站是怎么使用 Compose Navigation3 进行页面的宽屏适配，并解决其中遇到的问题的。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；Compose页面适配，纯客户端",
+    "relevance_confidence": "low"
   },
   {
     "id": "021a2cb4c41671c4",
@@ -7134,10 +7502,12 @@
     "outline": [],
     "summary": "多媒体中台在B站主要负责剪辑、拍摄、直播等业务场景的动效渲染，开发维护的SDK在后文统一称为特效SDK。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.8,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；特效渲染SDK与动效平台，非LLM",
+    "relevance_confidence": "low"
   },
   {
     "id": "f66efb1d0ee3fc34",
@@ -7217,10 +7587,12 @@
     "outline": [],
     "summary": "大咖导师团坐镇、行业顶尖模型加持!",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.85,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；创作营招募活动，非技术实践",
+    "relevance_confidence": "low"
   },
   {
     "id": "9d881b6a087b95a2",
@@ -7380,10 +7752,12 @@
     "outline": [],
     "summary": "算法、AI相关岗位机会多多！",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.95,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；招聘信息，无关",
+    "relevance_confidence": "low"
   },
   {
     "id": "14f29ba308943927",
@@ -7483,10 +7857,12 @@
     "outline": [],
     "summary": "回望B站富文本编辑器的演进史，我们经历了一个从“无”到“有”，再从“有”到“优”的过程。",
     "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.9,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；富文本编辑器技术，非LLM",
+    "relevance_confidence": "low"
   },
   {
     "id": "526fad55f7a71668",
@@ -7628,7 +8004,11 @@
     "summary": "本文分享B站在视频生成模型推理优化中的一系列实践，重点围绕分块自回归视频模型在序列并行场景下的计算与通信优化展开。",
     "tags": [],
     "collected_at": "2026-12-13T01:05:30+08:00",
-    "tag_status": "pending_relevance"
+    "tag_status": "done",
+    "is_agent": false,
+    "agent_confidence": 0.75,
+    "agent_reason": "仅标题；视频生成推理优化，非LLM应用",
+    "relevance_confidence": "low"
   },
   {
     "id": "0a50a05edafc5de1",
@@ -7673,8 +8053,10 @@
       "预估阶段"
     ],
     "summary": "利用大语言模型构建动态用户知识图谱，通过两跳推理挖掘用户潜在兴趣，结合对比学习双塔模型实现高效召回，有效提升推荐新颖性与多样性，已推全上线并取得显著业务收益，助力提升用户体验。",
-    "tags": [],
-    "tag_status": "pending_tag",
+    "tags": [
+      "推荐系统"
+    ],
+    "tag_status": "done",
     "is_agent": true,
     "agent_confidence": 0.9,
     "collected_at": "2026-12-13T01:16:51+08:00",
@@ -7831,11 +8213,16 @@
     "intro": "当AI已经成为研发标配，你还在用传统方式敲代码吗?",
     "outline": [],
     "summary": "当AI已经成为研发标配，你还在用传统方式敲代码吗?",
-    "tags": [],
-    "tag_status": "pending_relevance",
-    "is_agent": null,
-    "agent_confidence": null,
-    "collected_at": "2026-12-13T01:16:51+08:00"
+    "tags": [
+      "coding-agent"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.68,
+    "collected_at": "2026-12-13T01:16:51+08:00",
+    "agent_reason": "仅标题；AI编码工具研发实践，LLM应用落地",
+    "confidence": "low",
+    "relevance_confidence": "low"
   },
   {
     "id": "638323d87a8c3ec8",
@@ -7848,8 +8235,10 @@
     "intro": "引言：生成式推荐作为推荐系统领域一个蓬勃发展的新范式，为整个领域带来了新的思路和机遇。它在处理复杂语义、提升推荐多样性、突破效果天花板以及优化系统架构方面展现出巨大潜力，但同时也给训练引擎带来新要求与",
     "outline": [],
     "summary": "引言：生成式推荐作为推荐系统领域一个蓬勃发展的新范式，为整个领域带来了新的思路和机遇。它在处理复杂语义、提升推荐多样性、突破效果天花板以及优化系统架构方面展现出巨大潜力，但同时也给训练引擎带来新要求与",
-    "tags": [],
-    "tag_status": "pending_tag",
+    "tags": [
+      "推荐系统"
+    ],
+    "tag_status": "done",
     "is_agent": true,
     "agent_confidence": 0.86,
     "robots_exception": false,
