@@ -177,6 +177,9 @@ def main():
             page.wait_for_selector(".card")
             check("旧 #/topics 链接重定向首页", page.evaluate("window.location.hash") in ("#/", ""))
             check("主题页组件已移除", page.locator(".topics-page").count() == 0)
+            page.goto(f"{base}topics/", wait_until="networkidle")
+            page.wait_for_selector(".card")
+            check("旧 /topics 路径重定向首页", page.evaluate("window.location.hash") in ("#/", ""))
 
             # 12. 本地收藏抽屉
             page.locator("button.ghost-btn").filter(has_text="本地收藏").click()

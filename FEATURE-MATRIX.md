@@ -32,7 +32,7 @@ cd .. && python3 tests/ui_matrix.py
 | 16 | 贴链接页 | `SubmitPage`（懒加载） | 检查 `#/submit` 路由与 lazy import | 导航后 `.submit-page` 出现，且加载 SubmitPage chunk | 通过 |
 | 17 | 单篇文章入库 Issue | `SubmitPage` URL 解析 + `issue.href` | 检查 `AGENTHOT_URL` 模板与 `URLSearchParams` | 输入美团链接后出现来源提示，Issue href 含 `AGENTHOT_URL` | 通过（未真实提交） |
 | 18 | 微信单篇提示 | `SubmitPage` `isWechat` 分支 | 检查 `mp.weixin.qq.com` 正则与提示文案 | 输入微信链接后出现「只对这一条链接」提示 | 通过 |
-| 19 | 旧主题页链接兼容 | `App.currentRoute` | 检查 `#/topics` 归一为 `#/`，无主题页组件/入口 | 访问 `#/topics` 后显示首页、hash 变为 `#/`，导航无「主题」 | 通过 |
+| 19 | 旧主题页链接兼容 | `App.currentRoute`、`web/public/topics/index.html` | 检查 `#/topics` 归一为 `#/`，`/topics/` 静态跳转页 | 访问 `#/topics` 与 `/topics/` 均显示首页、hash 变为 `#/`，导航无「主题」 | 通过 |
 | 20 | 每日抓取 / 构建 / 发布 | `.github/workflows/crawl-deploy.yml` | 检查 crawl → sync-data → build → docs → EdgeOne 步骤 | 不执行真实抓取；本地构建产物验证 | 静态 |
 | 21 | Issue 补录快速通路 | `.github/workflows/ingest-issue.yml` | 检查 `build-articles.mjs` + `build-site-meta.mjs` 写入 `docs/data` | 不触发 Actions；脚本本地可运行 | 静态 |
 | 22 | 收藏 Issue 同步 | `.github/workflows/favorites.yml` | 检查 `crawler.favorites` → 重新构建 | 不触发 Actions；`tests/test_favorites.py` 覆盖 | 单测 |
