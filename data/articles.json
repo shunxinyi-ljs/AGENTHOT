@@ -1,5 +1,29 @@
 [
   {
+    "id": "180942217b659a8a",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "account": "",
+    "title": "AiNative 时代，重塑研发团队的“注意力机制”｜AICon北京",
+    "url": "https://www.infoq.cn/article/k8Pa7iX4G8FVdmioRy9p",
+    "published_at": "2026-12-13T23:00:00+08:00",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。",
+    "outline": [],
+    "summary": "Agent 工程已进入真实生产环境验证阶段，需关注系统规模、人工介入比、运行成本与失败归因。",
+    "tags": [
+      "产品与落地",
+      "agent评测"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.97,
+    "agent_reason": "首段明确讨论Agent进入企业流程及权限成本风险管理",
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-13T19:38:24+08:00",
+    "favorite": false
+  },
+  {
     "id": "ce4394ea49988024",
     "company": "InfoQ",
     "source": "InfoQ 中文站 RSS",
