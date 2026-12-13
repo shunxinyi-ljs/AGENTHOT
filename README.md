@@ -96,7 +96,7 @@ npm run build                 # 输出 web/dist
 npm run preview               # 预览构建结果
 ```
 
-`VITE_GITHUB_REPO` 只影响「贴链接」页生成的 Issue 地址。GitHub Actions 构建时会自动注入 `${{ github.repository }}`，无需在仓库里写死。
+`VITE_GITHUB_REPO` 只影响「贴链接」页、收藏与删除生成的 Issue 地址，默认值为 `shunxinyi-ljs/AGENTHOT`。GitHub Actions 构建时会自动注入 `${{ github.repository }}`，fork 后无需改代码。
 
 ## 数据格式
 

@@ -41,7 +41,7 @@ export default function SubmitPage({ repo, onToast, companies }) {
   const host = hostOf(url)
   const hint = hintFor(url)
   const isWechat = /mp\.weixin\.qq\.com/i.test(url)
-  const repoReady = Boolean(repo) && !repo.startsWith('YOUR_GITHUB_NAME')
+  const repoReady = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo || '')
   const companyNames = useMemo(
     () => (companies || []).map((item) => item.name).filter(Boolean),
     [companies],
@@ -163,8 +163,8 @@ export default function SubmitPage({ repo, onToast, companies }) {
 
           {!repoReady ? (
             <p className="field-warn">
-              当前仓库地址是占位符 <code>{repo}</code>。部署前请在 <code>web/.env</code> 里设置
-              <code>VITE_GITHUB_REPO=你的用户名/AGENTHOT</code> 并重新构建。
+              当前仓库地址无效 <code>{repo || '（空）'}</code>。部署前请在 <code>web/.env</code> 里设置
+              <code>VITE_GITHUB_REPO=用户名/AGENTHOT</code> 并重新构建。
             </p>
           ) : null}
 

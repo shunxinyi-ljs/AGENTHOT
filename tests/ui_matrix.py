@@ -24,6 +24,8 @@ sys.path.insert(0, str(ROOT))
 from crawler.deleted import filter_deleted, load_tombstones  # noqa: E402
 
 FAILURES = []
+EXPECTED_REPO = "shunxinyi-ljs/AGENTHOT"
+EXPECTED_ISSUE_PREFIX = f"https://github.com/{EXPECTED_REPO}/issues/new?"
 
 
 def check(name, condition, detail=""):
@@ -136,6 +138,7 @@ def main():
             check("收藏进入待提交", "待提交 1 条" in page.locator(".pending-pill").inner_text())
             submit_link = page.locator("a.primary-btn").filter(has_text="提交收藏")
             check("提交收藏生成 Issue 链接", submit_link.count() == 1 and "issues/new" in submit_link.get_attribute("href"))
+            check("收藏 Issue 指向实际仓库", submit_link.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX), submit_link.get_attribute("href"))
             check("Issue 链接包含收藏指令", "favorites-sync" in submit_link.get_attribute("href"))
 
             # 6. 刷新后待提交队列仍在
@@ -188,6 +191,7 @@ def main():
                 "提交删除生成 Issue 链接",
                 delete_link.count() == 1 and "issues/new" in delete_link.get_attribute("href"),
             )
+            check("删除 Issue 指向实际仓库", delete_link.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX), delete_link.get_attribute("href"))
             check("Issue 链接包含删除指令", "deleted-sync" in delete_link.get_attribute("href"))
             deleted_cache = page.evaluate(
                 "JSON.parse(localStorage.getItem('agenthot:deleted-queue:v1') || 'null')"
@@ -215,6 +219,7 @@ def main():
             check("识别文章链接", "tech.meituan.com" in page.locator(".field-ok").first.inner_text())
             issue_anchor = page.locator("a.primary-btn").filter(has_text="打开 GitHub Issue")
             check("生成补录 Issue", issue_anchor.count() == 1 and "AGENTHOT_URL" in issue_anchor.get_attribute("href"))
+            check("补录 Issue 指向实际仓库", issue_anchor.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX), issue_anchor.get_attribute("href"))
             url_input.fill("https://mp.weixin.qq.com/s/abcdefg")
             check("微信单篇提示", any("只对这一条链接" in text for text in page.locator(".field-ok").all_inner_texts()))
 

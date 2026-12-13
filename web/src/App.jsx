@@ -15,7 +15,7 @@ const META_CACHE_KEY = 'agenthot:meta:v1'
 const DETAILS_CACHE_KEY = 'agenthot:articles-details:v1'
 const BASE = import.meta.env.BASE_URL || './'
 const DATA_VERSION = __DATA_VERSION__
-export const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'YOUR_GITHUB_NAME/AGENTHOT'
+export const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || 'shunxinyi-ljs/AGENTHOT'
 
 async function fetchJSON(path) {
   const resp = await fetch(`${BASE}${path}`, { cache: 'no-cache' })
