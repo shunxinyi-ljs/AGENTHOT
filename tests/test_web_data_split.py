@@ -23,9 +23,17 @@ INDEX_FIELDS = {
     "tag_status",
     "favorite",
     "is_agent",
+    "confidence",
 }
 DETAIL_FIELDS = {"id", "intro", "outline"}
-NOT_USED_BY_WEB = {"agent_confidence", "robots_exception", "manual_status", "account"}
+NOT_USED_BY_WEB = {
+    "agent_confidence",
+    "agent_reason",
+    "relevance_confidence",
+    "robots_exception",
+    "manual_status",
+    "account",
+}
 
 
 class WebDataSplitTest(unittest.TestCase):

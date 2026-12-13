@@ -480,6 +480,9 @@ def crawl_all(args: argparse.Namespace) -> int:
             item["agent_confidence"] = old.get("agent_confidence")
             item["agent_reason"] = old.get("agent_reason", "")
             item["tag_status"] = old.get("tag_status")
+            for key in ("confidence", "relevance_confidence"):
+                if old.get(key):
+                    item[key] = old[key]
         else:
             to_classify.append(item)
 
@@ -575,7 +578,8 @@ def ingest_single(args: argparse.Namespace) -> int:
             k: candidate.get(k)
             for k in (
                 "id", "company", "source", "account", "title", "url", "published_at",
-                "intro", "tags", "tag_status", "manual_status", "robots_exception",
+                "intro", "tags", "tag_status", "confidence", "relevance_confidence",
+                "manual_status", "robots_exception",
             )
         },
         "merge": merge_stats,

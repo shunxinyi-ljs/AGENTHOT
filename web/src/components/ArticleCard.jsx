@@ -31,6 +31,7 @@ export default function ArticleCard({
   const queued = Boolean(pendingAction)
   const favLabel = queued ? '已加入待提交' : favorite ? '取消收藏' : '收藏'
   const tags = article.tags || []
+  const lowConfidence = article.confidence === 'low'
   const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
   const intro = detail?.intro || article.intro || article.summary || ''
@@ -127,6 +128,11 @@ export default function ArticleCard({
 
       {!pending && !tip && tags.length ? (
         <div className="card-tags">
+          {lowConfidence ? (
+            <span className="low-tag" title="只根据标题与来源判断，可能不够准确">
+              仅凭标题
+            </span>
+          ) : null}
           {tags.map((tag) => (
             <button
               key={tag}

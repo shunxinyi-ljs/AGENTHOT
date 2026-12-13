@@ -619,6 +619,22 @@ code {
   color: #ffd9a8;
 }
 
+.chip--low {
+  border-style: dashed;
+  color: var(--dim);
+}
+
+.chip--low.is-active {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--text);
+}
+
+.chip--low.is-active em {
+  color: var(--muted);
+}
+
 .result-line {
   display: flex;
   align-items: center;
@@ -881,6 +897,17 @@ code {
   border-color: rgba(255, 90, 47, 0.55);
   background: rgba(255, 90, 47, 0.15);
   color: #ffc4a9;
+}
+
+.low-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  color: var(--dim);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
 }
 
 .card-foot {

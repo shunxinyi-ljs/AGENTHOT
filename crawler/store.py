@@ -11,6 +11,7 @@ DATA_PATH = project_root() / "data" / "articles.json"
 PUBLIC_FIELDS = (
     "id", "company", "source", "account", "title", "url", "published_at", "intro",
     "outline", "summary", "tags", "tag_status", "is_agent", "agent_confidence", "agent_reason",
+    "confidence", "relevance_confidence",
     "robots_exception", "manual_status", "collected_at", "favorite",
 )
 
@@ -53,7 +54,11 @@ def _clean_record(candidate: dict[str, Any], collected_at: str) -> dict[str, Any
         "collected_at": candidate.get("collected_at") or collected_at,
         "favorite": bool(candidate.get("favorite")),
     }
-    return {k: record[k] for k in PUBLIC_FIELDS}
+    if candidate.get("confidence") == "low":
+        record["confidence"] = "low"
+    if candidate.get("relevance_confidence") == "low":
+        record["relevance_confidence"] = "low"
+    return {k: record[k] for k in PUBLIC_FIELDS if k in record}
 
 
 def merge_articles(existing: list[dict[str, Any]], candidates: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, int]]:
@@ -95,6 +100,15 @@ def merge_articles(existing: list[dict[str, Any]], candidates: list[dict[str, An
         if record.get("agent_reason") and record["agent_reason"] != old.get("agent_reason"):
             old["agent_reason"] = record["agent_reason"]
             changed = True
+        if record.get("tag_status") in ("done", "tip"):
+            for field in ("confidence", "relevance_confidence"):
+                value = record.get(field)
+                if value and value != old.get(field):
+                    old[field] = value
+                    changed = True
+                elif not value and field in old:
+                    del old[field]
+                    changed = True
         if len(record["outline"]) > len(old.get("outline") or []):
             old["outline"] = record["outline"]
             changed = True

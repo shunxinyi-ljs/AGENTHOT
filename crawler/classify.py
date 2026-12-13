@@ -7,6 +7,7 @@ import logging
 import os
 import re
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 
@@ -24,6 +25,7 @@ FALLBACK_NAMES = {"其他", "其它", "综合", "其他主题", "综合类", "mi
 MIN_CONTEXT_CHARS = 80
 CONTEXT_CHAR_LIMIT = 500
 OUTLINE_LIMIT = 8
+LOW = "low"
 
 
 class TopicSet:
@@ -174,8 +176,15 @@ def _context_text(article: dict[str, Any]) -> str:
 
 
 def has_enough_context(article: dict[str, Any]) -> bool:
-    """Require real article content beyond the title before asking the model."""
+    """True when intro/summary/outline give enough content for normal-confidence classification."""
     return len(_context_text(article)) >= MIN_CONTEXT_CHARS
+
+
+def _site_of(article: dict[str, Any]) -> str:
+    try:
+        return urlsplit(str(article.get("url") or "")).netloc.lower().removeprefix("www.")
+    except ValueError:
+        return ""
 
 
 def _classify_item(article: dict[str, Any]) -> dict[str, Any]:
@@ -183,9 +192,12 @@ def _classify_item(article: dict[str, Any]) -> dict[str, Any]:
     summary = str(article.get("summary") or "").strip()
     if summary and summary in intro:
         summary = ""
-    return {
+    item = {
         "id": article["id"],
         "title": article.get("title", ""),
+        "company": article.get("company", ""),
+        "source": article.get("source", ""),
+        "site": _site_of(article),
         "intro": intro[:CONTEXT_CHAR_LIMIT],
         "summary": summary[:CONTEXT_CHAR_LIMIT],
         "outline": [
@@ -194,6 +206,9 @@ def _classify_item(article: dict[str, Any]) -> dict[str, Any]:
             if str(heading).strip()
         ],
     }
+    if not has_enough_context(article):
+        item["context"] = "title_only"
+    return item
 
 
 def _confidence(value: Any) -> float:
@@ -209,9 +224,12 @@ def _relevance_call(
 ) -> dict[str, dict[str, Any]]:
     items = [_classify_item(item) for item in batch]
     system = (
-        "你是中文技术文章的相关性闸门。必须结合标题、首段（intro）与大纲判断文章是否与 Agent / LLM 应用相关"
+        "你是中文技术文章的相关性闸门。必须结合标题、首段（intro）、摘要与大纲判断文章是否与 Agent / LLM 应用相关"
         "（智能体、Agent 工程、LLM 应用与落地，不含纯传统前后端/算法/硬件）。"
-        "不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准，摘要和大纲用于补充，首段缺失时作为主要依据。"
+        "一般情况下不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准，摘要和大纲用于补充。"
+        "若某条 context 为 title_only，说明本条只有标题级信息（标题、公司/来源、域名，可能带极短摘要），"
+        "请保守判断：只有标题明确指向 Agent 时才判 is_agent=true；语义含糊、只沾边泛技术或无法确认时判 is_agent=false，"
+        "同时降低 confidence，理由写明“仅标题”。"
         "输出 is_agent、0 到 1 的 confidence 和一句不超过 40 字的中文理由。只输出 JSON，不要解释。"
     )
     user = (
@@ -247,8 +265,10 @@ def _tag_call(
         )
     system = (
         "你是中文技术文章主题标注器。文章已通过 Agent 相关性闸门。"
-        "必须结合标题、首段（intro）与大纲判断，不得仅凭标题关键词下结论；"
-        "首段与标题冲突时以首段语义为准，摘要和大纲用于补充，首段缺失时作为主要依据。"
+        "一般情况下必须结合标题、首段（intro）、摘要与大纲判断，不得仅凭标题关键词下结论；"
+        "首段与标题冲突时以首段语义为准，摘要和大纲用于补充。"
+        "若某条 context 为 title_only，说明本条只有标题级信息（标题、公司/来源、域名，可能带极短摘要）："
+        "只在标题语义非常明确时给标签，拿不准就返回空 tags，不要猜测，也不要为了凑标签硬分。"
         "先提炼文章实际讲的核心内容（例如取数、SQL 生成、评测框架、推理基础设施等），再选择最贴切的现有主题；"
         "选择数量按文章内容判断；同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；"
         "不能创造、改写或翻译标签；禁止使用“其他/综合”等兜底标签；"
@@ -287,10 +307,13 @@ def _relevance_pending(article: dict[str, Any]) -> None:
     article["is_agent"] = None
     article["agent_confidence"] = None
     article["agent_reason"] = ""
+    article.pop("confidence", None)
+    article.pop("relevance_confidence", None)
 
 
 def _tag_pending(article: dict[str, Any]) -> None:
     article["tag_status"] = PENDING_TAG
+    article.pop("confidence", None)
 
 
 def mark_pending(articles: list[dict[str, Any]]) -> None:
@@ -346,7 +369,11 @@ def classify_articles(
         "agents": 0,
         "non_agents": 0,
         "untagged": 0,
-        "skipped_no_context": 0,
+        "low_context_relevance": 0,
+        "low_context_tags": 0,
+        "low_confidence_tags": 0,
+        "low_confidence_empty": 0,
+        "relevance_confidence_low": 0,
         "llm_batches": 0,
         "llm_ok": 0,
         "llm_failed": 0,
@@ -362,9 +389,7 @@ def classify_articles(
         if not _needs_relevance(item):
             continue
         if not has_enough_context(item):
-            _relevance_pending(item)
-            stats["skipped_no_context"] += 1
-            continue
+            stats["low_context_relevance"] += 1
         relevance_queue.append(item)
     if batch_size:
         relevance_batch_size = batch_size
@@ -385,6 +410,10 @@ def classify_articles(
                 article["agent_reason"] = row["reason"]
                 article["tags"] = []
                 article["tag_status"] = PENDING_TAG if row["is_agent"] else "done"
+                if has_enough_context(article):
+                    article.pop("relevance_confidence", None)
+                else:
+                    article["relevance_confidence"] = LOW
                 stats["relevance_articles_ok"] += 1
             log.info("relevance gate classified %d/%d articles", len(mapping), len(batch))
         except Exception as exc:  # noqa: BLE001 - provider failure leaves this stage pending
@@ -399,9 +428,7 @@ def classify_articles(
         if not _needs_tags(item):
             continue
         if not has_enough_context(item):
-            _tag_pending(item)
-            stats["skipped_no_context"] += 1
-            continue
+            stats["low_context_tags"] += 1
         tag_queue.append(item)
     for start in range(0, len(tag_queue), tag_batch_size):
         batch = tag_queue[start : start + tag_batch_size]
@@ -410,15 +437,31 @@ def classify_articles(
             mapping = _tag_call(cfg, topics, batch)
             stats["tag_ok"] += 1
             for article in batch:
-                tags = mapping.get(article["id"])
+                low = not has_enough_context(article)
+                missing = article["id"] not in mapping
+                tags = mapping.get(article["id"]) or []
                 if not tags:
-                    _tag_pending(article)
-                    stats["tag_articles_failed"] += 1
+                    if low:
+                        article["tags"] = []
+                        article["tag_status"] = "done"
+                        article["confidence"] = LOW
+                        stats["low_confidence_empty"] += 1
+                        stats["tag_articles_ok"] += 1
+                        if missing:
+                            log.info("title-only item %s missing from model output; kept empty", article["id"])
+                    else:
+                        _tag_pending(article)
+                        stats["tag_articles_failed"] += 1
                     continue
                 article["tags"] = tags
                 article["tag_status"] = "done"
+                if low:
+                    article["confidence"] = LOW
+                    stats["low_confidence_tags"] += 1
+                else:
+                    article.pop("confidence", None)
                 stats["tag_articles_ok"] += 1
-            log.info("tag stage classified %d/%d articles", len([k for k in mapping]), len(batch))
+            log.info("tag stage classified %d/%d articles", len(mapping), len(batch))
         except Exception as exc:  # noqa: BLE001 - provider failure leaves this stage pending
             stats["tag_failed"] += 1
             stats["tag_articles_failed"] += len(batch)
@@ -426,11 +469,6 @@ def classify_articles(
             for article in batch:
                 _tag_pending(article)
 
-    if stats["skipped_no_context"]:
-        log.info(
-            "%d articles left pending: intro/summary/outline only %d+ chars required",
-            stats["skipped_no_context"], MIN_CONTEXT_CHARS,
-        )
     return _finalize_stats(stats, articles)
 
 
@@ -443,6 +481,15 @@ def _finalize_stats(stats: dict[str, Any], articles: list[dict[str, Any]]) -> di
     stats["untagged"] = sum(
         1 for a in articles
         if a.get("is_agent") is True and a.get("tag_status") == "done" and not a.get("tags")
+    )
+    stats["low_confidence_tags"] = sum(
+        1 for a in articles if a.get("confidence") == LOW and a.get("tags")
+    )
+    stats["low_confidence_empty"] = sum(
+        1 for a in articles if a.get("confidence") == LOW and not a.get("tags")
+    )
+    stats["relevance_confidence_low"] = sum(
+        1 for a in articles if a.get("relevance_confidence") == LOW
     )
     stats["llm_batches"] = stats["relevance_batches"] + stats["tag_batches"]
     stats["llm_ok"] = stats["relevance_ok"] + stats["tag_ok"]

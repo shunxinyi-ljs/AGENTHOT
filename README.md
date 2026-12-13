@@ -126,6 +126,8 @@ npm run preview               # 预览构建结果
 | `outline` | 最多 30 个 h2/h3 标题，不含正文 |
 | `summary` | 页面 meta description 或首段摘要，可能为空 |
 | `tags` | 若干主题，来自 `config/tags.json` 枚举，数量由模型按内容判断 |
+| `confidence` | 只有低置信分类时写 `low`（标题级信息），缺省视为 `normal` |
+| `relevance_confidence` | 低置信相关性判断（仅标题）写 `low`，便于人工复核被隐藏的文章 |
 | `collected_at` | 首次收录时间 |
 
 当前窗口为 **2025-12-12 起近一年**，由 `config/sources.json` 的 `window.since` 控制；早于窗口的文章会被忽略。
@@ -177,9 +179,10 @@ python -m crawler.run --llm on
 - 分类分两段，均只走模型，不做关键词打标：
   1. 相关性闸门：只输出 `is_agent`、`confidence` 和一句理由，每批 12-16 篇；不相关文章不写标签、前端不展示但保留数据。
   2. 主题标签：只对通过闸门的文章，用标题 + 首段 + 摘要/大纲从 `config/tags.json` 选择贴合的标签，数量由模型按内容判断，每批 8-10 篇。
-- 两段都要求结合标题与首段内容判断，不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准。首段/摘要/大纲合计不足 80 字的文章不调用模型，标记待分类，避免按标题硬分；首段用于分类时最多取 500 字，展示长度不变。
-- 未配置 key / model 或接口失败时，第一段标 `tag_status=pending_relevance`，第二段标 `pending_tag`，不写任何标签；下次运行只重试失败的那一段，已成功的文章不会重复调用模型。
-- 报告中的 `classification_stats` 分别记录 `relevance_batches/relevance_ok/relevance_failed` 与 `tag_batches/tag_ok/tag_failed`，以及两段各自的文章成功/失败数和因上下文不足跳过的 `skipped_no_context`。
+- 两段都要求结合标题与首段内容判断，不得仅凭标题关键词下结论；首段与标题冲突时以首段语义为准。首段用于分类时最多取 500 字，展示长度不变。
+- 首段/摘要/大纲合计不足 80 字时不跳过，而是走「低置信分类」：把标题、公司/来源、域名（有摘要/大纲也带上）送模型，并在条目标注 `context=title_only`，要求模型保守判断、拿不准返回空 tags。结果写 `confidence=low`（缺省即 normal）；低置信判为非 Agent 的文章仍隐藏，但记录 `relevance_confidence=low` 便于复核。
+- 未配置 key / model 或接口失败时，第一段标 `tag_status=pending_relevance`，第二段标 `pending_tag`，不写任何标签；下次运行只重试失败的那一段，已成功的文章不会重复调用模型。此前因缺首段而待分类的文章会在下次运行自动重试，也可手动触发一次：`gh workflow run crawl-deploy.yml --repo shunxinyi-ljs/AGENTHOT --ref main`。
+- 报告中的 `classification_stats` 分别记录 `relevance_batches/relevance_ok/relevance_failed` 与 `tag_batches/tag_ok/tag_failed`，以及两段各自的文章成功/失败数和低置信统计 `low_context_relevance/low_context_tags/low_confidence_tags/low_confidence_empty/relevance_confidence_low`。
 - `OPENAI_BASE_URL` 可填 `https://host/v1`、`https://host` 或完整 `.../chat/completions`。
 
 ## 部署到 GitHub + EdgeOne Pages
