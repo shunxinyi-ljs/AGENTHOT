@@ -1,0 +1,136 @@
+name: Sync deletions
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: agenthot-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.event.issue.body != null &&
+      contains(github.event.issue.body, '<!-- deleted-sync -->')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Write issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          Path("/tmp/deleted-body.md").write_text(os.environ.get("ISSUE_BODY", ""), encoding="utf-8")
+          PY
+
+      - name: Apply deletions
+        id: apply
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          python -m crawler.deleted \
+            --body-file /tmp/deleted-body.md \
+            --report /tmp/deleted-report.json \
+            --comment-out /tmp/deleted-comment.md
+
+      - name: Read sync result
+        id: result
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/deleted-report.json").read_text(encoding="utf-8"))
+          print("changed=true" if report.get("changed") else "changed=false")
+          PY
+
+      - name: Set up Node
+        if: steps.result.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build site
+        if: steps.result.outputs.changed == 'true'
+        working-directory: web
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync build to docs
+        if: steps.result.outputs.changed == 'true'
+        run: |
+          if [ -f docs/optimization-plan.md ]; then
+            cp docs/optimization-plan.md /tmp/optimization-plan.md
+          fi
+          rm -rf docs
+          mkdir -p docs
+          cp -a web/dist/. docs/
+          if [ -f /tmp/optimization-plan.md ]; then
+            cp /tmp/optimization-plan.md docs/optimization-plan.md
+          fi
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json data/deleted.json docs
+          if git diff --cached --quiet; then
+            echo "No deletion changes."
+            exit 0
+          fi
+          git commit -m "chore(data): permanently delete articles from issue #${{ github.event.issue.number }}"
+          git push
+
+      - name: Deploy to EdgeOne Pages
+        if: steps.result.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          EDGEONE_PROJECT_NAME: ${{ vars.EDGEONE_PROJECT_NAME || 'agenthot' }}
+        run: |
+          if [ -z "$EDGEONE_API_TOKEN" ]; then
+            echo "::notice::EDGEONE_API_TOKEN is not configured; skip deployment."
+            exit 0
+          fi
+          npm install -g edgeone@latest
+          edgeone makers deploy ./web/dist -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e production
+
+      - name: Comment result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ -f /tmp/deleted-comment.md ]; then
+            gh issue comment "$ISSUE_NUMBER" --body-file /tmp/deleted-comment.md
+          else
+            gh issue comment "$ISSUE_NUMBER" --body "删除同步失败，请查看 Actions 日志。"
+          fi
+
+      - name: Close issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE_NUMBER" --reason completed || true

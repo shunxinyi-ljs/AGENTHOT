@@ -19,6 +19,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from crawler.deleted import filter_deleted, load_tombstones  # noqa: E402
+
 FAILURES = []
 
 
@@ -57,7 +61,10 @@ def main():
     if not (dist / "index.html").exists():
         sys.exit(f"missing build: {dist}/index.html (run npm run build first)")
 
-    articles = json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8"))
+    articles, _ = filter_deleted(
+        json.loads((ROOT / "data" / "articles.json").read_text(encoding="utf-8")),
+        load_tombstones(ROOT / "data" / "deleted.json"),
+    )
     index_total = len(articles)
     visible_total = sum(1 for row in articles if row.get("is_agent") is not False)
     sample_title = next(row["title"] for row in articles if len(row.get("title") or "") > 12)
@@ -156,6 +163,48 @@ def main():
             href = page.locator(".card .card-title a").first.get_attribute("href")
             check("标题链接指向原文", bool(href and href.startswith("http")))
             check("阅读原文链接存在", page.locator(".card .card-link").first.count() == 1)
+
+            # 9. 永久删除 -> 待提交 -> 撤销
+            before_delete = page.locator(".card").count()
+            page.once("dialog", lambda dialog: dialog.dismiss())
+            page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_timeout(100)
+            check(
+                "取消确认不删除",
+                page.locator(".card").count() == before_delete and page.locator(".delete-banner").count() == 0,
+            )
+
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_timeout(100)
+            check("删除后卡片立即消失", page.locator(".card").count() == before_delete - 1)
+            delete_banner = page.locator(".delete-banner")
+            check(
+                "显示待提交删除数量",
+                delete_banner.count() == 1 and "已删除 1 条，待提交" in delete_banner.inner_text(),
+            )
+            delete_link = delete_banner.locator("a.danger-btn")
+            check(
+                "提交删除生成 Issue 链接",
+                delete_link.count() == 1 and "issues/new" in delete_link.get_attribute("href"),
+            )
+            check("Issue 链接包含删除指令", "deleted-sync" in delete_link.get_attribute("href"))
+            deleted_cache = page.evaluate(
+                "JSON.parse(localStorage.getItem('agenthot:deleted-queue:v1') || 'null')"
+            )
+            check("删除队列写入本地存储", bool(deleted_cache) and len(deleted_cache) == 1)
+
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector(".card")
+            check("刷新后已删文章不出现", page.locator(".card").count() == before_delete - 1)
+            check(
+                "刷新后待提交删除保留",
+                "已删除 1 条，待提交" in page.locator(".delete-banner").inner_text(),
+            )
+            page.locator(".delete-banner button").filter(has_text="撤销最近一条").click()
+            page.wait_for_timeout(100)
+            check("撤销删除恢复卡片", page.locator(".card").count() == before_delete)
+            check("撤销后待提交清空", page.locator(".delete-banner").count() == 0)
 
             # 10. 贴链接页
             page.locator(".nav-link").filter(has_text="贴链接").click()

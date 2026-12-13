@@ -18,6 +18,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from .classify import classify_articles, load_topics
+from .deleted import filter_deleted, is_deleted, load_tombstones
 from .overrides import apply_overrides, load_overrides
 from .tags_admin import maybe_add_topic, maybe_merge_topics
 from .fetch import ConditionalCache, NotModified, PoliteClient
@@ -237,7 +238,10 @@ def crawl_all(args: argparse.Namespace) -> int:
     since = cfg["window"]["since"]
     defaults = cfg["defaults"]
     topics = load_topics()
-    existing_list = load_articles()
+    tombstones = load_tombstones()
+    existing_list, tombstoned = filter_deleted(load_articles(), tombstones)
+    if tombstoned:
+        log.warning("dropped %d tombstoned rows from local dataset", len(tombstoned))
     existing = {row["id"]: row for row in existing_list}
 
     client = PoliteClient(
@@ -343,6 +347,8 @@ def crawl_all(args: argparse.Namespace) -> int:
                 entry["notes"].append("仅官方号白名单；营销/SEO 标题已过滤")
             if args.max_per_source:
                 kept = kept[: args.max_per_source]
+            kept, deleted_skipped = filter_deleted(kept, tombstones)
+            entry["deleted_skipped"] = len(deleted_skipped)
             entry["kept"] = len(kept)
             if not kept:
                 entry["status"] = "empty"
@@ -467,6 +473,8 @@ def crawl_all(args: argparse.Namespace) -> int:
 
     all_kept = dedupe_across(all_kept)
     all_kept, duplicates = drop_existing_duplicates(all_kept, existing_list)
+    all_kept, deleted_skipped = filter_deleted(all_kept, tombstones)
+    report["deleted_skipped"] = len(deleted_skipped)
     for row in apply_overrides(all_kept, overrides, topics.names):
         override_hits[row["id"]] = row
 
@@ -546,6 +554,17 @@ def ingest_single(args: argparse.Namespace) -> int:
     cfg = load_json(root / "config" / "sources.json")
     defaults = cfg["defaults"]
     topics = load_topics()
+    tombstones = load_tombstones()
+    if is_deleted({"id": article_id(args.url), "url": args.url}, tombstones):
+        report = {
+            "generated_at": now_iso(),
+            "url": args.url,
+            "status": "deleted",
+            "error": "文章已在删除名单中，拒绝重新收录",
+        }
+        dump_json(REPORT_PATH, report)
+        print("skipped: article was permanently deleted and will not be re-added")
+        return 0
     client = PoliteClient(
         user_agent=defaults["user_agent"],
         timeout=int(defaults.get("timeout_sec", 30)),
@@ -566,7 +585,7 @@ def ingest_single(args: argparse.Namespace) -> int:
         dump_json(REPORT_PATH, report)
         return 1
 
-    existing = load_articles()
+    existing, _ = filter_deleted(load_articles(), tombstones)
     merged, merge_stats = merge_articles(existing, [candidate])
     if not args.dry_run:
         save_articles(merged)

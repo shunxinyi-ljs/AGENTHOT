@@ -51,6 +51,10 @@ export default function HomePage({
   onToggleFavorite,
   onOpenFavorites,
   localFavoriteCount,
+  deletedItems,
+  deleteIssue,
+  onDeleteArticle,
+  onUndoDelete,
   report,
   details,
   onNeedDetail,
@@ -147,6 +151,47 @@ export default function HomePage({
 
   return (
     <div className="home">
+      {deletedItems?.length ? (
+        <section className="delete-banner" aria-label="待提交删除">
+          <div className="delete-banner-text">
+            <strong>已删除 {deletedItems.length} 条，待提交</strong>
+            <span>
+              删除会同步到所有设备，且不会再次抓回。
+              {deleteIssue && deletedItems.length > deleteIssue.ids.length
+                ? ` 单个 Issue 最多 ${deleteIssue.ids.length} 条，本次先提交前 ${deleteIssue.ids.length} 条。`
+                : ''}
+            </span>
+          </div>
+          <div className="delete-banner-actions">
+            <button className="ghost-btn" onClick={() => onUndoDelete()}>
+              撤销最近一条
+            </button>
+            {deleteIssue ? (
+              <a
+                className="danger-btn"
+                href={deleteIssue.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="生成预填好的 GitHub Issue，提交后服务端会永久删除"
+              >
+                提交删除
+              </a>
+            ) : null}
+          </div>
+          <details className="delete-list">
+            <summary>查看待删除条目</summary>
+            <ul>
+              {deletedItems.map((item) => (
+                <li key={item.id}>
+                  <span title={item.title}>{item.title}</span>
+                  <button onClick={() => onUndoDelete(item.id)}>撤销</button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </section>
+      ) : null}
+
       <section className="hero">
         <div className="hero-kicker">
           <span className="live-dot" /> 国内大厂 Agent 技术观察站
@@ -339,6 +384,7 @@ export default function HomePage({
               publishedFavorite={article.favorite === true}
               pendingAction={queue[article.id] || ''}
               onToggleFavorite={() => onToggleFavorite(article.id)}
+              onDelete={() => onDeleteArticle(article)}
               onTagClick={toggleTopic}
               selectedTopics={selectedTopics}
             />

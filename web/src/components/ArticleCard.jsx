@@ -24,6 +24,7 @@ export default function ArticleCard({
   publishedFavorite,
   pendingAction,
   onToggleFavorite,
+  onDelete,
   onTagClick,
   selectedTopics,
 }) {
@@ -58,29 +59,39 @@ export default function ArticleCard({
             </span>
           ) : null}
         </div>
-        <button
-          className={`card-fav ${queued ? 'is-pending' : favorite ? 'is-on' : ''}`}
-          onClick={onToggleFavorite}
-          aria-pressed={queued || favorite}
-          aria-label={favLabel}
-          title={
-            queued
-              ? '点击从待提交队列移除'
-              : favorite
-                ? '取消收藏（加入待提交队列）'
-                : '收藏（加入待提交队列）'
-          }
-        >
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-            <path
-              d="M12 20.3l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.6 11.4L12 20.3z"
-              fill={favorite ? 'currentColor' : 'none'}
-              stroke="currentColor"
-              strokeWidth="1.6"
-            />
-          </svg>
-          <span>{favLabel}</span>
-        </button>
+        <div className="card-actions">
+          <button
+            className={`card-fav ${queued ? 'is-pending' : favorite ? 'is-on' : ''}`}
+            onClick={onToggleFavorite}
+            aria-pressed={queued || favorite}
+            aria-label={favLabel}
+            title={
+              queued
+                ? '点击从待提交队列移除'
+                : favorite
+                  ? '取消收藏（加入待提交队列）'
+                  : '收藏（加入待提交队列）'
+            }
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path
+                d="M12 20.3l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.6 11.4L12 20.3z"
+                fill={favorite ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+            </svg>
+            <span>{favLabel}</span>
+          </button>
+          <button
+            className="card-del"
+            onClick={onDelete}
+            aria-label="删除这篇文章"
+            title="永久删除，且不会再抓取回来"
+          >
+            删除
+          </button>
+        </div>
       </div>
 
       <h3 className="card-title">

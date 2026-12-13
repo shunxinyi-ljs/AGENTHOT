@@ -7,6 +7,8 @@ const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer.jsx'))
 
 const FAV_KEY = 'agenthot:favorites:v1'
 const QUEUE_KEY = 'agenthot:favorites-queue:v1'
+const DELETED_QUEUE_KEY = 'agenthot:deleted-queue:v1'
+const MAX_DELETE_BATCH = 200
 const IMPORT_KEY = 'agenthot:favorites-import-v1'
 const INDEX_CACHE_KEY = 'agenthot:articles-index:v1'
 const META_CACHE_KEY = 'agenthot:meta:v1'
@@ -61,6 +63,16 @@ function readQueue() {
   }
 }
 
+function readDeletedQueue() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DELETED_QUEUE_KEY) || '[]')
+    if (!Array.isArray(parsed)) return []
+    return [...new Set(parsed.filter((id) => typeof id === 'string'))]
+  } catch {
+    return []
+  }
+}
+
 function currentRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '')
   if (hash.startsWith('topics')) {
@@ -94,6 +106,7 @@ export default function App() {
   const detailsPromise = useRef(null)
   const [favorites, setFavorites] = useState(readFavorites)
   const [queue, setQueue] = useState(readQueue)
+  const [deletedQueue, setDeletedQueue] = useState(readDeletedQueue)
   const [favoriteOnly, setFavoriteOnly] = useState(false)
   const [importPrompt, setImportPrompt] = useState(
     () => readFavorites().length > 0 && !localStorage.getItem(IMPORT_KEY),
@@ -185,10 +198,29 @@ export default function App() {
   }, [queue])
 
   useEffect(() => {
+    localStorage.setItem(DELETED_QUEUE_KEY, JSON.stringify(deletedQueue))
+  }, [deletedQueue])
+
+  useEffect(() => {
+    if (data.loading) return
+    const known = new Set(data.articles.map((row) => row.id))
+    setDeletedQueue((prev) => {
+      const next = prev.filter((id) => known.has(id))
+      return next.length === prev.length ? prev : next
+    })
+  }, [data.loading, data.articles])
+
+  useEffect(() => {
     if (!toast) return undefined
     const timer = window.setTimeout(() => setToast(''), 2200)
     return () => window.clearTimeout(timer)
   }, [toast])
+
+  const deletedSet = useMemo(() => new Set(deletedQueue), [deletedQueue])
+  const activeArticles = useMemo(
+    () => data.articles.filter((article) => !deletedSet.has(article.id)),
+    [data.articles, deletedSet],
+  )
 
   const toggleLocalFavorite = (id) => {
     setFavorites((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [id, ...prev]))
@@ -196,11 +228,11 @@ export default function App() {
 
   const favoriteIds = useMemo(() => {
     const ids = new Set()
-    for (const article of data.articles) {
+    for (const article of activeArticles) {
       if (article.favorite === true) ids.add(article.id)
     }
     return ids
-  }, [data.articles])
+  }, [activeArticles])
 
   const toggleFavorite = (id) => {
     setQueue((prev) => {
@@ -209,7 +241,7 @@ export default function App() {
         delete next[id]
         return next
       }
-      const article = data.articles.find((row) => row.id === id)
+      const article = activeArticles.find((row) => row.id === id)
       next[id] = article && article.favorite === true ? 'remove' : 'add'
       return next
     })
@@ -234,10 +266,47 @@ export default function App() {
     return { title, body, href }
   }, [queue])
 
+  const requestDelete = (article) => {
+    const title = article.title || '这篇文章'
+    const ok = window.confirm(`删除「${title}」后不可恢复，且不会再次抓回。确定删除吗？`)
+    if (!ok) return
+    setDeletedQueue((prev) => (prev.includes(article.id) ? prev : [article.id, ...prev]))
+    setFavorites((prev) => prev.filter((id) => id !== article.id))
+    setQueue((prev) => {
+      if (!prev[article.id]) return prev
+      const next = { ...prev }
+      delete next[article.id]
+      return next
+    })
+    setToast('已加入待提交删除')
+  }
+
+  const undoDelete = (id) => {
+    setDeletedQueue((prev) => (id ? prev.filter((item) => item !== id) : prev.slice(1)))
+  }
+
+  const deletedItems = useMemo(
+    () =>
+      deletedQueue.map((id) => ({
+        id,
+        title: data.articles.find((article) => article.id === id)?.title || id,
+      })),
+    [deletedQueue, data.articles],
+  )
+
+  const deleteIssue = useMemo(() => {
+    const ids = deletedQueue.slice(0, MAX_DELETE_BATCH)
+    if (!ids.length) return null
+    const title = `[删除] 永久删除 ${ids.length} 篇文章`
+    const body = ['<!-- deleted-sync -->', `delete: ${ids.join(',')}`].join('\n')
+    const href = `https://github.com/${GITHUB_REPO}/issues/new?${new URLSearchParams({ title, body }).toString()}`
+    return { ids, title, body, href }
+  }, [deletedQueue])
+
   const importLocalFavorites = () => {
     localStorage.setItem(IMPORT_KEY, 'imported')
     setImportPrompt(false)
-    const known = new Map(data.articles.map((article) => [article.id, article]))
+    const known = new Map(activeArticles.map((article) => [article.id, article]))
     setQueue((prev) => {
       const next = { ...prev }
       for (const id of favorites) {
@@ -258,9 +327,9 @@ export default function App() {
   const favoriteArticles = useMemo(
     () =>
       favorites
-        .map((id) => data.articles.find((article) => article.id === id))
+        .map((id) => activeArticles.find((article) => article.id === id))
         .filter(Boolean),
-    [favorites, data.articles],
+    [favorites, activeArticles],
   )
 
   const companyColors = useMemo(() => {
@@ -275,8 +344,8 @@ export default function App() {
   }
 
   const visibleArticles = useMemo(
-    () => data.articles.filter((article) => article.is_agent !== false),
-    [data.articles],
+    () => activeArticles.filter((article) => article.is_agent !== false),
+    [activeArticles],
   )
 
   return (
@@ -327,7 +396,7 @@ export default function App() {
           </Suspense>
         ) : (
           <HomePage
-            articles={data.articles}
+            articles={activeArticles}
             topics={data.topics}
             companyColors={companyColors}
             favoriteIds={favoriteIds}
@@ -339,6 +408,10 @@ export default function App() {
             onToggleFavorite={toggleFavorite}
             onOpenFavorites={() => setFavoritesOpen(true)}
             localFavoriteCount={favorites.length}
+            deletedItems={deletedItems}
+            deleteIssue={deleteIssue}
+            onDeleteArticle={requestDelete}
+            onUndoDelete={undoDelete}
             report={data.report}
             details={details}
             onNeedDetail={ensureDetails}
