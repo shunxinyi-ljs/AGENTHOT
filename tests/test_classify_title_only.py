@@ -54,7 +54,7 @@ class FakeLLM:
         return {"results": [{"id": item["id"], "tags": self.tags} for item in items]}
 
 
-class LowConfidenceClassificationTest(unittest.TestCase):
+class TitleOnlyClassificationTest(unittest.TestCase):
     def run_classify(self, articles, fake):
         with patch("crawler.classify.llm_config", return_value=LLM), patch(
             "crawler.classify.chat_json", side_effect=fake
@@ -62,7 +62,7 @@ class LowConfidenceClassificationTest(unittest.TestCase):
             stats = classify_articles(articles, TOPICS)
         return stats
 
-    def test_title_only_is_sent_to_model_with_low_confidence(self):
+    def test_title_only_item_is_sent_to_model_with_context(self):
         article = make_article()
         fake = FakeLLM()
         stats = self.run_classify([article], fake)
@@ -76,40 +76,42 @@ class LowConfidenceClassificationTest(unittest.TestCase):
 
         self.assertEqual(article["tag_status"], "done")
         self.assertEqual(article["tags"], ["infra"])
-        self.assertEqual(article["confidence"], LOW)
-        self.assertEqual(article["relevance_confidence"], LOW)
         self.assertEqual(stats["low_context_relevance"], 1)
         self.assertEqual(stats["low_context_tags"], 1)
-        self.assertEqual(stats["low_confidence_tags"], 1)
 
-    def test_title_and_source_without_intro_is_low_confidence(self):
-        article = make_article(intro="", summary="", outline=[])
-        fake = FakeLLM(tags=["产品与落地"])
+    def test_title_only_article_gets_best_fit_tags(self):
+        article = make_article()
+        fake = FakeLLM(tags=["agent评测", "infra"])
         stats = self.run_classify([article], fake)
 
         self.assertEqual(fake.tag_items[0]["context"], "title_only")
-        self.assertEqual(article["tags"], ["产品与落地"])
+        self.assertEqual(article["tags"], ["agent评测", "infra"])
+        self.assertEqual(article["tag_status"], "done")
         self.assertEqual(article["confidence"], LOW)
         self.assertEqual(stats["low_confidence_tags"], 1)
+        self.assertNotIn("low_confidence_empty", stats)
 
-    def test_low_confidence_empty_tags_is_done_not_pending(self):
+    def test_tag_prompt_requires_best_guess_for_title_only(self):
+        fake = FakeLLM()
+        self.run_classify([make_article()], fake)
+
+        self.assertIn("title_only", fake.tag_system)
+        self.assertIn("信息有限也要给出 1-3 个最贴近的现有主题，不要返回空 tags", fake.tag_system)
+        self.assertIn("只有确实无法归入任何现有主题时才返回空数组", fake.tag_system)
+        self.assertNotIn("拿不准就返回空 tags", fake.tag_system)
+
+    def test_empty_tags_are_retried_not_marked_done(self):
         article = make_article()
         fake = FakeLLM(tags=[])
         stats = self.run_classify([article], fake)
 
-        self.assertEqual(article["tag_status"], "done")
+        self.assertEqual(article["tag_status"], "pending_tag")
         self.assertEqual(article["tags"], [])
-        self.assertEqual(article["confidence"], LOW)
-        self.assertEqual(stats["low_confidence_empty"], 1)
-        self.assertEqual(stats["pending_tag"], 0)
+        self.assertNotIn("confidence", article)
+        self.assertEqual(stats["tag_articles_failed"], 1)
+        self.assertEqual(stats["low_confidence_tags"], 0)
 
-    def test_tag_prompt_tells_model_to_return_empty_when_unsure(self):
-        fake = FakeLLM()
-        self.run_classify([make_article()], fake)
-        self.assertIn("拿不准就返回空 tags", fake.tag_system)
-        self.assertIn("title_only", fake.tag_system)
-
-    def test_low_confidence_non_agent_is_hidden_and_recorded(self):
+    def test_title_only_non_agent_is_hidden(self):
         article = make_article()
         fake = FakeLLM(is_agent=False)
         stats = self.run_classify([article], fake)
@@ -143,21 +145,6 @@ class LowConfidenceClassificationTest(unittest.TestCase):
         self.assertEqual(article["tag_status"], "pending_tag")
         self.assertNotIn("confidence", article)
         self.assertEqual(stats["tag_articles_failed"], 1)
-
-    def test_low_context_missing_id_is_not_left_pending(self):
-        article = make_article()
-
-        def fake(cfg, system, user, timeout=90):
-            if "主题标注器" not in system:
-                return {"results": [{"id": article["id"], "is_agent": True, "confidence": 0.3, "reason": "仅标题"}]}
-            return {"results": []}
-
-        stats = self.run_classify([article], fake)
-
-        self.assertEqual(article["tag_status"], "done")
-        self.assertEqual(article["tags"], [])
-        self.assertEqual(article["confidence"], LOW)
-        self.assertEqual(stats["low_confidence_empty"], 1)
 
 
 if __name__ == "__main__":

@@ -189,57 +189,6 @@ def main():
             page.locator('.drawer .icon-btn[aria-label="关闭收藏夹"]').click()
             check("收藏抽屉关闭", page.locator(".drawer").count() == 0)
 
-            # 13. 低置信分类标记与开关
-            index_rows = json.loads((dist / "data" / "articles-index.json").read_text(encoding="utf-8"))
-            target = next(
-                (
-                    row
-                    for row in index_rows
-                    if row.get("tags") and row.get("tag_status") == "done" and row.get("is_agent") is not False
-                ),
-                None,
-            )
-            check("存在可标记为低置信的文章", target is not None)
-            if target:
-                modified = [dict(row) for row in index_rows]
-                for row in modified:
-                    if row["id"] == target["id"]:
-                        row["confidence"] = "low"
-                page.route(
-                    "**/data/articles-index.json*",
-                    lambda route: route.fulfill(
-                        status=200,
-                        content_type="application/json",
-                        body=json.dumps(modified, ensure_ascii=False),
-                    ),
-                )
-                page.goto(base, wait_until="networkidle")
-                page.wait_for_selector(".low-tag", timeout=8000)
-                check(
-                    "低置信卡片显示「仅凭标题」标记",
-                    page.locator(".low-tag").count() >= 1,
-                    page.locator(".low-tag").first.inner_text(),
-                )
-                total_with_low = result_count(page)
-                low_in_view = sum(1 for row in modified if row.get("confidence") == "low")
-                low_chip = page.locator(".chip--low")
-                check("低置信开关默认打开", low_chip.get_attribute("aria-pressed") == "true")
-                low_chip.click()
-                page.wait_for_timeout(150)
-                check(
-                    "关闭开关后隐藏低置信文章",
-                    result_count(page) == total_with_low - low_in_view,
-                    f"{result_count(page)}/{total_with_low - low_in_view}",
-                )
-                check("关闭后结果行提示", "已隐藏低置信" in page.locator(".result-line").inner_text())
-                low_chip.click()
-                page.wait_for_timeout(150)
-                check(
-                    "重新打开后恢复低置信文章",
-                    result_count(page) == total_with_low and page.locator(".low-tag").count() >= 1,
-                )
-                page.unroute("**/data/articles-index.json*")
-
             check("无浏览器控制台错误", not console_errors, "; ".join(console_errors[:3]))
 
             browser.close()

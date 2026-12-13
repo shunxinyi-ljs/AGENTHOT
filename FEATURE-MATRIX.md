@@ -39,7 +39,6 @@ cd .. && python3 tests/ui_matrix.py
 | 23 | 首屏只取索引 | `App` 数据加载 | 检查只 `fetch articles-index.json` + `site-meta.json` | 首次加载无 `data/articles.json` 请求 | 通过 |
 | 24 | 详情按需加载 | `App.ensureDetails` | 检查 idle / hover / 搜索触发 | 出现 `articles-details.json` 请求后大纲渲染 | 通过 |
 | 25 | 重复访问缓存（SWR） | `INDEX_CACHE_KEY` / `DETAILS_CACHE_KEY` | 检查 localStorage 版本化缓存读写 | 缓存写入 382 条索引与详情 | 通过 |
-| 26 | 低置信分类标记 / 开关 | `HomePage` `.chip--low`、`ArticleCard` `.low-tag` | 检查 `confidence === 'low'` 过滤与「仅凭标题」标记 | 拦截索引注入一篇 low 文章：标记出现、开关默认打开、关闭后少一篇并提示、重开恢复 | 通过 |
 
 ## 未在浏览器中覆盖的部分
 

@@ -59,13 +59,8 @@ export default function HomePage({
   const [selectedTopics, setSelectedTopics] = useState([])
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('published_desc')
-  const [includeLowConfidence, setIncludeLowConfidence] = useState(true)
 
   const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
-  const lowConfidenceCount = useMemo(
-    () => visible.filter((item) => item.confidence === 'low').length,
-    [visible],
-  )
   const favoriteCount = useMemo(
     () => visible.filter((item) => favoriteIds.has(item.id)).length,
     [visible, favoriteIds],
@@ -97,7 +92,6 @@ export default function HomePage({
     const q = query.trim().toLowerCase()
     const picked = selectedTopics.filter((tag) => tag !== PENDING_KEY && tag !== TIP_KEY)
     const rows = visible.filter((article) => {
-      if (!includeLowConfidence && article.confidence === 'low') return false
       if (favoriteOnly && !favoriteIds.has(article.id)) return false
       if (company !== '全部' && article.company !== company) return false
       if (selectedTopics.includes(PENDING_KEY) && !String(article.tag_status || '').startsWith('pending')) return false
@@ -122,7 +116,7 @@ export default function HomePage({
       return haystack.includes(q)
     })
     return sortArticles(rows, sort)
-  }, [visible, includeLowConfidence, favoriteOnly, favoriteIds, company, selectedTopics, query, sort, details])
+  }, [visible, favoriteOnly, favoriteIds, company, selectedTopics, query, sort, details])
 
   const latestDate = useMemo(
     () => visible.reduce((max, row) => ((row.published_at || '') > max ? row.published_at : max), ''),
@@ -144,12 +138,11 @@ export default function HomePage({
     setCompany('全部')
     setSelectedTopics([])
     setQuery('')
-    setIncludeLowConfidence(true)
     onFavoriteOnlyChange(false)
   }
 
   const activeFilters =
-    favoriteOnly || !includeLowConfidence || company !== '全部' || selectedTopics.length > 0 || query.trim() !== ''
+    favoriteOnly || company !== '全部' || selectedTopics.length > 0 || query.trim() !== ''
   const sourceCount = Object.keys(report?.stats?.by_source || {}).length || companies.length
 
   return (
@@ -258,14 +251,6 @@ export default function HomePage({
             >
               ★ 我的收藏 <em>{favoriteCount}</em>
             </button>
-            <button
-              className={`chip chip--low ${includeLowConfidence ? 'is-active' : ''}`}
-              onClick={() => setIncludeLowConfidence((prev) => !prev)}
-              aria-pressed={includeLowConfidence}
-              title="包含只凭标题与来源判断的文章；关闭后隐藏这些低置信分类"
-            >
-              包含低置信分类 <em>{lowConfidenceCount}</em>
-            </button>
           </div>
         </div>
 
@@ -331,7 +316,6 @@ export default function HomePage({
           <span>
             共 <strong>{visible.length}</strong> 篇，当前显示 <strong>{filtered.length}</strong> 篇
             {favoriteOnly ? ' · 仅看我的收藏' : ''}
-            {!includeLowConfidence ? ` · 已隐藏低置信 ${lowConfidenceCount} 篇` : ''}
             {selectedTopics.length ? ` · 已选 ${selectedTopics.length} 个主题` : ''}
           </span>
           {activeFilters ? (

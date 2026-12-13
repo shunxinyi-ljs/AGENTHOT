@@ -267,13 +267,13 @@ def _tag_call(
         "你是中文技术文章主题标注器。文章已通过 Agent 相关性闸门。"
         "一般情况下必须结合标题、首段（intro）、摘要与大纲判断，不得仅凭标题关键词下结论；"
         "首段与标题冲突时以首段语义为准，摘要和大纲用于补充。"
-        "若某条 context 为 title_only，说明本条只有标题级信息（标题、公司/来源、域名，可能带极短摘要）："
-        "只在标题语义非常明确时给标签，拿不准就返回空 tags，不要猜测，也不要为了凑标签硬分。"
+        "若某条 context 为 title_only，说明本条只有标题级信息（标题、公司/来源/域名，可能带极短摘要）："
+        "信息有限也要给出 1-3 个最贴近的现有主题，不要返回空 tags。"
         "先提炼文章实际讲的核心内容（例如取数、SQL 生成、评测框架、推理基础设施等），再选择最贴切的现有主题；"
         "选择数量按文章内容判断；同类概念合并成一个标签，不要拆到过细，也不要一个标签包住全部；"
         "不能创造、改写或翻译标签；禁止使用“其他/综合”等兜底标签；"
         f"{protected_note}"
-        "若现有标签都过于笼统或语义不贴切，不要硬塞，tags 返回空数组，交给标签管理员判断是否新增。"
+        "只有确实无法归入任何现有主题时才返回空数组，并尽量给出最接近的一类，不要为了凑标签硬分。"
         "只输出 JSON，不要解释。"
     )
     user = (
@@ -372,7 +372,6 @@ def classify_articles(
         "low_context_relevance": 0,
         "low_context_tags": 0,
         "low_confidence_tags": 0,
-        "low_confidence_empty": 0,
         "relevance_confidence_low": 0,
         "llm_batches": 0,
         "llm_ok": 0,
@@ -441,17 +440,10 @@ def classify_articles(
                 missing = article["id"] not in mapping
                 tags = mapping.get(article["id"]) or []
                 if not tags:
-                    if low:
-                        article["tags"] = []
-                        article["tag_status"] = "done"
-                        article["confidence"] = LOW
-                        stats["low_confidence_empty"] += 1
-                        stats["tag_articles_ok"] += 1
-                        if missing:
-                            log.info("title-only item %s missing from model output; kept empty", article["id"])
-                    else:
-                        _tag_pending(article)
-                        stats["tag_articles_failed"] += 1
+                    _tag_pending(article)
+                    stats["tag_articles_failed"] += 1
+                    if missing:
+                        log.info("item %s missing from model output; left pending", article["id"])
                     continue
                 article["tags"] = tags
                 article["tag_status"] = "done"
@@ -484,9 +476,6 @@ def _finalize_stats(stats: dict[str, Any], articles: list[dict[str, Any]]) -> di
     )
     stats["low_confidence_tags"] = sum(
         1 for a in articles if a.get("confidence") == LOW and a.get("tags")
-    )
-    stats["low_confidence_empty"] = sum(
-        1 for a in articles if a.get("confidence") == LOW and not a.get("tags")
     )
     stats["relevance_confidence_low"] = sum(
         1 for a in articles if a.get("relevance_confidence") == LOW

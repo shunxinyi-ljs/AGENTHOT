@@ -19,7 +19,6 @@ export const INDEX_FIELDS = [
   'tags',
   'collected_at',
   'tag_status',
-  'confidence',
 ]
 
 export function readArticles(sourcePath = SOURCE_PATH) {
