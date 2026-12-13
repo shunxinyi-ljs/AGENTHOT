@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "generated_at": "2026-12-13T01:30:00+08:00",
-  "source": "llm-only+overrides",
+  "generated_at": "2026-12-13T12:53:55+08:00",
+  "source": "llm+supplement",
   "protected_tags": [
     "我的收藏"
   ],
@@ -56,6 +56,12 @@
       "id": "multimodal-embodied",
       "name": "多模态与具身",
       "description": "视觉、语音、视频、图像生成、多模态理解以及机器人与具身智能。"
+    },
+    {
+      "id": "推荐系统",
+      "name": "推荐系统",
+      "description": "大语言模型与生成式方法在推荐算法、用户兴趣建模及推荐训练框架中的研究与落地。",
+      "keywords": []
     }
   ]
 }
