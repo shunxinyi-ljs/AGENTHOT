@@ -130,7 +130,7 @@ npm run preview               # 预览构建结果
 | `relevance_confidence` | 低置信相关性判断（仅标题）写 `low`，便于人工复核被隐藏的文章 |
 | `collected_at` | 首次收录时间 |
 
-当前窗口为 **2025-12-12 起近一年**，由 `config/sources.json` 的 `window.since` 控制；早于窗口的文章会被忽略。
+抓取窗口优先使用 `data/last-crawl.json` 的 `last_success_at` 往前 48 小时作为下界，且不会早于 `config/sources.json` 的 `window.since`；无成功记录时按 `window.since` 全量回填。时间比较按 `published_at` 的实际时间（含时区）进行。
 
 ## 配置说明
 

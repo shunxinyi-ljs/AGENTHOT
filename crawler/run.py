@@ -18,6 +18,7 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from .classify import classify_articles, load_topics
+from .crawl_state import effective_window_since
 from .deleted import filter_deleted, is_deleted, load_tombstones
 from .overrides import apply_overrides, load_overrides
 from .tags_admin import maybe_add_topic, maybe_merge_topics
@@ -235,7 +236,9 @@ def crawl_all(args: argparse.Namespace) -> int:
         log.error("config/sources.json missing")
         return 2
 
-    since = cfg["window"]["since"]
+    configured_since = cfg["window"]["since"]
+    since = effective_window_since(configured_since)
+    log.info("crawl window since %s (config floor %s)", since, configured_since)
     defaults = cfg["defaults"]
     topics = load_topics()
     tombstones = load_tombstones()

@@ -10,13 +10,14 @@ from __future__ import annotations
 
 import argparse
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Sequence
 
-from .util import CST, dump_json, load_json, project_root
+from .util import CST, dump_json, load_json, parse_datetime, project_root
 
 STATE_PATH = project_root() / "data" / "last-crawl.json"
+WINDOW_OVERLAP_HOURS = 48
 
 
 def beijing_today(now: datetime | None = None) -> str:
@@ -38,6 +39,23 @@ def read_state(path: Path | str | None = None) -> dict[str, Any]:
 def last_success_date(path: Path | str | None = None) -> str:
     value = read_state(path).get("last_success_date")
     return value if isinstance(value, str) else ""
+
+
+def effective_window_since(
+    config_since: str,
+    state: dict[str, Any] | None = None,
+    path: Path | str | None = None,
+) -> str:
+    """Return the crawl lower bound: 48h before the last success, clamped to config."""
+    floor = parse_datetime(config_since)
+    if floor is None:
+        raise ValueError(f"invalid window.since: {config_since!r}")
+    current = state if isinstance(state, dict) else read_state(path)
+    last = parse_datetime(current.get("last_success_at"))
+    if last is None:
+        return floor.isoformat(timespec="seconds")
+    overlap = last - timedelta(hours=WINDOW_OVERLAP_HOURS)
+    return max(floor, overlap).isoformat(timespec="seconds")
 
 
 def parse_bool(value: Any) -> bool:

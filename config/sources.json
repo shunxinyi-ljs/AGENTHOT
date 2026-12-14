@@ -2,7 +2,7 @@
   "version": 1,
   "window": {
     "since": "2025-12-12",
-    "note": "近一年窗口，滚动更新；crawler 会忽略早于此日期的文章"
+    "note": "首次回填下界；日常抓取取 last_success_at 往前 48 小时，且不低于此日期"
   },
   "defaults": {
     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",

@@ -7,7 +7,7 @@ import html as html_lib
 import json
 import re
 import unicodedata
-from datetime import date, datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Iterable
@@ -161,16 +161,12 @@ def to_iso(value: str | datetime | None, with_time: bool = True) -> str | None:
     return dt.isoformat(timespec="seconds")
 
 
-def date_only(value: str | None) -> date | None:
-    dt = parse_datetime(value)
-    return dt.date() if dt else None
-
-
 def in_window(published_at: str | None, since: str) -> bool:
-    pub = date_only(published_at)
-    if not pub:
+    pub = parse_datetime(published_at)
+    start = parse_datetime(since)
+    if not pub or not start:
         return False
-    return pub >= date.fromisoformat(since)
+    return pub >= start
 
 
 def now_iso() -> str:
