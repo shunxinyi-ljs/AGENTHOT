@@ -1,5 +1,30 @@
 [
   {
+    "id": "a4575ed5267a12fe",
+    "company": "InfoQ",
+    "source": "InfoQ 中文站 RSS",
+    "account": "",
+    "title": "企业 Agent 生产化实践：异构运行、多 Agent 协作与统一治理｜AICon北京",
+    "url": "https://www.infoq.cn/article/HR1ydPBDiqemSTuFqvOO",
+    "published_at": "2026-12-14T18:00:00+08:00",
+    "intro": "AI 正在从回答问题的辅助工具，走向能够理解目标、调用系统并完成任务的工作承担者。当 Agent 真正进入企业流程，挑战不再只是「如何把 AI 做出来」，而是哪些工作可以交给 AI、如何验收结果，以及怎样管理它的权限、成本与风险。",
+    "outline": [],
+    "summary": "聚焦企业 Agent 的构建、运行、协作与治理，结合 AgentCore 落地业务最佳实践，介绍 Agent 规模化落地中的架构设计与工程取舍。",
+    "tags": [
+      "多智能体",
+      "infra",
+      "产品与落地"
+    ],
+    "tag_status": "done",
+    "is_agent": true,
+    "agent_confidence": 0.98,
+    "agent_reason": "标题与首段均聚焦企业Agent生产化、多Agent协作与治理，属Agent工程落地。",
+    "robots_exception": false,
+    "manual_status": "",
+    "collected_at": "2026-12-14T10:07:16+08:00",
+    "favorite": false
+  },
+  {
     "id": "180942217b659a8a",
     "company": "InfoQ",
     "source": "InfoQ 中文站 RSS",
