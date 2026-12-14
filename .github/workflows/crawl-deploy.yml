@@ -2,9 +2,14 @@ name: Crawl and deploy
 
 on:
   schedule:
-    # 08:00 Asia/Shanghai (UTC 00:00), once per day
-    - cron: '0 0 * * *'
+    # 08:00/09:00/10:00/11:00 Asia/Shanghai (UTC 00:00-03:00), retry until one succeeds
+    - cron: '0 0,1,2,3 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Ignore the daily success marker and crawl again'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,13 +19,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check daily crawl state
+        id: check
+        env:
+          FORCE: ${{ inputs.force }}
+        run: python3 -m crawler.crawl_state check --force "$FORCE" --github-output "$GITHUB_OUTPUT"
+
   crawl:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -42,6 +68,9 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: python -m crawler.run --llm auto
+
+      - name: Record daily crawl success
+        run: python -m crawler.crawl_state mark
 
       - name: Write crawl summary
         if: always()
@@ -93,18 +122,24 @@ jobs:
           if [ -f docs/optimization-plan.md ]; then
             cp docs/optimization-plan.md /tmp/optimization-plan.md
           fi
+          if [ -d docs/topics ]; then
+            cp -a docs/topics /tmp/docs-topics
+          fi
           rm -rf docs
           mkdir -p docs
           cp -a web/dist/. docs/
           if [ -f /tmp/optimization-plan.md ]; then
             cp /tmp/optimization-plan.md docs/optimization-plan.md
           fi
+          if [ -d /tmp/docs-topics ]; then
+            cp -a /tmp/docs-topics docs/topics
+          fi
 
       - name: Commit data and docs updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json data/crawl-report.json data/tags-history.json config/tags.json docs
+          git add data/articles.json data/crawl-report.json data/tags-history.json data/last-crawl.json config/tags.json docs
           if [ -f data/http-cache.json ]; then git add data/http-cache.json; fi
           if git diff --cached --quiet; then
             echo "No data or docs changes."

@@ -1,0 +1,12 @@
+name = "agenthot-cron"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Cloudflare Cron Triggers use UTC. These are 08:05 and 08:35 Asia/Shanghai.
+[triggers]
+crons = ["5 0 * * *", "35 0 * * *"]
+
+[vars]
+GITHUB_REPO = "shunxinyi-ljs/AGENTHOT"
+GITHUB_WORKFLOW = "crawl-deploy.yml"
+GITHUB_REF = "main"

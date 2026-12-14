@@ -7,3 +7,5 @@ web/public/data/
 .DS_Store
 *.log
 .env
+deploy/cron-worker/.dev.vars
+deploy/cron-worker/.wrangler/

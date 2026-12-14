@@ -234,10 +234,12 @@ edgeone makers deploy ./web/dist -n agenthot -t "<EDGEONE_API_TOKEN>" -e product
 
 `.github/workflows/crawl-deploy.yml`：
 
-- `cron: '0 0 * * *'`（UTC）= 北京时间每天 **08:00**。
+- `cron: '0 0,1,2,3 * * *'`（UTC）= 北京时间每天 **08:00 / 09:00 / 10:00 / 11:00**，失败后由后面的时间点自动重试。
+- 当天幂等：guard job 读取 `data/last-crawl.json`，如果北京时间当天已成功抓取则直接跳过；`workflow_dispatch` 勾选 `force` 可强制重跑。抓取失败不会写状态，后续时间点继续重试。
 - 也支持手动 `workflow_dispatch`。
-- 流程：安装依赖 → 抓取 → 写 Step Summary → `npm ci && npm run build` → 提交数据 → EdgeOne 部署。
-- 与 Issue 流程共享 `concurrency: agenthot-data`，避免同时写数据冲突。
+- 流程：guard 检查 → 安装依赖 → 抓取 → 记录成功日期 → 写 Step Summary → `npm ci && npm run build` → 提交数据 → EdgeOne 部署。
+- 与 Issue 流程共享 `concurrency: agenthot-data`，避免多个触发同时写数据冲突。
+- 可选的 Cloudflare Worker 外部兜底见 `deploy/cron-worker/`，在北京时间 08:05 / 08:35 额外触发一次，同样受当天幂等保护。
 
 首次部署建议在 Actions 页面手动跑一次，确认抓取、提交、部署三段都正常。
 
