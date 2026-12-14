@@ -20,7 +20,7 @@ async function dispatchCrawl(env, cron) {
       "User-Agent": "agenthot-cron-worker",
       "X-GitHub-Api-Version": "2022-11-28",
     },
-    body: JSON.stringify({ ref, inputs: { force: false } }),
+    body: JSON.stringify({ ref }),
   });
 
   if (!response.ok) {
