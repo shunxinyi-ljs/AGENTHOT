@@ -11,7 +11,7 @@ GitHub 的 `schedule` 事件偶发延迟或丢失。这个 Cloudflare Worker 在
    - 只授权 `shunxinyi-ljs/AGENTHOT` 这一个仓库（Repository access → Only select repositories）
    - 仓库权限只给 **Actions: Read and write**（Metadata 会自动只读）
    - 设置较短过期时间，泄露后可随时吊销
-3. 本机安装 Node.js 18+。
+3. 本机安装 Node.js 20+（Wrangler 4 的要求）。
 
 ## 配置与部署
 
