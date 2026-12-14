@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T10:06:08+08:00",
-  "window_since": "2026-12-12T09:47:34+08:00",
+  "generated_at": "2026-12-15T00:02:05+08:00",
+  "window_since": "2026-12-12T10:07:16+08:00",
   "classification": "auto",
   "sources": [
     {
@@ -23,7 +23,7 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 24.8
+      "duration_sec": 4.7
     },
     {
       "id": "dewu_tech",
@@ -45,7 +45,7 @@
       "attempts": 3,
       "retries": 0,
       "error": "",
-      "duration_sec": 8.8
+      "duration_sec": 9.8
     },
     {
       "id": "antling_blog",
@@ -62,7 +62,7 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 4.4
+      "duration_sec": 4.0
     },
     {
       "id": "hunyuan_research",
@@ -84,52 +84,49 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 24.4
+      "duration_sec": 24.9
     },
     {
       "id": "aliyun_community_feed",
       "name": "阿里云开发者社区",
       "company": "阿里",
-      "status": "empty",
-      "fetched": 0,
-      "kept": 0,
+      "status": "ok",
+      "fetched": 4,
+      "kept": 4,
       "outlines": 0,
       "errors": [],
       "notes": [
-        "仅官方号白名单；营销/SEO 标题已过滤",
-        "窗口与 Agent 关键词过滤后无文章"
+        "仅官方号白名单；营销/SEO 标题已过滤"
       ],
       "no_date": 0,
       "out_of_window": 0,
       "marketing": 0,
       "deleted_skipped": 0,
       "detail_enriched": 0,
-      "attempts": 10,
+      "attempts": 14,
       "retries": 0,
       "error": "",
-      "duration_sec": 26.1
+      "duration_sec": 37.0
     },
     {
       "id": "tencent_developer",
       "name": "腾讯云开发者社区",
       "company": "腾讯",
-      "status": "empty",
+      "status": "ok",
       "fetched": 10,
-      "kept": 0,
-      "outlines": 0,
+      "kept": 1,
+      "outlines": 1,
       "errors": [],
-      "notes": [
-        "窗口与 Agent 关键词过滤后无文章"
-      ],
+      "notes": [],
       "no_date": 0,
-      "out_of_window": 10,
+      "out_of_window": 9,
       "marketing": 0,
       "deleted_skipped": 0,
-      "detail_enriched": 0,
-      "attempts": 1,
+      "detail_enriched": 1,
+      "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 3.8
+      "duration_sec": 6.0
     },
     {
       "id": "infoq_feed",
@@ -137,36 +134,39 @@
       "company": "InfoQ",
       "status": "ok",
       "fetched": 20,
-      "kept": 12,
-      "outlines": 1,
+      "kept": 19,
+      "outlines": 7,
       "errors": [],
       "notes": [],
       "no_date": 0,
-      "out_of_window": 8,
+      "out_of_window": 1,
       "marketing": 0,
       "deleted_skipped": 0,
-      "detail_enriched": 0,
-      "attempts": 12,
+      "detail_enriched": 6,
+      "attempts": 19,
       "retries": 0,
       "error": "",
-      "duration_sec": 30.5
+      "duration_sec": 47.6
     },
     {
       "id": "wechat_bytedance",
       "name": "字节跳动技术团队（wechat2rss）",
       "company": "字节",
-      "status": "not_modified",
-      "fetched": 0,
-      "kept": 0,
+      "status": "ok",
+      "fetched": 20,
+      "kept": 1,
       "outlines": 0,
       "errors": [],
-      "notes": [
-        "条件请求返回 304，列表未变更"
-      ],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 19,
+      "marketing": 0,
+      "deleted_skipped": 0,
+      "detail_enriched": 0,
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.4
+      "duration_sec": 2.9
     },
     {
       "id": "wechat_bilibili",
@@ -183,7 +183,7 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.7
+      "duration_sec": 2.3
     },
     {
       "id": "wechat_alibaba_tech",
@@ -217,41 +217,47 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.5
+      "duration_sec": 2.6
     },
     {
       "id": "wechat_alibaba_middleware",
       "name": "阿里巴巴中间件（wechat2rss）",
       "company": "阿里",
-      "status": "not_modified",
-      "fetched": 0,
-      "kept": 0,
+      "status": "ok",
+      "fetched": 20,
+      "kept": 1,
       "outlines": 0,
       "errors": [],
-      "notes": [
-        "条件请求返回 304，列表未变更"
-      ],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 19,
+      "marketing": 0,
+      "deleted_skipped": 0,
+      "detail_enriched": 0,
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.5
+      "duration_sec": 2.7
     },
     {
       "id": "wechat_tencent_tech",
       "name": "腾讯技术工程（wechat2rss）",
       "company": "腾讯",
-      "status": "not_modified",
-      "fetched": 0,
-      "kept": 0,
-      "outlines": 0,
+      "status": "ok",
+      "fetched": 20,
+      "kept": 1,
+      "outlines": 1,
       "errors": [],
-      "notes": [
-        "条件请求返回 304，列表未变更"
-      ],
+      "notes": [],
+      "no_date": 0,
+      "out_of_window": 19,
+      "marketing": 0,
+      "deleted_skipped": 0,
+      "detail_enriched": 1,
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.4
+      "duration_sec": 2.7
     },
     {
       "id": "wechat_xiaomi_tech",
@@ -268,7 +274,7 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.6
+      "duration_sec": 1.8
     },
     {
       "id": "wechat_iqiyi_tech",
@@ -285,7 +291,7 @@
       "attempts": 1,
       "retries": 0,
       "error": "",
-      "duration_sec": 2.3
+      "duration_sec": 2.7
     },
     {
       "id": "juejin_kuaishou",
@@ -307,7 +313,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 5.3
+      "duration_sec": 5.5
     },
     {
       "id": "juejin_xiaohongshu",
@@ -380,7 +386,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 4.7
+      "duration_sec": 4.8
     },
     {
       "id": "juejin_jd_retail",
@@ -402,7 +408,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 5.0
+      "duration_sec": 5.2
     },
     {
       "id": "juejin_netease_yunxin",
@@ -424,7 +430,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 5.2
+      "duration_sec": 5.0
     },
     {
       "id": "juejin_netease_fuxi",
@@ -446,7 +452,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 5.2
+      "duration_sec": 4.7
     },
     {
       "id": "juejin_baidu",
@@ -468,7 +474,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 4.9
+      "duration_sec": 5.1
     },
     {
       "id": "juejin_ant_research",
@@ -546,7 +552,7 @@
       "attempts": 2,
       "retries": 0,
       "error": "",
-      "duration_sec": 5.1
+      "duration_sec": 5.0
     }
   ],
   "disabled_sources": [
@@ -726,28 +732,28 @@
   "deleted_skipped": 0,
   "classification_stats": {
     "mode": "llm",
-    "relevance_batches": 1,
-    "relevance_ok": 1,
+    "relevance_batches": 2,
+    "relevance_ok": 2,
     "relevance_failed": 0,
-    "relevance_articles_ok": 1,
+    "relevance_articles_ok": 24,
     "relevance_articles_failed": 0,
-    "tag_batches": 1,
-    "tag_ok": 1,
+    "tag_batches": 2,
+    "tag_ok": 2,
     "tag_failed": 0,
-    "tag_articles_ok": 1,
+    "tag_articles_ok": 15,
     "tag_articles_failed": 0,
     "pending_relevance": 0,
     "pending_tag": 0,
     "pending": 0,
-    "agents": 1,
-    "non_agents": 0,
+    "agents": 15,
+    "non_agents": 9,
     "untagged": 0,
-    "low_context_relevance": 0,
-    "low_context_tags": 0,
-    "low_confidence_tags": 0,
-    "relevance_confidence_low": 0,
-    "llm_batches": 2,
-    "llm_ok": 2,
+    "low_context_relevance": 3,
+    "low_context_tags": 2,
+    "low_confidence_tags": 2,
+    "relevance_confidence_low": 3,
+    "llm_batches": 4,
+    "llm_ok": 4,
     "llm_failed": 0
   },
   "tag_overrides": {
@@ -846,96 +852,96 @@
       }
     ]
   },
-  "finished_at": "2026-12-14T10:07:16+08:00",
+  "finished_at": "2026-12-15T00:03:39+08:00",
   "failed_sources": [],
   "merge": {
-    "new": 1,
+    "new": 24,
     "updated": 0,
     "unchanged": 0,
-    "duplicate": 11
+    "duplicate": 3
   },
   "stats": {
-    "total": 384,
+    "total": 408,
     "by_company": {
-      "阿里": 61,
+      "阿里": 66,
       "美团": 50,
+      "InfoQ": 40,
+      "腾讯": 36,
       "京东": 35,
-      "腾讯": 33,
       "网易": 31,
       "得物": 29,
-      "InfoQ": 25,
       "哔哩哔哩": 22,
+      "字节": 20,
       "爱奇艺": 20,
       "小米": 20,
-      "字节": 19,
       "百度": 19,
       "快手": 13,
       "蚂蚁": 6,
       "货拉拉": 1
     },
     "by_tag": {
-      "产品与落地": 54,
-      "coding-agent": 47,
-      "agent评测": 37,
-      "模型与推理": 30,
-      "工具调用与MCP": 28,
-      "多智能体": 24,
-      "infra": 23,
+      "产品与落地": 62,
+      "coding-agent": 50,
+      "agent评测": 40,
+      "模型与推理": 32,
+      "工具调用与MCP": 31,
+      "infra": 28,
+      "多智能体": 27,
       "RAG与记忆": 22,
       "data-agent": 16,
-      "多模态与具身": 10,
+      "多模态与具身": 11,
       "推荐系统": 2
     },
     "by_source": {
       "美团技术团队": 50,
+      "InfoQ 中文站 RSS": 43,
       "得物技术": 28,
-      "InfoQ 中文站 RSS": 27,
-      "阿里巴巴中间件（wechat2rss）": 20,
+      "阿里巴巴中间件（wechat2rss）": 21,
+      "腾讯技术工程（wechat2rss）": 20,
+      "字节跳动技术团队（wechat2rss）": 20,
       "阿里技术（wechat2rss）": 20,
       "网易智企云信（掘金）": 20,
       "爱奇艺技术产品团队（wechat2rss）": 20,
       "小米技术（wechat2rss）": 20,
       "阿里云开发者（wechat2rss）": 20,
-      "腾讯技术工程（wechat2rss）": 19,
-      "字节跳动技术团队（wechat2rss）": 19,
       "百度Geek说（掘金）": 19,
       "京东云开发者（掘金）": 18,
       "哔哩哔哩技术（wechat2rss）": 18,
       "京东零售技术（掘金）": 17,
       "快手技术（掘金）": 12,
+      "腾讯云开发者社区": 11,
       "网易伏羲（掘金）": 11,
-      "腾讯云开发者社区": 10,
+      "阿里云开发者社区": 5,
       "腾讯混元研究博客": 4,
       "蚂蚁百灵 Ling 博客": 4,
       "哔哩哔哩技术（掘金）": 4,
       "支付宝体验科技（掘金）": 2,
-      "阿里云开发者社区": 1,
       "manual": 1
     },
-    "with_outline": 176,
-    "with_intro": 303,
+    "with_outline": 184,
+    "with_intro": 327,
     "pending": 0,
     "pending_relevance": 0,
     "pending_tag": 0,
     "tip": 0,
     "favorites": 0,
-    "latest": "2026-12-14T18:00:00+08:00",
+    "latest": "2026-12-15T02:38:25+08:00",
     "earliest": "2025-12-12T14:14:23+08:00"
   },
   "tag_support": {
     "topic_count": 11,
     "active_count": 10,
     "active": {
-      "产品与落地": 54,
-      "coding-agent": 47,
-      "agent评测": 37,
-      "模型与推理": 30,
-      "工具调用与MCP": 28,
-      "多智能体": 24,
-      "infra": 23,
+      "产品与落地": 62,
+      "coding-agent": 50,
+      "agent评测": 40,
+      "模型与推理": 32,
+      "工具调用与MCP": 31,
+      "infra": 28,
+      "多智能体": 27,
       "RAG与记忆": 22,
       "data-agent": 16,
-      "多模态与具身": 10
+      "多模态与具身": 11
     },
     "below_min": {
       "推荐系统": 2
