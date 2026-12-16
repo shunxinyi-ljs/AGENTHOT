@@ -83,13 +83,7 @@ export default function SubmitPage({ repo, onToast, companies }) {
   return (
     <div className="submit-page">
       <section className="submit-hero">
-        <span className="hero-kicker">
-          <span className="live-dot" /> 社区补录通道
-        </span>
-        <h1>
-          看到好文章？
-          <span className="grad">贴个链接进来。</span>
-        </h1>
+        <h1>贴链接，补录 Agent 文章</h1>
         <p>
           不用登录、不用 token。填好链接后会生成一个预填内容的 GitHub Issue，仓库里的 Actions 抓取标题、发布时间和大纲后自动入库。
           微信链接按单条处理：只抓这一条，不批量。

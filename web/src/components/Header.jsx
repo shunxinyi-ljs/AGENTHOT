@@ -28,10 +28,10 @@ export default function Header({
         </button>
 
         <nav className="nav" aria-label="主导航">
-          <button className={`nav-link ${route === 'home' ? 'is-active' : ''}`} onClick={() => onNavigate('home')}>
+          <button className={`nav-link ${route === 'home' ? 'is-active' : ''}`} onClick={() => onNavigate('home')} aria-current={route === 'home' ? 'page' : undefined}>
             文章流
           </button>
-          <button className={`nav-link ${route === 'submit' ? 'is-active' : ''}`} onClick={() => onNavigate('submit')}>
+          <button className={`nav-link ${route === 'submit' ? 'is-active' : ''}`} onClick={() => onNavigate('submit')} aria-current={route === 'submit' ? 'page' : undefined}>
             贴链接
           </button>
         </nav>
@@ -46,8 +46,11 @@ export default function Header({
             aria-label="同步设置"
             title={syncConfigured ? '同步接口已配置，点击修改' : '配置 Worker 地址与同步口令'}
           >
-            <span className="sync-dot" aria-hidden="true" />
-            同步设置
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="m10 3-.7 2.3-2 .9L5 5.6 3 9l1.6 1.8v2.4L3 15l2 3.4 2.3-.6 2 .9.7 2.3h4l.7-2.3 2-.9 2.3.6 2-3.4-1.6-1.8v-2.4L21 9l-2-3.4-2.3.6-2-.9L14 3z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span className="sync-label">同步设置</span>
           </button>
           <button className="favorite-btn" onClick={onOpenFavorites} aria-label="打开我的收藏抽屉">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">

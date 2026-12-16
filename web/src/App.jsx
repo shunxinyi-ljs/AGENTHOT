@@ -560,8 +560,10 @@ export default function App() {
 
       <footer className="site-footer">
         <div>
-          <strong>AGENTHOT</strong>
-          <span className="muted"> · 国内大厂 Agent 技术文章聚合</span>
+          <div className="footer-brand">
+            <strong>AGENTHOT</strong>
+            <span className="muted">国内大厂 Agent 技术文章聚合</span>
+          </div>
           <p className="footer-note">
             只聚合标题、发布时间、链接、首段摘录与 h2/h3 大纲，不存储正文；抓取遵循 robots.txt 与 ≥2s 限速。
           </p>
@@ -615,7 +617,7 @@ export default function App() {
         />
       ) : null}
 
-      {toast ? <div className="toast">{toast}</div> : null}
+      {toast ? <div className="toast" role="status">{toast}</div> : null}
     </div>
   )
 }

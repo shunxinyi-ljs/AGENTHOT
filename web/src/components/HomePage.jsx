@@ -182,18 +182,13 @@ export default function HomePage({
       ) : null}
 
       <section className="hero">
-        <div className="hero-kicker">
-          <span className="live-dot" /> 国内大厂 Agent 技术观察站
+        <div className="hero-intro">
+          <h1 className="hero-title">国内大厂 Agent 技术文章</h1>
+          <p className="hero-sub">
+            美团、腾讯、字节、得物、蚂蚁、B站、InfoQ，每日自动抓取标题、发布时间与章节大纲。
+            只读外站，不存正文，专注做一张可检索的 Agent 技术地图。
+          </p>
         </div>
-        <h1 className="hero-title">
-          把大厂 Agent 实践
-          <br />
-          <span className="grad">烧成一锅热点。</span>
-        </h1>
-        <p className="hero-sub">
-          美团 · 腾讯 · 字节 · 得物 · 蚂蚁 · B站 · InfoQ，每日自动抓取标题、发布时间与章节大纲。
-          只读外站，不存正文，专注做一张可检索的 Agent 技术地图。
-        </p>
         <div className="hero-stats">
           <div className="stat">
             <strong>{visible.length}</strong>
@@ -277,6 +272,7 @@ export default function HomePage({
             <button
               className={`chip ${company === '全部' ? 'is-active' : ''}`}
               onClick={() => setCompany('全部')}
+              aria-pressed={company === '全部'}
             >
               全部 <em>{visible.length}</em>
             </button>
@@ -286,8 +282,8 @@ export default function HomePage({
                 className={`chip ${company === name ? 'is-active' : ''}`}
                 onClick={() => setCompany(company === name ? '全部' : name)}
                 style={{ '--chip-color': companyColors[name] || hashColor(name) }}
+                aria-pressed={company === name}
               >
-                <i className="dot" />
                 {name} <em>{count}</em>
               </button>
             ))}
@@ -363,8 +359,7 @@ export default function HomePage({
         </section>
       ) : (
         <div className="empty-state">
-          <div className="empty-flame">△</div>
-          <h3>这口锅里暂时没有文章</h3>
+          <h3>没有匹配的文章</h3>
           <p>换个关键词，或者清除公司 / 主题筛选试试。</p>
           {activeFilters ? (
             <button className="primary-btn" onClick={resetFilters}>
