@@ -141,7 +141,7 @@
     "robots_exception": false,
     "manual_status": "",
     "collected_at": "2026-12-16T00:03:58+08:00",
-    "favorite": false
+    "favorite": true
   },
   {
     "id": "04ec6ee05e11bba1",
@@ -170,7 +170,7 @@
     "robots_exception": false,
     "manual_status": "",
     "collected_at": "2026-12-16T00:03:58+08:00",
-    "favorite": false
+    "favorite": true
   },
   {
     "id": "43b142200e69b3d6",
@@ -316,7 +316,7 @@
     "robots_exception": false,
     "manual_status": "",
     "collected_at": "2026-12-16T00:03:58+08:00",
-    "favorite": false
+    "favorite": true
   },
   {
     "id": "61581d650acf8a54",
