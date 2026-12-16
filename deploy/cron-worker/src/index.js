@@ -78,7 +78,7 @@ function validateSyncPayload(payload) {
   return { action, ids };
 }
 
-async function dispatchWorkflow(env, { workflow, ref, inputs, label }) {
+async function dispatchWorkflow(env, { workflow, ref, inputs = null, label }) {
   const token = env.GITHUB_TOKEN;
   if (!token) {
     throw new Error("GITHUB_TOKEN secret is not configured");
@@ -113,6 +113,7 @@ export default {
     await dispatchWorkflow(env, {
       workflow: env.GITHUB_WORKFLOW || "crawl-deploy.yml",
       ref: env.GITHUB_REF || "main",
+      inputs: null,
       label: controller.cron,
     });
   },
