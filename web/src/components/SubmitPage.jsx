@@ -83,17 +83,21 @@ export default function SubmitPage({ repo, onToast, companies }) {
   return (
     <div className="submit-page">
       <section className="submit-hero">
-        <h1>贴链接，补录 Agent 文章</h1>
-        <p>
-          不用登录、不用 token。填好链接后会生成一个预填内容的 GitHub Issue，仓库里的 Actions 抓取标题、发布时间和大纲后自动入库。
-          微信链接按单条处理：只抓这一条，不批量。
-        </p>
+        <div>
+          <h1>把下一篇，带进来。</h1>
+          <p>贴一个链接，给这份文章集添一点新的。标题、公司和备注，都可以稍后再填。</p>
+        </div>
+        <div className="collection-note">
+          <span>文章补录</span>
+          <p>只需要一个公开可访问的链接</p>
+          <span>生成预填 Issue，由你确认提交</span>
+        </div>
       </section>
 
       <div className="submit-grid">
         <section className="submit-card">
-          <label className="field">
-            <span>文章链接</span>
+          <label className="field field--link">
+            <span>先贴一个文章链接</span>
             <input
               type="text"
               value={rawUrl}
@@ -117,6 +121,9 @@ export default function SubmitPage({ repo, onToast, companies }) {
             </p>
           ) : null}
 
+          <details className="optional-fields">
+            <summary>补充一点信息（可选）</summary>
+            <div className="optional-fields-body">
           <label className="field">
             <span>文章标题（可选，解析失败时使用）</span>
             <input
@@ -154,6 +161,10 @@ export default function SubmitPage({ repo, onToast, companies }) {
             />
             <em className="field-count">{note.length}/500</em>
           </label>
+            </div>
+          </details>
+
+          <p className="submit-helper">本站无需登录或 token。这里只生成预填好的 GitHub Issue，不会自动提交；由你在 GitHub 确认后，Actions 才会抓取并入库。</p>
 
           {!repoReady ? (
             <p className="field-warn">

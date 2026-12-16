@@ -59,6 +59,7 @@ export default function HomePage({
   const [selectedTopics, setSelectedTopics] = useState([])
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('published_desc')
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
   const pendingCount = useMemo(() => visible.filter((item) => String(item.tag_status || '').startsWith('pending')).length, [visible])
@@ -183,33 +184,28 @@ export default function HomePage({
 
       <section className="hero">
         <div className="hero-intro">
-          <h1 className="hero-title">国内大厂 Agent 技术文章</h1>
-          <p className="hero-sub">
-            美团、腾讯、字节、得物、蚂蚁、B站、InfoQ，每日自动抓取标题、发布时间与章节大纲。
-            只读外站，不存正文，专注做一张可检索的 Agent 技术地图。
-          </p>
+          <h1 className="hero-title">读一点新的。</h1>
+          <p className="hero-sub">来自国内技术团队的 Agent 实践。找到想读的，留住喜欢的。</p>
         </div>
-        <div className="hero-stats">
-          <div className="stat">
-            <strong>{visible.length}</strong>
-            <span>篇文章</span>
-          </div>
-          <div className="stat">
-            <strong>{companies.length}</strong>
-            <span>公司 / 来源</span>
-          </div>
-          <div className="stat">
-            <strong>{recentCount}</strong>
-            <span>近 30 天</span>
-          </div>
-          <div className="stat">
-            <strong>{sourceCount}</strong>
-            <span>抓取源</span>
-          </div>
+        <div className="collection-note">
+          <span>Agent 技术文章集</span>
+          <p><strong>{visible.length}</strong> 篇文章，来自 {companies.length} 个公司 / 来源</p>
+          <span>近 30 天 {recentCount} 篇，{sourceCount} 个抓取源</span>
         </div>
       </section>
 
       <section className="filter-panel" aria-label="筛选">
+        <div className="library-toolbar">
+          <div className="library-heading">
+            <h2>文章阅览</h2>
+            <span>按你的好奇心，挑一篇开始。</span>
+          </div>
+          <button className={`filter-toggle ${filtersOpen || activeFilters ? 'is-active' : ''}`} onClick={() => setFiltersOpen((prev) => !prev)} aria-expanded={filtersOpen} aria-controls="article-filters">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="3" /><circle cx="15" cy="17" r="3" /></svg>
+            {filtersOpen ? '收起筛选' : '筛选文章'}
+            {company !== '全部' || selectedTopics.length ? <span>{(company !== '全部' ? 1 : 0) + selectedTopics.length}</span> : null}
+          </button>
+        </div>
         <div className="toolbar">
           <label className="search-box">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
@@ -266,6 +262,7 @@ export default function HomePage({
           </div>
         </div>
 
+        <div id="article-filters" className="filter-options" hidden={!filtersOpen}>
         <div className="filter-row">
           <span className="filter-label">公司</span>
           <div className="chip-scroll">
@@ -324,11 +321,13 @@ export default function HomePage({
             {topicList.length === 0 && pendingCount === 0 && tipCount === 0 ? <span className="muted">暂无主题标签</span> : null}
           </div>
         </div>
+        </div>
 
         <div className="result-line">
           <span>
             共 <strong>{visible.length}</strong> 篇，当前显示 <strong>{filtered.length}</strong> 篇
-            {selectedTopics.length ? ` · 已选 ${selectedTopics.length} 个主题` : ''}
+            {company !== '全部' ? <span className="active-filter-name">{company}</span> : null}
+            {selectedTopics.map((topic) => <span className="active-filter-name" key={topic}>{topic === PENDING_KEY ? '待分类' : topic === TIP_KEY ? '待补全' : topic}</span>)}
           </span>
           {activeFilters ? (
             <button className="text-btn" onClick={resetFilters}>
@@ -340,9 +339,10 @@ export default function HomePage({
 
       {filtered.length ? (
         <section className="card-grid">
-          {filtered.map((article) => (
+          {filtered.map((article, index) => (
             <ArticleCard
               key={article.id}
+              featured={index === 0 && !activeFilters && sort === 'published_desc'}
               article={article}
               detail={details?.get(article.id)}
               onNeedDetail={onNeedDetail}

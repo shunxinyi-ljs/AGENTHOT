@@ -4,7 +4,7 @@ import HomePage from './components/HomePage.jsx'
 import SyncSettingsDialog, { normalizeSyncUrl } from './components/SyncSettingsDialog.jsx'
 
 const SubmitPage = lazy(() => import('./components/SubmitPage.jsx'))
-const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer.jsx'))
+const FavoritesPage = lazy(() => import('./components/FavoritesPage.jsx'))
 
 const FAV_KEY = 'agenthot:favorites:v1'
 const QUEUE_KEY = 'agenthot:favorites-queue:v1'
@@ -95,6 +95,7 @@ function currentRoute() {
     return 'home'
   }
   if (hash.startsWith('submit')) return 'submit'
+  if (hash.startsWith('favorites')) return 'favorites'
   return 'home'
 }
 
@@ -125,7 +126,6 @@ export default function App() {
   const [importPrompt, setImportPrompt] = useState(
     () => readFavorites().length > 0 && !localStorage.getItem(IMPORT_KEY),
   )
-  const [favoritesOpen, setFavoritesOpen] = useState(false)
   const [favoriteOverrides, setFavoriteOverrides] = useState({})
   const favoriteOverridesRef = useRef(favoriteOverrides)
   const [syncedDeleted, setSyncedDeleted] = useState([])
@@ -486,8 +486,7 @@ export default function App() {
   }, [data.companies])
 
   const go = (target) => {
-    if (target === 'submit') window.location.hash = '#/submit'
-    else window.location.hash = '#/'
+    window.location.hash = target === 'home' ? '#/' : `#/${target}`
   }
 
   return (
@@ -496,10 +495,6 @@ export default function App() {
         route={route}
         onNavigate={go}
         favoriteCount={favoriteIds.size}
-        onOpenFavorites={() => {
-          go('home')
-          setFavoritesOpen(true)
-        }}
         onOpenSyncSettings={() => setSyncSettingsOpen(true)}
         syncConfigured={syncConfigured}
         updatedAt={data.report?.generated_at}
@@ -533,6 +528,26 @@ export default function App() {
             <p>{data.error}</p>
             <p className="muted">请先运行 <code>python -m crawler.run</code> 与 <code>npm run build</code>。</p>
           </div>
+        ) : route === 'favorites' ? (
+          <Suspense fallback={PAGE_FALLBACK}>
+            <FavoritesPage
+              articles={favoriteArticles}
+              companyColors={companyColors}
+              details={details}
+              favoriteIds={favoriteIds}
+              queue={queue}
+              queuedCount={pendingCount}
+              favoriteIssue={favoriteIssue}
+              deletedItems={deletedItems}
+              deleteIssue={deleteIssue}
+              syncConfigured={syncConfigured}
+              onToggleFavorite={toggleFavorite}
+              onDeleteArticle={requestDelete}
+              onUndoDelete={undoDelete}
+              onNeedDetail={ensureDetails}
+              onNavigate={go}
+            />
+          </Suspense>
         ) : route === 'submit' ? (
           <Suspense fallback={PAGE_FALLBACK}>
             <SubmitPage repo={GITHUB_REPO} onToast={setToast} companies={data.companies} />
@@ -589,24 +604,6 @@ export default function App() {
           ) : null}
         </div>
       </footer>
-
-      {favoritesOpen ? (
-        <Suspense fallback={null}>
-          <FavoritesDrawer
-            open
-            articles={favoriteArticles}
-            companyColors={companyColors}
-            details={details}
-            favoriteIds={favoriteIds}
-            queue={queue}
-            syncConfigured={syncConfigured}
-            onToggleFavorite={toggleFavorite}
-            onDeleteArticle={requestDelete}
-            onNeedDetail={ensureDetails}
-            onClose={() => setFavoritesOpen(false)}
-          />
-        </Suspense>
-      ) : null}
 
       {syncSettingsOpen ? (
         <SyncSettingsDialog

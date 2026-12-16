@@ -28,6 +28,7 @@ export default function ArticleCard({
   onTagClick,
   selectedTopics,
   compact = false,
+  featured = false,
 }) {
   const [introOpen, setIntroOpen] = useState(false)
   const queued = Boolean(pendingAction)
@@ -36,7 +37,8 @@ export default function ArticleCard({
   const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
   const intro = detail?.intro || article.intro || article.summary || ''
-  const previewIntro = introOpen || intro.length <= 78 ? intro : `${intro.slice(0, 78)}…`
+  const previewLength = featured ? 120 : 90
+  const previewIntro = introOpen || intro.length <= previewLength ? intro : `${intro.slice(0, previewLength)}…`
   const outline = detail?.outline || article.outline || []
   const shown = outline.slice(0, 3)
   const rest = outline.length - shown.length
@@ -45,7 +47,7 @@ export default function ArticleCard({
 
   return (
     <article
-      className={`card ${compact ? 'card--compact' : ''}`}
+      className={`card ${compact ? 'card--compact' : ''} ${featured ? 'card--featured' : ''}`}
       style={{ '--accent': color }}
       onMouseEnter={onNeedDetail}
       onFocus={onNeedDetail}
@@ -79,9 +81,9 @@ export default function ArticleCard({
                   : '收藏（加入待提交队列）'
             }
           >
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path
-                d="M12 20.3l-1.4-1.3C5.4 14.5 2 11.4 2 7.6 2 4.5 4.4 2 7.5 2c1.7 0 3.4.8 4.5 2.1C13.1 2.8 14.8 2 16.5 2 19.6 2 22 4.5 22 7.6c0 3.8-3.4 6.9-8.6 11.4L12 20.3z"
+                d="M6 3h12v18l-6-4-6 4z"
                 fill={favorite ? 'currentColor' : 'none'}
                 stroke="currentColor"
                 strokeWidth="1.6"
@@ -103,7 +105,7 @@ export default function ArticleCard({
       {!compact && intro ? (
         <div className="card-intro-block">
           <p className={`card-intro ${introOpen ? 'is-open' : ''}`}>{previewIntro}</p>
-          {intro.length > 78 ? (
+          {intro.length > previewLength ? (
             <button className="intro-toggle" onClick={() => setIntroOpen((prev) => !prev)}>
               {introOpen ? '收起' : '展开'}
             </button>
@@ -138,12 +140,15 @@ export default function ArticleCard({
 
       {!pending && !tip && visibleTags.length ? (
         <div className="card-tags">
-          {visibleTags.map((tag) => (
+          {visibleTags.map((tag) => compact ? (
+            <span className="tag" key={tag}>{tag}</span>
+          ) : (
             <button
               key={tag}
               className={`tag ${selectedTopics?.includes(tag) ? 'is-active' : ''}`}
               onClick={() => onTagClick(tag)}
               title={`筛选主题：${tag}`}
+              aria-pressed={selectedTopics?.includes(tag) || false}
             >
               {tag}
             </button>

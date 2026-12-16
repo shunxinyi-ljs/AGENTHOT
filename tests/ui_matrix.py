@@ -105,6 +105,9 @@ def main():
             check("文章详情写入本地缓存", bool(details_cache) and len(details_cache.get("rows", [])) == index_total)
 
             # 2. 公司筛选
+            check("默认收起筛选，首屏留给文章", page.locator("#article-filters").get_attribute("hidden") is not None)
+            page.locator(".filter-toggle").click()
+            check("筛选可展开", page.locator("#article-filters").is_visible())
             company_chips = page.locator(".filter-row").filter(has_text="公司").locator(".chip")
             full_count = result_count(page)
             company_chips.nth(1).click()
@@ -130,8 +133,18 @@ def main():
                 page.wait_for_timeout(100)
                 filtered = result_count(page)
                 check("主题筛选生效", 0 < filtered <= full_count, f"{filtered}/{full_count}")
+                page.locator(".filter-toggle").click()
+                check("收起后仍能看到已选主题", page.locator(".result-line .active-filter-name").count() == 1)
+                check("收起后清除入口仍可见", page.locator(".text-btn").is_visible())
+                page.locator(".filter-toggle").click()
                 topic_chips.first.click()
                 check("主题筛选可取消", result_count(page) == full_count)
+                if topic_chips.count() >= 2:
+                    topic_chips.nth(0).click()
+                    topic_chips.nth(1).click()
+                    check("主题多选保留", page.locator('.chip--topic[aria-pressed="true"]').count() == 2)
+                    page.locator(".text-btn").click()
+                    check("清除多选恢复全量", result_count(page) == full_count)
             else:
                 check("主题筛选生效", False, "没有主题 chip")
 
@@ -151,50 +164,66 @@ def main():
             page.locator(".card").first.locator(".card-fav").click()
             check("可移出待提交", "待提交 0 条" in page.locator(".pending-pill").inner_text())
 
-            # 7. 右上角收藏按钮打开我的收藏抽屉
+            # 7. 书架是同级页面，支持直接访问与历史导航
             check("我的筛选栏已移除", page.locator(".filter-row").filter(has_text="我的").count() == 0)
-            check("收藏按钮旁数量为收藏量", f"{favorite_total} 篇" in page.locator(".header-stat").inner_text())
+            check("导航数量为收藏量", int(page.locator(".favorite-count").inner_text()) == favorite_total)
+            page.locator(".filter-toggle").click()
             check(
                 "公司/主题筛选无横向溢出",
                 page.locator(".filter-row .chip-scroll").evaluate_all(
                     "els => els.every((el) => el.scrollWidth <= el.clientWidth + 1)"
                 ),
             )
-            page.locator(".header-actions .favorite-btn").click()
-            page.wait_for_selector(".drawer")
-            check("收藏抽屉懒加载", any("FavoritesDrawer" in url for url in requests))
-            check("我的收藏抽屉标题", page.locator(".drawer h2").inner_text().strip() == "我的收藏")
-            check("我的收藏抽屉条数", page.locator(".favorite-item").count() == favorite_total)
-            check("收藏抽屉复用文章卡片", page.locator(".favorite-grid .card").count() == favorite_total)
-            drawer_width = page.locator(".drawer").bounding_box()["width"]
-            check("桌面端收藏抽屉加宽", drawer_width >= 900, f"{drawer_width:.0f}px")
+            page.locator(".nav .favorite-btn").click()
+            page.wait_for_selector(".favorites-page")
+            check("书架页面懒加载", any("FavoritesPage" in url for url in requests))
+            check("书架是独立路由", page.evaluate("location.hash") == "#/favorites")
+            check("我的收藏标题", page.locator(".shelf-toolbar h2").inner_text().strip() == "我的收藏")
+            check("书架条数", page.locator(".favorite-item").count() == favorite_total)
+            check("书架复用文章卡片", page.locator(".favorite-grid .card").count() == favorite_total)
+            shelf_width = page.locator(".favorites-page").bounding_box()["width"]
+            check("桌面端书架使用完整阅读画布", shelf_width >= 900, f"{shelf_width:.0f}px")
             if favorite_total >= 2:
                 cols = page.locator(".favorite-grid").evaluate(
                     "el => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length"
                 )
-                check("收藏抽屉桌面两列网格", cols == 2, str(cols))
+                check("书架桌面三列网格", cols == 3, str(cols))
             if favorite_total:
                 first_fav_href = page.locator(".favorite-grid .card .card-title a").first.get_attribute("href")
                 check("收藏条目链接原文", bool(first_fav_href and first_fav_href.startswith("http")))
-            page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
-            check("收藏抽屉关闭", page.locator(".drawer").count() == 0)
+            page.reload(wait_until="networkidle")
+            page.wait_for_selector(".favorites-page")
+            check("书架可直接访问和刷新", page.locator(".favorite-item").count() == favorite_total)
+            page.locator(".nav-link").filter(has_text="阅览").click()
+            page.wait_for_selector(".home")
+            check("书架可返回阅览", page.locator(".favorites-page").count() == 0)
+            page.go_back(wait_until="networkidle")
+            page.wait_for_selector(".favorites-page")
+            check("浏览器后退返回书架", page.evaluate("location.hash") == "#/favorites")
+            page.go_forward(wait_until="networkidle")
+            page.wait_for_selector(".home")
+            check("浏览器前进返回阅览", page.locator(".card").count() == visible_total)
 
             page.set_viewport_size({"width": 390, "height": 844})
-            page.wait_for_timeout(100)
-            page.locator(".header-actions .favorite-btn").click()
-            page.wait_for_selector(".drawer")
-            mobile_width = page.locator(".drawer").bounding_box()["width"]
-            check("手机端收藏抽屉满屏", abs(mobile_width - 390) < 2, f"{mobile_width:.0f}px")
+            page.locator(".nav .favorite-btn").click()
+            page.wait_for_selector(".favorites-page")
+            check("手机端书架无横向溢出", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
             if favorite_total >= 2:
                 mobile_cols = page.locator(".favorite-grid").evaluate(
                     "el => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length"
                 )
-                check("手机端收藏抽屉单列", mobile_cols == 1, str(mobile_cols))
-            page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
+                check("手机端书架单列", mobile_cols == 1, str(mobile_cols))
+            page.locator(".nav-link").filter(has_text="阅览").click()
+            page.wait_for_selector(".home")
             page.set_viewport_size({"width": 1280, "height": 900})
-            page.wait_for_timeout(100)
 
-            # 8. 章节大纲展开
+            # 8. 首段与章节大纲展开
+            intro_card = page.locator(".card").filter(has=page.locator(".intro-toggle")).first
+            intro_before = intro_card.locator(".card-intro").inner_text()
+            intro_card.locator(".intro-toggle").click()
+            check("首段可展开完整摘录", "is-open" in intro_card.locator(".card-intro").get_attribute("class") and len(intro_card.locator(".card-intro").inner_text()) >= len(intro_before))
+            intro_card.locator(".intro-toggle").click()
+            check("首段可收起", intro_card.locator(".card-intro").inner_text() == intro_before)
             outline_card = page.locator(".card").filter(has=page.locator(".card-outline")).first
             if outline_card.count():
                 outline_card.locator(".card-outline summary").click()
@@ -377,26 +406,26 @@ def main():
                 and "待提交 0 条" in page.locator(".pending-pill").inner_text(),
             )
 
-            drawer_fav_total = int(page.locator(".header-stat").inner_text().split()[0])
-            page.locator(".header-actions .favorite-btn").click()
-            page.wait_for_selector(".drawer")
-            check("配置后收藏抽屉计数一致", page.locator(".favorite-item").count() == drawer_fav_total)
+            shelf_fav_total = int(page.locator(".favorite-count").inner_text())
+            page.locator(".nav .favorite-btn").click()
+            page.wait_for_selector(".favorites-page")
+            check("配置后书架计数一致", page.locator(".favorite-item").count() == shelf_fav_total)
             before_reqs = len(sync_requests)
             page.locator(".favorite-grid .card .card-fav").first.click()
             page.wait_for_timeout(400)
             remove_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
             check(
-                "收藏抽屉取消收藏调用 POST /sync",
+                "书架取消收藏调用 POST /sync",
                 bool(remove_req) and remove_req["body"].get("action") == "favorite_remove",
             )
             check(
-                "取消收藏后抽屉与计数更新",
-                page.locator(".favorite-item").count() == drawer_fav_total - 1
-                and int(page.locator(".header-stat").inner_text().split()[0]) == drawer_fav_total - 1
+                "取消收藏后书架与计数更新",
+                page.locator(".favorite-item").count() == shelf_fav_total - 1
+                and int(page.locator(".header-stat").inner_text().split()[0]) == shelf_fav_total - 1
                 and "待提交 0 条" in page.locator(".pending-pill").inner_text(),
             )
-            page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
-            page.wait_for_timeout(100)
+            page.locator(".nav-link").filter(has_text="阅览").click()
+            page.wait_for_selector(".home")
 
             before_cards = page.locator(".card").count()
             before_reqs = len(sync_requests)
@@ -459,7 +488,7 @@ def main():
             page.wait_for_timeout(100)
 
             # 11. 贴链接页
-            page.locator(".nav-link").filter(has_text="贴链接").click()
+            page.locator(".nav-link").filter(has_text="补录").click()
             page.wait_for_selector(".submit-page")
             check("贴链接页懒加载", any("SubmitPage" in url for url in requests))
             url_input = page.locator('.submit-card input[type="text"]').first
@@ -468,11 +497,38 @@ def main():
             issue_anchor = page.locator("a.primary-btn").filter(has_text="打开 GitHub Issue")
             check("生成补录 Issue", issue_anchor.count() == 1 and "AGENTHOT_URL" in issue_anchor.get_attribute("href"))
             check("补录 Issue 指向实际仓库", issue_anchor.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX), issue_anchor.get_attribute("href"))
+            check("可选信息默认收起", not page.locator(".optional-fields").get_attribute("open"))
+            page.locator(".optional-fields summary").click()
+            optional_inputs = page.locator(".optional-fields input")
+            optional_inputs.nth(0).fill("标题" * 70)
+            optional_inputs.nth(1).fill("美团技术团队")
+            page.locator(".optional-fields textarea").fill("测试备注" * 150)
+            check("可选标题保留120字限制", len(optional_inputs.nth(0).input_value()) == 120)
+            check("备注保留500字限制", len(page.locator(".optional-fields textarea").input_value()) == 500)
+            check("可选标题进入补录 Issue", "AGENTHOT_TITLE" in issue_anchor.get_attribute("href"))
+            page.locator(".optional-fields summary").click()
+            check("收起可选信息不丢失内容", len(optional_inputs.nth(0).input_value()) == 120)
+            browser_context = page.context
+            browser_context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base.rstrip("/"))
+            page.locator(".submit-actions button").filter(has_text="复制 Issue 链接").click()
+            page.wait_for_function("document.querySelector('.toast')?.textContent === 'Issue 链接已复制'")
+            check("补录链接可复制", page.evaluate("navigator.clipboard.readText()") == issue_anchor.get_attribute("href"))
             url_input.fill("https://mp.weixin.qq.com/s/abcdefg")
             check("微信单篇提示", any("只对这一条链接" in text for text in page.locator(".field-ok").all_inner_texts()))
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.locator(".optional-fields summary").click()
+            optional_inputs.nth(0).fill("手机补录测试")
+            page.locator(".optional-fields textarea").fill("手机长备注测试" * 80)
+            page.locator(".optional-fields summary").click()
+            check("手机可选信息能填写和收起", not page.locator(".optional-fields").get_attribute("open") and optional_inputs.nth(0).input_value() == "手机补录测试")
+            check("手机补录无横向溢出", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+            page.set_viewport_size({"width": 1280, "height": 900})
+            page.goto(f"{base}#/submit", wait_until="networkidle")
+            page.wait_for_selector(".submit-page")
+            check("补录页面可直接访问", page.evaluate("location.hash") == "#/submit")
 
             # 12. 旧主题页链接兼容
-            page.locator(".nav-link").filter(has_text="文章流").click()
+            page.locator(".nav-link").filter(has_text="阅览").click()
             page.wait_for_selector(".card")
             check("主题页导航入口已移除", page.locator(".nav-link").filter(has_text="主题").count() == 0)
             page.goto(f"{base}#/topics", wait_until="networkidle")
@@ -485,6 +541,34 @@ def main():
 
             unexpected_errors = [msg for msg in console_errors if "status of 500" not in msg]
             check("无浏览器控制台错误", not unexpected_errors, "; ".join(unexpected_errors[:3]))
+
+            loading_page = browser.new_page(viewport={"width": 390, "height": 844})
+            held_index_requests = []
+            loading_page.route("**/data/articles-index.json*", lambda route: held_index_requests.append(route))
+            loading_page.goto(base, wait_until="domcontentloaded")
+            loading_page.wait_for_selector(".state-panel")
+            check("加载状态有明确文字", "正在加载文章索引" in loading_page.locator(".state-panel").inner_text())
+            index_rows = json.loads((dist / "data" / "articles-index.json").read_text(encoding="utf-8"))
+            for row in index_rows:
+                row["favorite"] = False
+            for route in held_index_requests:
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(index_rows))
+            loading_page.wait_for_selector(".card")
+            check("加载完成后显示文章", loading_page.locator(".card").count() == visible_total)
+            loading_page.locator(".nav .favorite-btn").click()
+            loading_page.wait_for_selector(".shelf-empty")
+            check("空书架有明确说明", "书架还空着" in loading_page.locator(".shelf-empty").inner_text())
+            loading_page.locator(".shelf-empty button").click()
+            loading_page.wait_for_selector(".home .card")
+            check("空书架可返回阅览", loading_page.locator(".home .card").count() == visible_total)
+            loading_page.close()
+
+            error_page = browser.new_page()
+            error_page.route("**/data/articles-index.json*", lambda route: route.abort())
+            error_page.goto(base, wait_until="networkidle")
+            error_page.wait_for_selector(".state-panel--error")
+            check("数据失败显示错误状态", "数据加载失败" in error_page.locator(".state-panel--error").inner_text())
+            error_page.close()
 
             browser.close()
     finally:

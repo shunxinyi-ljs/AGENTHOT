@@ -18,8 +18,13 @@ export default function SyncSettingsDialog({ config, onSave, onClear, onClose })
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
     }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
   }, [onClose])
 
   const submit = (event) => {
