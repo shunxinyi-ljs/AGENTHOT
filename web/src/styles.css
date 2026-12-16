@@ -1120,7 +1120,8 @@ code {
 .favorite-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  align-items: stretch;
+  gap: 12px;
 }
 
 .favorite-item {
@@ -1129,6 +1130,109 @@ code {
 
 .favorite-item .card {
   height: 100%;
+}
+
+.favorite-item .card--compact {
+  min-height: 0;
+  padding: 12px 13px 10px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+.card--compact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+}
+
+.card--compact .card-top {
+  gap: 8px;
+}
+
+.card--compact .company-pill {
+  gap: 5px;
+  padding: 2px 8px;
+  font-size: 0.66rem;
+}
+
+.card--compact .company-pill .dot {
+  width: 5px;
+  height: 5px;
+}
+
+.card--compact .card-actions {
+  gap: 0;
+}
+
+.card--compact .card-fav,
+.card--compact .card-del {
+  height: 24px;
+  padding: 0 6px;
+  font-size: 0.68rem;
+}
+
+.card--compact .card-fav {
+  gap: 4px;
+}
+
+.card--compact .card-title {
+  margin: 9px 0 7px;
+  min-height: calc(1.45em * 2);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+}
+
+.card--compact .card-tags {
+  min-height: 21px;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.card--compact .tag {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.64rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card--compact .pending-badge {
+  margin-bottom: 6px;
+  padding: 1px 6px;
+  font-size: 0.62rem;
+}
+
+.card--compact .card-foot {
+  gap: 8px;
+  padding-top: 8px;
+  font-size: 0.66rem;
+}
+
+.card--compact .source-name {
+  min-width: 0;
+  max-width: 48%;
+}
+
+.card--compact .card-foot-right {
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.card--compact .card-link--compact {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 3px;
+  margin-top: 0;
+  font-size: 0.7rem;
+  white-space: nowrap;
 }
 
 .drawer-head {
@@ -1264,9 +1368,19 @@ code {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   padding: 70px 26px;
   color: var(--dim);
   text-align: center;
+}
+
+.drawer-list--grid .drawer-empty {
+  min-height: min(360px, 60vh);
+  margin: 10px 0;
+  padding: 44px 24px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .drawer-empty span {
@@ -1805,6 +1919,11 @@ code {
 
   .favorite-grid {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .drawer-list--grid .drawer-empty {
+    min-height: min(300px, 55vh);
   }
 }
 

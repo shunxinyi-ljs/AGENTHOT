@@ -68,6 +68,7 @@ export default function FavoritesDrawer({
                     onDelete={() => onDeleteArticle(article)}
                     onTagClick={() => {}}
                     selectedTopics={[]}
+                    compact
                   />
                 </div>
               ))}

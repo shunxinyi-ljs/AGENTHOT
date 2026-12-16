@@ -27,6 +27,7 @@ export default function ArticleCard({
   onDelete,
   onTagClick,
   selectedTopics,
+  compact = false,
 }) {
   const [introOpen, setIntroOpen] = useState(false)
   const queued = Boolean(pendingAction)
@@ -39,10 +40,11 @@ export default function ArticleCard({
   const shown = outline.slice(0, 3)
   const rest = outline.length - shown.length
   const host = hostOf(article.url)
+  const visibleTags = compact ? tags.slice(0, 3) : tags
 
   return (
     <article
-      className="card"
+      className={`card ${compact ? 'card--compact' : ''}`}
       style={{ '--accent': color }}
       onMouseEnter={onNeedDetail}
       onFocus={onNeedDetail}
@@ -53,7 +55,7 @@ export default function ArticleCard({
             <i className="dot" />
             {article.company || '其他'}
           </span>
-          {publishedFavorite ? (
+          {!compact && publishedFavorite ? (
             <span className="fav-badge" title="已同步到站点「我的收藏」">
               ★ 已收藏
             </span>
@@ -100,7 +102,7 @@ export default function ArticleCard({
         </a>
       </h3>
 
-      {intro ? (
+      {!compact && intro ? (
         <div className="card-intro-block">
           <p className={`card-intro ${introOpen ? 'is-open' : ''}`}>{intro}</p>
           {intro.length > 78 ? (
@@ -111,7 +113,7 @@ export default function ArticleCard({
         </div>
       ) : null}
 
-      {outline.length ? (
+      {!compact && outline.length ? (
         <details
           className="card-outline"
           onToggle={(event) => {
@@ -136,9 +138,9 @@ export default function ArticleCard({
       {pending ? <span className="pending-badge">待分类</span> : null}
       {tip ? <span className="pending-badge">待补全</span> : null}
 
-      {!pending && !tip && tags.length ? (
+      {!pending && !tip && visibleTags.length ? (
         <div className="card-tags">
-          {tags.map((tag) => (
+          {visibleTags.map((tag) => (
             <button
               key={tag}
               className={`tag ${selectedTopics?.includes(tag) ? 'is-active' : ''}`}
@@ -155,23 +157,44 @@ export default function ArticleCard({
         <span className="source-name" title={article.source}>
           {article.source || host}
         </span>
-        <span className="card-date">{formatDate(article.published_at)}</span>
+        {compact ? (
+          <span className="card-foot-right">
+            <span className="card-date">{formatDate(article.published_at)}</span>
+            <a className="card-link card-link--compact" href={article.url} target="_blank" rel="noopener noreferrer">
+              阅读原文
+              <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
+                <path
+                  d="M7 17 17 7M9 7h8v8"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </span>
+        ) : (
+          <span className="card-date">{formatDate(article.published_at)}</span>
+        )}
       </div>
 
-      <a className="card-link" href={article.url} target="_blank" rel="noopener noreferrer">
-        阅读原文
-        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
-          <path
-            d="M7 17 17 7M9 7h8v8"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        {host ? <span className="card-host">{host}</span> : null}
-      </a>
+      {!compact ? (
+        <a className="card-link" href={article.url} target="_blank" rel="noopener noreferrer">
+          阅读原文
+          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+            <path
+              d="M7 17 17 7M9 7h8v8"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {host ? <span className="card-host">{host}</span> : null}
+        </a>
+      ) : null}
     </article>
   )
 }
