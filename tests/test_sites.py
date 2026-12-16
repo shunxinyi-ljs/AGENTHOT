@@ -25,6 +25,15 @@ SOURCES = {
     for source in load_json(ROOT / "config" / "sources.json", default={}).get("sources", [])
 }
 
+
+def expected_row(article_id: str) -> dict:
+    if article_id in ARTICLES:
+        return ARTICLES[article_id]
+    archived = load_json(FIXTURES / f"{article_id}.json", default={})
+    if archived:
+        return archived
+    raise KeyError(article_id)
+
 PROFILE_CASES = (
     ("3f1a07cbc9c8206f", "meituan_detail.html", "meituan"),
     ("edc03780ca99fe48", "dewu_detail.html", "dewu"),
@@ -55,7 +64,7 @@ class SiteExtractionTest(unittest.TestCase):
     def test_profile_extraction_matches_production(self) -> None:
         for article_id, fixture_name, adapter in PROFILE_CASES:
             with self.subTest(article=article_id):
-                row = ARTICLES[article_id]
+                row = expected_row(article_id)
                 profile = sites.match(row["url"])
                 self.assertIsNotNone(profile)
                 self.assertEqual(profile.adapter, adapter)
@@ -73,7 +82,7 @@ class SiteExtractionTest(unittest.TestCase):
             if adapter == "hunyuan":
                 continue  # Playwright-only site; covered by the direct extraction test
             with self.subTest(article=article_id):
-                row = ARTICLES[article_id]
+                row = expected_row(article_id)
                 source = SOURCES[row["source"]]
                 html = fixture(fixture_name)
 

@@ -69,7 +69,9 @@ def main():
     )
     index_total = len(articles)
     visible_total = sum(1 for row in articles if row.get("is_agent") is not False)
-    sample_title = next(row["title"] for row in articles if len(row.get("title") or "") > 12)
+    visible_articles = [row for row in articles if row.get("is_agent") is not False]
+    sample_title = next(row["title"] for row in visible_articles if len(row.get("title") or "") > 12)
+    favorite_total = sum(1 for row in articles if row.get("favorite") is True)
 
     httpd = serve(dist, args.port)
     base = f"http://127.0.0.1:{args.port}/"
@@ -148,11 +150,25 @@ def main():
             page.locator(".card").first.locator(".card-fav").click()
             check("可移出待提交", "待提交 0 条" in page.locator(".pending-pill").inner_text())
 
-            # 7. 我的收藏筛选（站点收藏为空）
-            page.locator(".chip--fav").click()
-            check("我的收藏筛选可切换", "仅看我的收藏" in page.locator(".result-line").inner_text())
-            page.locator(".chip--fav").click()
-            check("我的收藏筛选可取消", "仅看我的收藏" not in page.locator(".result-line").inner_text())
+            # 7. 右上角收藏按钮打开我的收藏抽屉
+            check("我的筛选栏已移除", page.locator(".filter-row").filter(has_text="我的").count() == 0)
+            check("收藏按钮旁数量为收藏量", f"{favorite_total} 篇" in page.locator(".header-stat").inner_text())
+            check(
+                "公司/主题筛选无横向溢出",
+                page.locator(".filter-row .chip-scroll").evaluate_all(
+                    "els => els.every((el) => el.scrollWidth <= el.clientWidth + 1)"
+                ),
+            )
+            page.locator(".header-actions .favorite-btn").click()
+            page.wait_for_selector(".drawer")
+            check("收藏抽屉懒加载", any("FavoritesDrawer" in url for url in requests))
+            check("我的收藏抽屉标题", page.locator(".drawer h2").inner_text().strip() == "我的收藏")
+            check("我的收藏抽屉条数", page.locator(".favorite-item").count() == favorite_total)
+            if favorite_total:
+                first_fav_href = page.locator(".favorite-item-title").first.get_attribute("href")
+                check("收藏条目链接原文", bool(first_fav_href and first_fav_href.startswith("http")))
+            page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
+            check("收藏抽屉关闭", page.locator(".drawer").count() == 0)
 
             # 8. 章节大纲展开
             outline_card = page.locator(".card").filter(has=page.locator(".card-outline")).first
@@ -234,14 +250,6 @@ def main():
             page.goto(f"{base}topics/", wait_until="networkidle")
             page.wait_for_selector(".card")
             check("旧 /topics 路径重定向首页", page.evaluate("window.location.hash") in ("#/", ""))
-
-            # 12. 本地收藏抽屉
-            page.locator("button.ghost-btn").filter(has_text="本地收藏").click()
-            page.wait_for_selector(".drawer")
-            check("收藏抽屉懒加载", any("FavoritesDrawer" in url for url in requests))
-            check("收藏抽屉打开", page.locator(".drawer").is_visible())
-            page.locator('.drawer .icon-btn[aria-label="关闭收藏夹"]').click()
-            check("收藏抽屉关闭", page.locator(".drawer").count() == 0)
 
             check("无浏览器控制台错误", not console_errors, "; ".join(console_errors[:3]))
 

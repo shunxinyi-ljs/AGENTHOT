@@ -107,7 +107,6 @@ export default function App() {
   const [favorites, setFavorites] = useState(readFavorites)
   const [queue, setQueue] = useState(readQueue)
   const [deletedQueue, setDeletedQueue] = useState(readDeletedQueue)
-  const [favoriteOnly, setFavoriteOnly] = useState(false)
   const [importPrompt, setImportPrompt] = useState(
     () => readFavorites().length > 0 && !localStorage.getItem(IMPORT_KEY),
   )
@@ -222,10 +221,6 @@ export default function App() {
     [data.articles, deletedSet],
   )
 
-  const toggleLocalFavorite = (id) => {
-    setFavorites((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [id, ...prev]))
-  }
-
   const favoriteIds = useMemo(() => {
     const ids = new Set()
     for (const article of activeArticles) {
@@ -326,10 +321,10 @@ export default function App() {
 
   const favoriteArticles = useMemo(
     () =>
-      favorites
-        .map((id) => activeArticles.find((article) => article.id === id))
-        .filter(Boolean),
-    [favorites, activeArticles],
+      activeArticles
+        .filter((article) => article.favorite === true)
+        .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')),
+    [activeArticles],
   )
 
   const companyColors = useMemo(() => {
@@ -343,11 +338,6 @@ export default function App() {
     else window.location.hash = '#/'
   }
 
-  const visibleArticles = useMemo(
-    () => activeArticles.filter((article) => article.is_agent !== false),
-    [activeArticles],
-  )
-
   return (
     <div className="app-shell">
       <Header
@@ -356,10 +346,9 @@ export default function App() {
         favoriteCount={favoriteIds.size}
         onOpenFavorites={() => {
           go('home')
-          setFavoriteOnly(true)
+          setFavoritesOpen(true)
         }}
         updatedAt={data.report?.generated_at}
-        total={visibleArticles.length}
       />
 
       <main className="page">
@@ -403,11 +392,7 @@ export default function App() {
             queue={queue}
             queuedCount={pendingCount}
             favoriteIssue={favoriteIssue}
-            favoriteOnly={favoriteOnly}
-            onFavoriteOnlyChange={setFavoriteOnly}
             onToggleFavorite={toggleFavorite}
-            onOpenFavorites={() => setFavoritesOpen(true)}
-            localFavoriteCount={favorites.length}
             deletedItems={deletedItems}
             deleteIssue={deleteIssue}
             onDeleteArticle={requestDelete}
@@ -454,11 +439,8 @@ export default function App() {
           <FavoritesDrawer
             open
             articles={favoriteArticles}
+            companyColors={companyColors}
             onClose={() => setFavoritesOpen(false)}
-            onRemove={toggleLocalFavorite}
-            onClear={() => setFavorites([])}
-            onImport={importLocalFavorites}
-            onToast={setToast}
           />
         </Suspense>
       ) : null}

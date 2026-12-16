@@ -543,10 +543,9 @@ code {
   display: flex;
   min-width: 0;
   flex: 1;
+  flex-wrap: wrap;
   gap: 7px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: thin;
+  overflow: visible;
 }
 
 .chip-scroll--wrap {
@@ -1187,6 +1186,57 @@ code {
   color: var(--dim);
   font-size: 0.68rem;
   font-variant-numeric: tabular-nums;
+}
+
+.favorite-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.favorite-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.favorite-item-title {
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.favorite-item-title:hover {
+  color: #ffb08c;
+}
+
+.favorite-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.favorite-tag {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.favorite-item-link {
+  align-self: flex-start;
+  color: #ffb08c;
+  font-size: 0.76rem;
+}
+
+.favorite-item-link:hover {
+  color: #ffd0b5;
 }
 
 .drawer-empty {
