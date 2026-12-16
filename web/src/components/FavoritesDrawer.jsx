@@ -46,7 +46,7 @@ export default function FavoritesDrawer({
               {articles.length} 篇 · {syncConfigured ? '同步约 1 分钟后生效' : '已同步到站点'}
             </p>
           </div>
-          <button className="icon-btn" onClick={onClose} aria-label="关闭我的收藏">
+          <button className="icon-btn" onClick={onClose} aria-label="关闭我的收藏" autoFocus>
             ×
           </button>
         </div>
@@ -75,7 +75,6 @@ export default function FavoritesDrawer({
             </div>
           ) : (
             <div className="drawer-empty">
-              <span>♡</span>
               <p>
                 还没有收藏。在文章卡片上点「收藏」
                 {syncConfigured ? '会自动同步到站点。' : '，再点工具栏「提交收藏」，同步后这里会显示你的收藏。'}

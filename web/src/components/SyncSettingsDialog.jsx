@@ -50,7 +50,7 @@ export default function SyncSettingsDialog({ config, onSave, onClear, onClose })
         <div className="sync-dialog-head">
           <div>
             <h2>同步设置</h2>
-            <p className={`sync-status ${configured ? 'is-on' : ''}`}>
+            <p className={`sync-status ${configured ? 'is-on' : ''}`} role="status">
               {configured ? '已配置：收藏 / 删除将直接调用 Worker' : '未配置：收藏 / 删除仍使用 GitHub Issue 流程'}
             </p>
           </div>
@@ -68,6 +68,7 @@ export default function SyncSettingsDialog({ config, onSave, onClear, onClose })
               onChange={(event) => setUrl(event.target.value)}
               placeholder="https://agenthot-cron.xxx.workers.dev"
               aria-label="Worker 地址"
+              autoFocus
               autoComplete="off"
               spellCheck={false}
             />

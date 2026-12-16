@@ -36,6 +36,7 @@ export default function ArticleCard({
   const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
   const intro = detail?.intro || article.intro || article.summary || ''
+  const previewIntro = introOpen || intro.length <= 78 ? intro : `${intro.slice(0, 78)}…`
   const outline = detail?.outline || article.outline || []
   const shown = outline.slice(0, 3)
   const rest = outline.length - shown.length
@@ -49,15 +50,18 @@ export default function ArticleCard({
       onMouseEnter={onNeedDetail}
       onFocus={onNeedDetail}
     >
+      <h3 className="card-title">
+        <a href={article.url} target="_blank" rel="noopener noreferrer">
+          {article.title || '（标题待补全，点击阅读原文）'}
+        </a>
+      </h3>
+
       <div className="card-top">
         <div className="card-top-left">
-          <span className="company-pill">
-            <i className="dot" />
-            {article.company || '其他'}
-          </span>
+          <span className="company-pill">{article.company || '其他'}</span>
           {!compact && publishedFavorite ? (
             <span className="fav-badge" title="已同步到站点「我的收藏」">
-              ★ 已收藏
+              已收藏
             </span>
           ) : null}
         </div>
@@ -96,15 +100,9 @@ export default function ArticleCard({
         </div>
       </div>
 
-      <h3 className="card-title">
-        <a href={article.url} target="_blank" rel="noopener noreferrer">
-          {article.title || '（标题待补全，点击阅读原文）'}
-        </a>
-      </h3>
-
       {!compact && intro ? (
         <div className="card-intro-block">
-          <p className={`card-intro ${introOpen ? 'is-open' : ''}`}>{intro}</p>
+          <p className={`card-intro ${introOpen ? 'is-open' : ''}`}>{previewIntro}</p>
           {intro.length > 78 ? (
             <button className="intro-toggle" onClick={() => setIntroOpen((prev) => !prev)}>
               {introOpen ? '收起' : '展开'}
