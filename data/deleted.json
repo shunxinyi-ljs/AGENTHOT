@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "9add891e22d0055d",
+    "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA%3D%3D&mid=2649812201&idx=1&sn=226122852dd68a08a44d2f2d4f7a39ce",
+    "title": "拆解腾讯WorkBuddy：AI Agent 背后的企业级AICC可信机密计算推理实践",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "e818700578c0aa93",
+    "url": "https://www.infoq.cn/article/bIikPAJSot8dNbNGew9h",
+    "title": "亚马逊云科技 re:Invent 2026 回顾：AI 智能体、基础设施和数据库成为焦点",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "2ed87ec64be435ae",
+    "url": "https://www.infoq.cn/article/iJ1UacFFpObTVAHNzwKm",
+    "title": "OpenAI 为 ChatGPT 搭建基于大模型的广告体系，年化收入达 10 亿美元",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "273ef304155e953c",
+    "url": "https://www.infoq.cn/article/ZJuOTw3W2pRUNUqK7XYK",
+    "title": "谷歌发布 A2UI 1.0，支持面向智能体界面的双向函数调用",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "5b1767d51cf6c8b3",
+    "url": "https://www.infoq.cn/article/5igVpV8F7lXED71fRVYC",
+    "title": "ToolCall 不是授权：工具型 Agent 执行边界的工程化落地｜AICon北京",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "34ab56c41fec5fde",
+    "url": "https://www.infoq.cn/article/ojduPqwIxM1HjQeBp1i9",
+    "title": "淘天 SRE Agent：长程任务后训练实践｜AICon北京",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "56d1447057635611",
+    "url": "https://www.infoq.cn/article/6hNLhG8KHKT4FMmkpK9G",
+    "title": "从记住事实到理解用户：货拉拉 Agent 六类分层记忆的架构取舍与生产实践｜AICon北京",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "1aefcb394bc92ec8",
+    "url": "https://www.infoq.cn/article/KGm06vkagxOf2EVT4ucN",
+    "title": "从一次越界实验，看亚马逊云科技如何重做 AI 安全",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "b5ff8537075b854b",
+    "url": "https://www.infoq.cn/article/hGGePA7XF9DzyStkBjKj",
+    "title": "Android App 接入 AI Agent 没那么简单：一位 Android 开发者的踩坑实录",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  },
+  {
+    "id": "05e5361701de3114",
+    "url": "https://cloud.tencent.com/developer/article/2807865",
+    "title": "WorkBuddy 里的 Hy4：12 个应用场景拆解",
+    "deleted_at": "2026-12-16T14:20:10+08:00"
+  }
+]
