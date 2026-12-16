@@ -10,7 +10,7 @@ AGENTHOT 是一个个人向的「国内大厂 Agent 技术文章」聚合站：�
 
 - **文章流**：卡片展示公司、标题、首段、发布时间、来源、主题标签与章节目录。
 - **筛选**：公司单选、主题多选、全文关键词搜索、发布时间 / 收录时间排序。
-- **收藏**：「我的收藏」是受保护的站点分类，随 `articles.json` 发布，手机和电脑看到同一批文章。点卡片「收藏」进入本地待提交队列，再点「提交收藏」生成预填好的 GitHub Issue；Actions 更新 `favorite` 字段后一两分钟生效。旧版本机收藏可在「本地收藏」里导入队列，不会自动提交。
+- **收藏**：「我的收藏」是受保护的站点分类，随 `articles.json` 发布，手机和电脑看到同一批文章。顶部「同步设置」可填写 Cloudflare Worker 地址与同步口令 `SYNC_KEY`，配置后点卡片「收藏 / 取消收藏」或确认「删除」会直接调用 `POST /sync` 触发 `quick-sync.yml`，约 1 分钟后站点与所有设备更新；未配置或请求失败时保留待提交队列，用「提交收藏 / 提交删除」生成 GitHub Issue 兜底。旧版本机收藏可在「本地收藏」里导入队列，不会自动提交。
 - **贴链接**：无需登录或 token，生成预填内容的 GitHub Issue；Issue 触发 Actions 抓取并入库。
 - **自动更新**：GitHub Actions 每天 08:00（北京时间）抓取、构建并部署到 EdgeOne Pages。
 - **LLM-only 分类**：主题与 Agent 相关性全部由模型判定，只能使用 `config/tags.json` 内的标签；模型不可用时标为待分类，不做关键词猜测。
@@ -49,6 +49,9 @@ AGENTHOT/
 │   └── .env.example          # VITE_GITHUB_REPO
 ├── .github/workflows/
 │   ├── crawl-deploy.yml      # 定时抓取 + 构建 + EdgeOne 部署
+│   ├── favorites.yml         # Issue 触发收藏同步
+│   ├── deleted.yml           # Issue 触发永久删除
+│   ├── quick-sync.yml        # Worker 触发收藏/删除快速同步
 │   └── ingest-issue.yml      # Issue 触发单链接入库
 ├── screenshots/              # 首页 / 贴链接页 / 移动端截图
 └── README.md
@@ -96,7 +99,7 @@ npm run build                 # 输出 web/dist
 npm run preview               # 预览构建结果
 ```
 
-`VITE_GITHUB_REPO` 只影响「贴链接」页、收藏与删除生成的 Issue 地址，默认值为 `shunxinyi-ljs/AGENTHOT`。GitHub Actions 构建时会自动注入 `${{ github.repository }}`，fork 后无需改代码。
+`VITE_GITHUB_REPO` 只影响「贴链接」页、收藏与删除生成的 Issue 地址，默认值为 `shunxinyi-ljs/AGENTHOT`。GitHub Actions 构建时会自动注入 `${{ github.repository }}`，fork 后无需改代码。Worker 地址与同步口令不写进代码，在站点顶部「同步设置」里保存到浏览器 localStorage，部署说明见 `deploy/cron-worker/README.md`。
 
 ## 数据格式
 

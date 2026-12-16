@@ -9,4 +9,5 @@ crons = ["5 0 * * *", "35 0 * * *"]
 [vars]
 GITHUB_REPO = "shunxinyi-ljs/AGENTHOT"
 GITHUB_WORKFLOW = "crawl-deploy.yml"
+GITHUB_QUICK_SYNC_WORKFLOW = "quick-sync.yml"
 GITHUB_REF = "main"

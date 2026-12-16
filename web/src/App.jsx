@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Header from './components/Header.jsx'
 import HomePage from './components/HomePage.jsx'
+import SyncSettingsDialog, { normalizeSyncUrl } from './components/SyncSettingsDialog.jsx'
 
 const SubmitPage = lazy(() => import('./components/SubmitPage.jsx'))
 const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer.jsx'))
@@ -8,6 +9,7 @@ const FavoritesDrawer = lazy(() => import('./components/FavoritesDrawer.jsx'))
 const FAV_KEY = 'agenthot:favorites:v1'
 const QUEUE_KEY = 'agenthot:favorites-queue:v1'
 const DELETED_QUEUE_KEY = 'agenthot:deleted-queue:v1'
+const SYNC_CONFIG_KEY = 'agenthot:sync-config:v1'
 const MAX_DELETE_BATCH = 200
 const IMPORT_KEY = 'agenthot:favorites-import-v1'
 const INDEX_CACHE_KEY = 'agenthot:articles-index:v1'
@@ -73,6 +75,19 @@ function readDeletedQueue() {
   }
 }
 
+function readSyncConfig() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || 'null')
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { url: '', key: '' }
+    return {
+      url: typeof parsed.url === 'string' ? parsed.url : '',
+      key: typeof parsed.key === 'string' ? parsed.key : '',
+    }
+  } catch {
+    return { url: '', key: '' }
+  }
+}
+
 function currentRoute() {
   const hash = window.location.hash.replace(/^#\/?/, '')
   if (hash.startsWith('topics')) {
@@ -111,6 +126,12 @@ export default function App() {
     () => readFavorites().length > 0 && !localStorage.getItem(IMPORT_KEY),
   )
   const [favoritesOpen, setFavoritesOpen] = useState(false)
+  const [favoriteOverrides, setFavoriteOverrides] = useState({})
+  const favoriteOverridesRef = useRef(favoriteOverrides)
+  const [syncedDeleted, setSyncedDeleted] = useState([])
+  const [syncConfig, setSyncConfig] = useState(readSyncConfig)
+  const [syncSettingsOpen, setSyncSettingsOpen] = useState(false)
+  const syncConfigured = Boolean(syncConfig.url && syncConfig.key)
   const [toast, setToast] = useState('')
 
   useEffect(() => {
@@ -201,6 +222,22 @@ export default function App() {
   }, [deletedQueue])
 
   useEffect(() => {
+    favoriteOverridesRef.current = favoriteOverrides
+  }, [favoriteOverrides])
+
+  useEffect(() => {
+    try {
+      if (syncConfig.url && syncConfig.key) {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig))
+      } else {
+        localStorage.removeItem(SYNC_CONFIG_KEY)
+      }
+    } catch {
+      // Ignore storage errors; sync still works for the current session.
+    }
+  }, [syncConfig])
+
+  useEffect(() => {
     if (data.loading) return
     const known = new Set(data.articles.map((row) => row.id))
     setDeletedQueue((prev) => {
@@ -215,31 +252,117 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
-  const deletedSet = useMemo(() => new Set(deletedQueue), [deletedQueue])
+  const hiddenDeletedIds = useMemo(
+    () => new Set([...deletedQueue, ...syncedDeleted]),
+    [deletedQueue, syncedDeleted],
+  )
   const activeArticles = useMemo(
-    () => data.articles.filter((article) => !deletedSet.has(article.id)),
-    [data.articles, deletedSet],
+    () => data.articles.filter((article) => !hiddenDeletedIds.has(article.id)),
+    [data.articles, hiddenDeletedIds],
   )
 
   const favoriteIds = useMemo(() => {
     const ids = new Set()
     for (const article of activeArticles) {
-      if (article.favorite === true) ids.add(article.id)
+      const favorite = Object.prototype.hasOwnProperty.call(favoriteOverrides, article.id)
+        ? favoriteOverrides[article.id]
+        : article.favorite === true
+      if (favorite) ids.add(article.id)
     }
     return ids
-  }, [activeArticles])
+  }, [activeArticles, favoriteOverrides])
+
+  const postSync = useCallback(
+    async (action, ids) => {
+      const base = normalizeSyncUrl(syncConfig.url)
+      const controller = new AbortController()
+      const timer = window.setTimeout(() => controller.abort(), 20000)
+      try {
+        const resp = await fetch(`${base}/sync`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Sync-Key': syncConfig.key,
+          },
+          body: JSON.stringify({ action, ids }),
+          signal: controller.signal,
+        })
+        let payload = null
+        try {
+          payload = await resp.json()
+        } catch {
+          payload = null
+        }
+        if (!resp.ok) {
+          const message =
+            payload && typeof payload.error === 'string' ? payload.error : `HTTP ${resp.status}`
+          throw new Error(message)
+        }
+        return payload
+      } catch (error) {
+        if (error && error.name === 'AbortError') throw new Error('请求超时')
+        throw error
+      } finally {
+        window.clearTimeout(timer)
+      }
+    },
+    [syncConfig],
+  )
 
   const toggleFavorite = (id) => {
-    setQueue((prev) => {
-      const next = { ...prev }
-      if (next[id]) {
-        delete next[id]
+    if (!syncConfigured) {
+      setQueue((prev) => {
+        const next = { ...prev }
+        if (next[id]) {
+          delete next[id]
+          return next
+        }
+        const article = activeArticles.find((row) => row.id === id)
+        next[id] = article && article.favorite === true ? 'remove' : 'add'
         return next
-      }
-      const article = activeArticles.find((row) => row.id === id)
-      next[id] = article && article.favorite === true ? 'remove' : 'add'
-      return next
-    })
+      })
+      return
+    }
+
+    const article = activeArticles.find((row) => row.id === id)
+    if (!article) return
+    const currentlyFavorite = favoriteIds.has(id)
+    const action = currentlyFavorite ? 'favorite_remove' : 'favorite_add'
+    const queueAction = currentlyFavorite ? 'remove' : 'add'
+    const prevOverrides = favoriteOverridesRef.current
+    const hadOverride = Object.prototype.hasOwnProperty.call(prevOverrides, id)
+    const prevOverride = prevOverrides[id]
+    const nextOverride = action === 'favorite_add'
+    const updatedOverrides = { ...prevOverrides, [id]: nextOverride }
+    favoriteOverridesRef.current = updatedOverrides
+    setFavoriteOverrides(updatedOverrides)
+    setQueue((prev) => (prev[id] === queueAction ? prev : { ...prev, [id]: queueAction }))
+
+    postSync(action, [id])
+      .then(() => {
+        setQueue((prev) => {
+          if (prev[id] !== queueAction) return prev
+          const next = { ...prev }
+          delete next[id]
+          return next
+        })
+        setToast(
+          action === 'favorite_add'
+            ? '已提交收藏，站点约 1 分钟后更新'
+            : '已提交取消收藏，站点约 1 分钟后更新',
+        )
+      })
+      .catch((error) => {
+        const currentOverrides = favoriteOverridesRef.current
+        if (currentOverrides[id] === nextOverride) {
+          const next = { ...currentOverrides }
+          if (hadOverride) next[id] = prevOverride
+          else delete next[id]
+          favoriteOverridesRef.current = next
+          setFavoriteOverrides(next)
+        }
+        setToast(`同步失败：${error?.message || '请求失败'}；已保留待提交队列，可用「提交收藏」走 Issue`)
+      })
   }
 
   const pendingCount = Object.keys(queue).length
@@ -273,11 +396,25 @@ export default function App() {
       delete next[article.id]
       return next
     })
-    setToast('已加入待提交删除')
+    if (!syncConfigured) {
+      setToast('已加入待提交删除')
+      return
+    }
+    postSync('delete', [article.id])
+      .then(() => {
+        setDeletedQueue((prev) => prev.filter((item) => item !== article.id))
+        setSyncedDeleted((prev) => (prev.includes(article.id) ? prev : [article.id, ...prev]))
+        setToast('已提交删除，站点约 1 分钟后更新')
+      })
+      .catch((error) => {
+        setToast(`同步失败：${error?.message || '请求失败'}；已保留待提交删除，可用「提交删除」走 Issue`)
+      })
   }
 
   const undoDelete = (id) => {
-    setDeletedQueue((prev) => (id ? prev.filter((item) => item !== id) : prev.slice(1)))
+    const targets = new Set(id ? [id] : deletedQueue.slice(0, 1))
+    setDeletedQueue((prev) => prev.filter((item) => !targets.has(item)))
+    setSyncedDeleted((prev) => prev.filter((item) => !targets.has(item)))
   }
 
   const deletedItems = useMemo(
@@ -322,10 +459,25 @@ export default function App() {
   const favoriteArticles = useMemo(
     () =>
       activeArticles
-        .filter((article) => article.favorite === true)
+        .filter((article) => favoriteIds.has(article.id))
         .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')),
-    [activeArticles],
+    [activeArticles, favoriteIds],
   )
+
+  const saveSyncConfig = (next) => {
+    const clean = {
+      url: normalizeSyncUrl(next.url),
+      key: String(next.key || '').trim(),
+    }
+    setSyncConfig(clean)
+    setSyncSettingsOpen(false)
+    setToast(clean.url && clean.key ? '同步设置已保存' : '同步设置已清除')
+  }
+
+  const clearSyncConfig = () => {
+    setSyncConfig({ url: '', key: '' })
+    setToast('同步设置已清除，已恢复 Issue 流程')
+  }
 
   const companyColors = useMemo(() => {
     const map = {}
@@ -348,6 +500,8 @@ export default function App() {
           go('home')
           setFavoritesOpen(true)
         }}
+        onOpenSyncSettings={() => setSyncSettingsOpen(true)}
+        syncConfigured={syncConfigured}
         updatedAt={data.report?.generated_at}
       />
 
@@ -440,9 +594,25 @@ export default function App() {
             open
             articles={favoriteArticles}
             companyColors={companyColors}
+            details={details}
+            favoriteIds={favoriteIds}
+            queue={queue}
+            syncConfigured={syncConfigured}
+            onToggleFavorite={toggleFavorite}
+            onDeleteArticle={requestDelete}
+            onNeedDetail={ensureDetails}
             onClose={() => setFavoritesOpen(false)}
           />
         </Suspense>
+      ) : null}
+
+      {syncSettingsOpen ? (
+        <SyncSettingsDialog
+          config={syncConfig}
+          onSave={saveSyncConfig}
+          onClear={clearSyncConfig}
+          onClose={() => setSyncSettingsOpen(false)}
+        />
       ) : null}
 
       {toast ? <div className="toast">{toast}</div> : null}

@@ -1,6 +1,14 @@
 import React from 'react'
 
-export default function Header({ route, onNavigate, favoriteCount, onOpenFavorites, updatedAt }) {
+export default function Header({
+  route,
+  onNavigate,
+  favoriteCount,
+  onOpenFavorites,
+  onOpenSyncSettings,
+  syncConfigured,
+  updatedAt,
+}) {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -32,6 +40,15 @@ export default function Header({ route, onNavigate, favoriteCount, onOpenFavorit
           <span className="header-stat" title={updatedAt ? `我的收藏 · 数据更新于 ${updatedAt}` : '我的收藏数量'}>
             {favoriteCount} 篇
           </span>
+          <button
+            className={`sync-settings-btn ${syncConfigured ? 'is-on' : ''}`}
+            onClick={onOpenSyncSettings}
+            aria-label="同步设置"
+            title={syncConfigured ? '同步接口已配置，点击修改' : '配置 Worker 地址与同步口令'}
+          >
+            <span className="sync-dot" aria-hidden="true" />
+            同步设置
+          </button>
           <button className="favorite-btn" onClick={onOpenFavorites} aria-label="打开我的收藏抽屉">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path

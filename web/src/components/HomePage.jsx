@@ -352,7 +352,7 @@ export default function HomePage({
               onNeedDetail={onNeedDetail}
               color={companyColors[article.company] || hashColor(article.company || '其他')}
               favorite={favoriteIds.has(article.id)}
-              publishedFavorite={article.favorite === true}
+              publishedFavorite={article.favorite === true && favoriteIds.has(article.id)}
               pendingAction={queue[article.id] || ''}
               onToggleFavorite={() => onToggleFavorite(article.id)}
               onDelete={() => onDeleteArticle(article)}

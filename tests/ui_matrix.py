@@ -11,6 +11,7 @@ import argparse
 import functools
 import http.server
 import json
+import re
 import socketserver
 import sys
 import threading
@@ -164,11 +165,34 @@ def main():
             check("收藏抽屉懒加载", any("FavoritesDrawer" in url for url in requests))
             check("我的收藏抽屉标题", page.locator(".drawer h2").inner_text().strip() == "我的收藏")
             check("我的收藏抽屉条数", page.locator(".favorite-item").count() == favorite_total)
+            check("收藏抽屉复用文章卡片", page.locator(".favorite-grid .card").count() == favorite_total)
+            drawer_width = page.locator(".drawer").bounding_box()["width"]
+            check("桌面端收藏抽屉加宽", drawer_width >= 900, f"{drawer_width:.0f}px")
+            if favorite_total >= 2:
+                cols = page.locator(".favorite-grid").evaluate(
+                    "el => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length"
+                )
+                check("收藏抽屉桌面两列网格", cols == 2, str(cols))
             if favorite_total:
-                first_fav_href = page.locator(".favorite-item-title").first.get_attribute("href")
+                first_fav_href = page.locator(".favorite-grid .card .card-title a").first.get_attribute("href")
                 check("收藏条目链接原文", bool(first_fav_href and first_fav_href.startswith("http")))
             page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
             check("收藏抽屉关闭", page.locator(".drawer").count() == 0)
+
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.wait_for_timeout(100)
+            page.locator(".header-actions .favorite-btn").click()
+            page.wait_for_selector(".drawer")
+            mobile_width = page.locator(".drawer").bounding_box()["width"]
+            check("手机端收藏抽屉满屏", abs(mobile_width - 390) < 2, f"{mobile_width:.0f}px")
+            if favorite_total >= 2:
+                mobile_cols = page.locator(".favorite-grid").evaluate(
+                    "el => getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length"
+                )
+                check("手机端收藏抽屉单列", mobile_cols == 1, str(mobile_cols))
+            page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
+            page.set_viewport_size({"width": 1280, "height": 900})
+            page.wait_for_timeout(100)
 
             # 8. 章节大纲展开
             outline_card = page.locator(".card").filter(has=page.locator(".card-outline")).first
@@ -226,7 +250,215 @@ def main():
             check("撤销删除恢复卡片", page.locator(".card").count() == before_delete)
             check("撤销后待提交清空", page.locator(".delete-banner").count() == 0)
 
-            # 10. 贴链接页
+            # 10. 同步设置：配置后直接调用 Worker，失败保留 Issue 兜底
+            page_origin = base.rstrip("/")
+            sync_requests = []
+            sync_fail = {"count": 0}
+
+            def handle_sync(route):
+                req = route.request
+                cors = {
+                    "Access-Control-Allow-Origin": page_origin,
+                    "Access-Control-Allow-Methods": "POST, OPTIONS",
+                    "Access-Control-Allow-Headers": "Content-Type, X-Sync-Key",
+                }
+                if req.method == "OPTIONS":
+                    route.fulfill(status=204, headers=cors, body="")
+                    return
+                try:
+                    body = req.post_data_json
+                except Exception:
+                    body = None
+                sync_requests.append(
+                    {
+                        "method": req.method,
+                        "url": req.url,
+                        "headers": req.headers,
+                        "body": body,
+                    }
+                )
+                headers = {**cors, "Content-Type": "application/json"}
+                if sync_fail["count"] > 0:
+                    sync_fail["count"] -= 1
+                    route.fulfill(status=500, headers=headers, body=json.dumps({"error": "模拟失败"}))
+                else:
+                    route.fulfill(
+                        status=202,
+                        headers=headers,
+                        body=json.dumps({"ok": True, "accepted": True}),
+                    )
+
+            page.route("https://agenthot-sync.test/**", handle_sync)
+
+            page.locator(".sync-settings-btn").click()
+            page.wait_for_selector(".sync-dialog")
+            check("同步设置显示未配置", "未配置" in page.locator(".sync-status").inner_text())
+            page.locator('input[aria-label="Worker 地址"]').fill("https://agenthot-sync.test/")
+            page.locator('input[aria-label="同步口令 SYNC_KEY"]').fill("test-sync-key-123")
+            page.locator(".sync-dialog button").filter(has_text="保存设置").click()
+            page.wait_for_timeout(150)
+            check("同步设置对话框关闭", page.locator(".sync-dialog").count() == 0)
+            sync_cfg = page.evaluate("JSON.parse(localStorage.getItem('agenthot:sync-config:v1') || 'null')")
+            check(
+                "同步设置写入本地存储",
+                bool(sync_cfg)
+                and sync_cfg.get("url") == "https://agenthot-sync.test"
+                and sync_cfg.get("key") == "test-sync-key-123",
+            )
+            check("顶部显示同步已配置", "is-on" in (page.locator(".sync-settings-btn").get_attribute("class") or ""))
+            page.locator(".sync-settings-btn").click()
+            page.wait_for_selector(".sync-dialog")
+            check("同步设置显示已配置", "已配置" in page.locator(".sync-status").inner_text())
+            page.locator('.sync-dialog .icon-btn[aria-label="关闭同步设置"]').click()
+
+            def find_unfavorited_index():
+                cards = page.locator(".card")
+                for idx in range(cards.count()):
+                    label = cards.nth(idx).locator(".card-fav span").inner_text().strip()
+                    if label == "收藏":
+                        return idx
+                return -1
+
+            fav_index = find_unfavorited_index()
+            check("找到未收藏卡片", fav_index >= 0)
+            before_fav_count = int(page.locator(".header-stat").inner_text().split()[0])
+            before_reqs = len(sync_requests)
+            page.locator(".card").nth(fav_index).locator(".card-fav").click()
+            page.wait_for_timeout(400)
+            new_reqs = sync_requests[before_reqs:]
+            req = new_reqs[-1] if new_reqs else None
+            check(
+                "配置后收藏调用 POST /sync",
+                len(new_reqs) == 1
+                and req["method"] == "POST"
+                and req["url"] == "https://agenthot-sync.test/sync",
+            )
+            check("POST /sync 携带口令头", bool(req) and req["headers"].get("x-sync-key") == "test-sync-key-123")
+            check(
+                "收藏请求体符合约定",
+                bool(req)
+                and req["body"].get("action") == "favorite_add"
+                and len(req["body"].get("ids") or []) == 1
+                and bool(re.fullmatch(r"[0-9a-f]{16}", req["body"]["ids"][0])),
+            )
+            check("收藏成功后待提交清零", "待提交 0 条" in page.locator(".pending-pill").inner_text())
+            check(
+                "收藏成功后卡片乐观更新",
+                page.locator(".card").nth(fav_index).locator(".card-fav span").inner_text().strip()
+                == "取消收藏",
+            )
+            after_fav_count = int(page.locator(".header-stat").inner_text().split()[0])
+            check("收藏计数同步更新", after_fav_count == before_fav_count + 1)
+
+            fail_index = find_unfavorited_index()
+            check("找到失败测试卡片", fail_index >= 0)
+            sync_fail["count"] = 1
+            before_reqs = len(sync_requests)
+            page.locator(".card").nth(fail_index).locator(".card-fav").click()
+            page.wait_for_timeout(400)
+            check("失败重试仍调用 POST /sync", len(sync_requests) == before_reqs + 1)
+            check("同步失败保留待提交队列", "待提交 1 条" in page.locator(".pending-pill").inner_text())
+            check("同步失败给出错误提示", "同步失败" in page.locator(".toast").inner_text())
+            fallback_link = page.locator("a.primary-btn").filter(has_text="提交收藏")
+            check(
+                "同步失败仍可提交收藏 Issue",
+                fallback_link.count() == 1
+                and fallback_link.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX)
+                and "favorites-sync" in fallback_link.get_attribute("href"),
+            )
+            before_reqs = len(sync_requests)
+            page.locator(".card").nth(fail_index).locator(".card-fav").click()
+            page.wait_for_timeout(400)
+            retry_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
+            check(
+                "失败后可重试并清空待提交",
+                bool(retry_req)
+                and retry_req["body"].get("action") == "favorite_add"
+                and "待提交 0 条" in page.locator(".pending-pill").inner_text(),
+            )
+
+            drawer_fav_total = int(page.locator(".header-stat").inner_text().split()[0])
+            page.locator(".header-actions .favorite-btn").click()
+            page.wait_for_selector(".drawer")
+            check("配置后收藏抽屉计数一致", page.locator(".favorite-item").count() == drawer_fav_total)
+            before_reqs = len(sync_requests)
+            page.locator(".favorite-grid .card .card-fav").first.click()
+            page.wait_for_timeout(400)
+            remove_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
+            check(
+                "收藏抽屉取消收藏调用 POST /sync",
+                bool(remove_req) and remove_req["body"].get("action") == "favorite_remove",
+            )
+            check(
+                "取消收藏后抽屉与计数更新",
+                page.locator(".favorite-item").count() == drawer_fav_total - 1
+                and int(page.locator(".header-stat").inner_text().split()[0]) == drawer_fav_total - 1
+                and "待提交 0 条" in page.locator(".pending-pill").inner_text(),
+            )
+            page.locator('.drawer .icon-btn[aria-label="关闭我的收藏"]').click()
+            page.wait_for_timeout(100)
+
+            before_cards = page.locator(".card").count()
+            before_reqs = len(sync_requests)
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_timeout(400)
+            delete_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
+            check(
+                "配置后删除调用 POST /sync",
+                bool(delete_req) and delete_req["body"].get("action") == "delete",
+            )
+            check(
+                "删除成功后本地隐藏且无待提交条",
+                page.locator(".card").count() == before_cards - 1
+                and page.locator(".delete-banner").count() == 0,
+            )
+            delete_queue = page.evaluate(
+                "JSON.parse(localStorage.getItem('agenthot:deleted-queue:v1') || '[]')"
+            )
+            check("删除成功后待删除队列清空", delete_queue == [])
+
+            before_cards = page.locator(".card").count()
+            sync_fail["count"] = 1
+            before_reqs = len(sync_requests)
+            page.once("dialog", lambda dialog: dialog.accept())
+            page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_timeout(400)
+            check("删除失败请求已发出", len(sync_requests) == before_reqs + 1)
+            failure_banner = page.locator(".delete-banner")
+            check(
+                "删除失败保留待提交删除",
+                page.locator(".card").count() == before_cards - 1
+                and failure_banner.count() == 1
+                and "已删除 1 条，待提交" in failure_banner.inner_text(),
+            )
+            delete_fallback = failure_banner.locator("a.danger-btn")
+            check(
+                "删除失败仍可提交删除 Issue",
+                delete_fallback.count() == 1
+                and delete_fallback.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX)
+                and "deleted-sync" in delete_fallback.get_attribute("href"),
+            )
+            check("删除失败给出错误提示", "同步失败" in page.locator(".toast").inner_text())
+            failure_banner.locator("button").filter(has_text="撤销最近一条").click()
+            page.wait_for_timeout(150)
+            check(
+                "撤销后恢复删除失败卡片",
+                page.locator(".card").count() == before_cards
+                and page.locator(".delete-banner").count() == 0,
+            )
+
+            page.locator(".sync-settings-btn").click()
+            page.wait_for_selector(".sync-dialog")
+            page.locator(".sync-dialog button").filter(has_text="清除设置").click()
+            page.wait_for_timeout(150)
+            check("清除同步设置后显示未配置", "未配置" in page.locator(".sync-status").inner_text())
+            cleared_cfg = page.evaluate("localStorage.getItem('agenthot:sync-config:v1')")
+            check("清除同步设置移除本地存储", cleared_cfg is None)
+            page.locator('.sync-dialog .icon-btn[aria-label="关闭同步设置"]').click()
+            page.wait_for_timeout(100)
+
+            # 11. 贴链接页
             page.locator(".nav-link").filter(has_text="贴链接").click()
             page.wait_for_selector(".submit-page")
             check("贴链接页懒加载", any("SubmitPage" in url for url in requests))
@@ -239,7 +471,7 @@ def main():
             url_input.fill("https://mp.weixin.qq.com/s/abcdefg")
             check("微信单篇提示", any("只对这一条链接" in text for text in page.locator(".field-ok").all_inner_texts()))
 
-            # 11. 旧主题页链接兼容
+            # 12. 旧主题页链接兼容
             page.locator(".nav-link").filter(has_text="文章流").click()
             page.wait_for_selector(".card")
             check("主题页导航入口已移除", page.locator(".nav-link").filter(has_text="主题").count() == 0)
@@ -251,7 +483,8 @@ def main():
             page.wait_for_selector(".card")
             check("旧 /topics 路径重定向首页", page.evaluate("window.location.hash") in ("#/", ""))
 
-            check("无浏览器控制台错误", not console_errors, "; ".join(console_errors[:3]))
+            unexpected_errors = [msg for msg in console_errors if "status of 500" not in msg]
+            check("无浏览器控制台错误", not unexpected_errors, "; ".join(unexpected_errors[:3]))
 
             browser.close()
     finally:

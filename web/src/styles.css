@@ -256,6 +256,45 @@ code {
   font-weight: 800;
 }
 
+.sync-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.sync-settings-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.sync-settings-btn.is-on {
+  border-color: rgba(88, 214, 141, 0.35);
+  background: rgba(88, 214, 141, 0.08);
+  color: #a9e7c4;
+}
+
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--dim);
+}
+
+.sync-settings-btn.is-on .sync-dot {
+  background: #58d68d;
+  box-shadow: 0 0 8px rgba(88, 214, 141, 0.65);
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -1070,6 +1109,28 @@ code {
   }
 }
 
+.drawer--wide {
+  width: min(1040px, calc(100vw - 32px));
+}
+
+.drawer-list.drawer-list--grid {
+  padding: 16px 18px 24px;
+}
+
+.favorite-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.favorite-item {
+  min-width: 0;
+}
+
+.favorite-item .card {
+  height: 100%;
+}
+
 .drawer-head {
   display: flex;
   align-items: flex-start;
@@ -1188,21 +1249,6 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
-.favorite-item {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 14px 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
-}
-
-.favorite-item-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .favorite-item-title {
   font-size: 0.9rem;
   font-weight: 650;
@@ -1212,31 +1258,6 @@ code {
 
 .favorite-item-title:hover {
   color: #ffb08c;
-}
-
-.favorite-item-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.favorite-tag {
-  padding: 2px 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--muted);
-  font-size: 0.7rem;
-}
-
-.favorite-item-link {
-  align-self: flex-start;
-  color: #ffb08c;
-  font-size: 0.76rem;
-}
-
-.favorite-item-link:hover {
-  color: #ffd0b5;
 }
 
 .drawer-empty {
@@ -1593,6 +1614,81 @@ code {
   }
 }
 
+.sync-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3, 4, 6, 0.68);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: fade-in 0.18s ease;
+}
+
+.sync-dialog {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  padding: 22px;
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background:
+    radial-gradient(500px 220px at 100% 0%, rgba(255, 90, 47, 0.12), transparent 65%),
+    #0c0e13;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+.sync-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.sync-dialog-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.sync-status {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.sync-status.is-on {
+  color: #a9e7c4;
+}
+
+.sync-form .field {
+  margin-bottom: 14px;
+}
+
+.sync-form .field-warn {
+  margin: -4px 0 14px;
+}
+
+.sync-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1020px) {
@@ -1698,8 +1794,17 @@ code {
     text-align: left;
   }
 
-  .drawer {
+  .drawer,
+  .drawer--wide {
     width: 100%;
+  }
+
+  .drawer-list.drawer-list--grid {
+    padding: 14px 12px 20px;
+  }
+
+  .favorite-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1725,10 +1830,15 @@ code {
     font-size: 0.8rem;
   }
 
-  .favorite-btn {
+  .favorite-btn,
+  .sync-settings-btn {
     gap: 5px;
     padding: 6px 9px;
     font-size: 0.78rem;
+  }
+
+  .sync-settings-btn {
+    height: 32px;
   }
 }
 
