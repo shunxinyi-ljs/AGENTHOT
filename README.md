@@ -238,7 +238,7 @@ edgeone makers deploy ./web/dist -n agenthot -t "<EDGEONE_API_TOKEN>" -e product
 - 当天幂等：guard job 读取 `data/last-crawl.json`，如果北京时间当天已成功抓取则直接跳过；`workflow_dispatch` 勾选 `force` 可强制重跑。抓取失败不会写状态，后续时间点继续重试。
 - 也支持手动 `workflow_dispatch`。
 - 流程：guard 检查 → 安装依赖 → 抓取 → 记录成功日期 → 写 Step Summary → `npm ci && npm run build` → 提交数据 → EdgeOne 部署。
-- 与 Issue 流程共享 `concurrency: agenthot-data`，避免多个触发同时写数据冲突。
+- 实际执行写入的 job 与 Issue 流程共用 `concurrency: agenthot-data`（`cancel-in-progress: false`），串行写入数据；未命中正文标记的 Issue job 会跳过，不占用并发组。`crawl-deploy.yml` 另有工作流级 `concurrency: agenthot-crawl` 合并重复外部 dispatch，并在同一 job 内先检查当天幂等标记。
 - 可选的 Cloudflare Worker 外部兜底见 `deploy/cron-worker/`，在北京时间 08:05 / 08:35 额外触发一次，同样受当天幂等保护。
 
 首次部署建议在 Actions 页面手动跑一次，确认抓取、提交、部署三段都正常。
