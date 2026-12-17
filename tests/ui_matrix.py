@@ -69,8 +69,9 @@ def main():
         load_tombstones(ROOT / "data" / "deleted.json"),
     )
     index_total = len(articles)
-    visible_total = sum(1 for row in articles if row.get("is_agent") is not False)
-    visible_articles = [row for row in articles if row.get("is_agent") is not False]
+    visible_articles = [row for row in articles if row.get("is_agent") is not False and row.get("favorite") is not True]
+    visible_total = len(visible_articles)
+    all_agent_total = sum(1 for row in articles if row.get("is_agent") is not False)
     sample_title = next(row["title"] for row in visible_articles if len(row.get("title") or "") > 12)
     favorite_total = sum(1 for row in articles if row.get("favorite") is True)
 
@@ -93,7 +94,10 @@ def main():
             page.wait_for_timeout(2200)
 
             data_requests = [url for url in requests if "/data/" in url]
-            check("首页渲染文章卡片", page.locator(".card").count() == visible_total, f"{page.locator('.card').count()}/{visible_total}")
+            check("阅览只展示未收藏文章", page.locator(".card").count() == visible_total, f"{page.locator('.card').count()}/{visible_total}")
+            published_favorite_urls = {row["url"] for row in articles if row.get("favorite") is True}
+            reading_urls = set(page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"))
+            check("已发布收藏不出现在阅览", not reading_urls.intersection(published_favorite_urls))
             check("首次加载不请求完整 articles.json", not any("data/articles.json" in url for url in data_requests))
             check("首次加载请求文章索引", any("articles-index.json" in url for url in data_requests))
             check("详情文件按需加载", any("articles-details.json" in url for url in data_requests))
@@ -150,8 +154,12 @@ def main():
 
             # 5. 收藏按钮 -> 待提交 -> 提交收藏链接
             first_card = page.locator(".card").first
+            moved_url = first_card.locator(".card-title a").get_attribute("href")
             first_card.locator(".card-fav").click()
             check("收藏进入待提交", "待提交 1 条" in page.locator(".pending-pill").inner_text())
+            check("待提交收藏立即移出阅览", page.locator(".card").count() == visible_total - 1 and moved_url not in page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"))
+            check("收藏后阅览计数更新", result_count(page) == visible_total - 1)
+            check("待提交收藏计入书架数量", int(page.locator(".favorite-count").inner_text()) == favorite_total + 1)
             submit_link = page.locator("a.primary-btn").filter(has_text="提交收藏")
             check("提交收藏生成 Issue 链接", submit_link.count() == 1 and "issues/new" in submit_link.get_attribute("href"))
             check("收藏 Issue 指向实际仓库", submit_link.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX), submit_link.get_attribute("href"))
@@ -161,8 +169,18 @@ def main():
             page.reload(wait_until="networkidle")
             page.wait_for_selector(".card")
             check("刷新后待提交队列保留", "待提交 1 条" in page.locator(".pending-pill").inner_text())
-            page.locator(".card").first.locator(".card-fav").click()
-            check("可移出待提交", "待提交 0 条" in page.locator(".pending-pill").inner_text())
+            check("刷新后待提交收藏仍不在阅览", moved_url not in page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"))
+            page.locator(".nav .favorite-btn").click()
+            page.wait_for_selector(".favorites-page")
+            moved_shelf_card = page.locator(".favorite-item").filter(has=page.locator(f'.card-title a[href="{moved_url}"]'))
+            check("待提交收藏立即进入书架", moved_shelf_card.count() == 1)
+            check("书架明确显示待同步收藏", moved_shelf_card.locator(".card-fav").inner_text().strip() == "待同步收藏")
+            check("书架不谎称本机队列已同步", "含本机待同步" in page.locator(".collection-note").inner_text())
+            moved_shelf_card.locator(".card-fav").click()
+            check("可在书架撤回待提交收藏", "待提交 0 条" in page.locator(".pending-pill").inner_text() and moved_shelf_card.count() == 0)
+            page.locator(".nav-link").filter(has_text="阅览").click()
+            page.wait_for_selector(".home")
+            check("撤回收藏返回阅览", moved_url in page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"))
 
             # 7. 书架是同级页面，支持直接访问与历史导航
             check("我的筛选栏已移除", page.locator(".filter-row").filter(has_text="我的").count() == 0)
@@ -191,6 +209,16 @@ def main():
             if favorite_total:
                 first_fav_href = page.locator(".favorite-grid .card .card-title a").first.get_attribute("href")
                 check("收藏条目链接原文", bool(first_fav_href and first_fav_href.startswith("http")))
+                page.locator(".favorite-grid .card-fav").first.click()
+                check("未配置同步时取消收藏移出书架", page.locator(".favorite-item").count() == favorite_total - 1)
+                page.locator(".nav-link").filter(has_text="阅览").click()
+                page.wait_for_selector(".home")
+                restored_card = page.locator(".card").filter(has=page.locator(f'.card-title a[href="{first_fav_href}"]'))
+                check("待提交取消收藏进入阅览", restored_card.count() == 1 and restored_card.locator(".card-fav").inner_text().strip() == "待同步取消")
+                restored_card.locator(".card-fav").click()
+                check("撤回取消收藏后移回书架", restored_card.count() == 0 and result_count(page) == visible_total)
+                page.locator(".nav .favorite-btn").click()
+                page.wait_for_selector(".favorites-page")
             page.reload(wait_until="networkidle")
             page.wait_for_selector(".favorites-page")
             check("书架可直接访问和刷新", page.locator(".favorite-item").count() == favorite_total)
@@ -352,6 +380,8 @@ def main():
             check("找到未收藏卡片", fav_index >= 0)
             before_fav_count = int(page.locator(".header-stat").inner_text().split()[0])
             before_reqs = len(sync_requests)
+            synced_favorite_url = page.locator(".card").nth(fav_index).locator(".card-title a").get_attribute("href")
+            reading_before_favorite = page.locator(".card").count()
             page.locator(".card").nth(fav_index).locator(".card-fav").click()
             page.wait_for_timeout(400)
             new_reqs = sync_requests[before_reqs:]
@@ -372,9 +402,9 @@ def main():
             )
             check("收藏成功后待提交清零", "待提交 0 条" in page.locator(".pending-pill").inner_text())
             check(
-                "收藏成功后卡片乐观更新",
-                page.locator(".card").nth(fav_index).locator(".card-fav span").inner_text().strip()
-                == "取消收藏",
+                "收藏成功后移出阅览",
+                page.locator(".card").count() == reading_before_favorite - 1
+                and synced_favorite_url not in page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"),
             )
             after_fav_count = int(page.locator(".header-stat").inner_text().split()[0])
             check("收藏计数同步更新", after_fav_count == before_fav_count + 1)
@@ -383,6 +413,7 @@ def main():
             check("找到失败测试卡片", fail_index >= 0)
             sync_fail["count"] = 1
             before_reqs = len(sync_requests)
+            failed_favorite_url = page.locator(".card").nth(fail_index).locator(".card-title a").get_attribute("href")
             page.locator(".card").nth(fail_index).locator(".card-fav").click()
             page.wait_for_timeout(400)
             check("失败重试仍调用 POST /sync", len(sync_requests) == before_reqs + 1)
@@ -395,8 +426,14 @@ def main():
                 and fallback_link.get_attribute("href").startswith(EXPECTED_ISSUE_PREFIX)
                 and "favorites-sync" in fallback_link.get_attribute("href"),
             )
+            check("失败的本机收藏仍移出阅览", failed_favorite_url not in page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"))
+            page.locator(".nav .favorite-btn").click()
+            page.wait_for_selector(".favorites-page")
+            failed_shelf_card = page.locator(".favorite-item").filter(has=page.locator(f'.card-title a[href="{failed_favorite_url}"]'))
+            check("失败收藏在书架明确待同步", failed_shelf_card.locator(".card-fav").inner_text().strip() == "待同步收藏")
+            check("重试按钮明确重试任务", "重试" in failed_shelf_card.locator(".card-fav").get_attribute("title"))
             before_reqs = len(sync_requests)
-            page.locator(".card").nth(fail_index).locator(".card-fav").click()
+            failed_shelf_card.locator(".card-fav").click()
             page.wait_for_timeout(400)
             retry_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
             check(
@@ -411,6 +448,7 @@ def main():
             page.wait_for_selector(".favorites-page")
             check("配置后书架计数一致", page.locator(".favorite-item").count() == shelf_fav_total)
             before_reqs = len(sync_requests)
+            removed_favorite_url = page.locator(".favorite-grid .card .card-title a").first.get_attribute("href")
             page.locator(".favorite-grid .card .card-fav").first.click()
             page.wait_for_timeout(400)
             remove_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
@@ -424,8 +462,21 @@ def main():
                 and int(page.locator(".header-stat").inner_text().split()[0]) == shelf_fav_total - 1
                 and "待提交 0 条" in page.locator(".pending-pill").inner_text(),
             )
+            sync_fail["count"] = 1
+            failed_remove_url = page.locator(".favorite-grid .card-title a").first.get_attribute("href")
+            before_reqs = len(sync_requests)
+            page.locator(".favorite-grid .card-fav").first.click()
+            page.wait_for_timeout(400)
+            check("取消收藏失败保留待提交操作", len(sync_requests) == before_reqs + 1 and "待提交 1 条" in page.locator(".pending-pill").inner_text())
             page.locator(".nav-link").filter(has_text="阅览").click()
             page.wait_for_selector(".home")
+            check("取消收藏后恢复到阅览", removed_favorite_url in page.locator(".card-title a").evaluate_all("els => els.map(el => el.href)"))
+            failed_remove_card = page.locator(".card").filter(has=page.locator(f'.card-title a[href="{failed_remove_url}"]'))
+            check("失败取消在阅览明确待同步", failed_remove_card.count() == 1 and failed_remove_card.locator(".card-fav").inner_text().strip() == "待同步取消")
+            before_reqs = len(sync_requests)
+            failed_remove_card.locator(".card-fav").click()
+            page.wait_for_timeout(400)
+            check("失败取消重试仍是取消而非收藏", len(sync_requests) == before_reqs + 1 and sync_requests[-1]["body"].get("action") == "favorite_remove" and "待提交 0 条" in page.locator(".pending-pill").inner_text())
 
             before_cards = page.locator(".card").count()
             before_reqs = len(sync_requests)
@@ -554,13 +605,13 @@ def main():
             for route in held_index_requests:
                 route.fulfill(status=200, content_type="application/json", body=json.dumps(index_rows))
             loading_page.wait_for_selector(".card")
-            check("加载完成后显示文章", loading_page.locator(".card").count() == visible_total)
+            check("加载完成后显示文章", loading_page.locator(".card").count() == all_agent_total)
             loading_page.locator(".nav .favorite-btn").click()
             loading_page.wait_for_selector(".shelf-empty")
             check("空书架有明确说明", "书架还空着" in loading_page.locator(".shelf-empty").inner_text())
             loading_page.locator(".shelf-empty button").click()
             loading_page.wait_for_selector(".home .card")
-            check("空书架可返回阅览", loading_page.locator(".home .card").count() == visible_total)
+            check("空书架可返回阅览", loading_page.locator(".home .card").count() == all_agent_total)
             loading_page.close()
 
             error_page = browser.new_page()

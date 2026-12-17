@@ -44,6 +44,7 @@ export default function HomePage({
   companyColors,
   favoriteIds,
   queue,
+  syncConfigured,
   queuedCount,
   favoriteIssue,
   onToggleFavorite,
@@ -61,7 +62,10 @@ export default function HomePage({
   const [sort, setSort] = useState('published_desc')
   const [filtersOpen, setFiltersOpen] = useState(false)
 
-  const visible = useMemo(() => articles.filter((item) => item.is_agent !== false), [articles])
+  const visible = useMemo(
+    () => articles.filter((item) => item.is_agent !== false && !favoriteIds.has(item.id)),
+    [articles, favoriteIds],
+  )
   const pendingCount = useMemo(() => visible.filter((item) => String(item.tag_status || '').startsWith('pending')).length, [visible])
   const tipCount = useMemo(() => visible.filter((item) => item.tag_status === 'tip').length, [visible])
   const companyCounts = useMemo(() => countBy(visible, (item) => item.company || '其他'), [visible])
@@ -185,10 +189,10 @@ export default function HomePage({
       <section className="hero">
         <div className="hero-intro">
           <h1 className="hero-title">读一点新的。</h1>
-          <p className="hero-sub">来自国内技术团队的 Agent 实践。找到想读的，留住喜欢的。</p>
+          <p className="hero-sub">这里是尚未收藏的 Agent 实践。喜欢的收进书架，阅览留给新的。</p>
         </div>
         <div className="collection-note">
-          <span>Agent 技术文章集</span>
+          <span>未收藏文章</span>
           <p><strong>{visible.length}</strong> 篇文章，来自 {companies.length} 个公司 / 来源</p>
           <span>近 30 天 {recentCount} 篇，{sourceCount} 个抓取源</span>
         </div>
@@ -350,6 +354,7 @@ export default function HomePage({
               favorite={favoriteIds.has(article.id)}
               publishedFavorite={article.favorite === true && favoriteIds.has(article.id)}
               pendingAction={queue[article.id] || ''}
+              syncConfigured={syncConfigured}
               onToggleFavorite={() => onToggleFavorite(article.id)}
               onDelete={() => onDeleteArticle(article)}
               onTagClick={toggleTopic}
@@ -360,7 +365,7 @@ export default function HomePage({
       ) : (
         <div className="empty-state">
           <h3>没有匹配的文章</h3>
-          <p>换个关键词，或者清除公司 / 主题筛选试试。</p>
+          <p>换个关键词或清除筛选；已收藏的文章在书架里。</p>
           {activeFilters ? (
             <button className="primary-btn" onClick={resetFilters}>
               清除筛选

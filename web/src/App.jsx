@@ -264,13 +264,15 @@ export default function App() {
   const favoriteIds = useMemo(() => {
     const ids = new Set()
     for (const article of activeArticles) {
-      const favorite = Object.prototype.hasOwnProperty.call(favoriteOverrides, article.id)
-        ? favoriteOverrides[article.id]
-        : article.favorite === true
+      const favorite = queue[article.id]
+        ? queue[article.id] === 'add'
+        : Object.prototype.hasOwnProperty.call(favoriteOverrides, article.id)
+          ? favoriteOverrides[article.id]
+          : article.favorite === true
       if (favorite) ids.add(article.id)
     }
     return ids
-  }, [activeArticles, favoriteOverrides])
+  }, [activeArticles, favoriteOverrides, queue])
 
   const postSync = useCallback(
     async (action, ids) => {
@@ -317,8 +319,7 @@ export default function App() {
           delete next[id]
           return next
         }
-        const article = activeArticles.find((row) => row.id === id)
-        next[id] = article && article.favorite === true ? 'remove' : 'add'
+        next[id] = favoriteIds.has(id) ? 'remove' : 'add'
         return next
       })
       return
@@ -326,9 +327,8 @@ export default function App() {
 
     const article = activeArticles.find((row) => row.id === id)
     if (!article) return
-    const currentlyFavorite = favoriteIds.has(id)
-    const action = currentlyFavorite ? 'favorite_remove' : 'favorite_add'
-    const queueAction = currentlyFavorite ? 'remove' : 'add'
+    const queueAction = queue[id] || (favoriteIds.has(id) ? 'remove' : 'add')
+    const action = queueAction === 'remove' ? 'favorite_remove' : 'favorite_add'
     const prevOverrides = favoriteOverridesRef.current
     const hadOverride = Object.prototype.hasOwnProperty.call(prevOverrides, id)
     const prevOverride = prevOverrides[id]
@@ -559,6 +559,7 @@ export default function App() {
             companyColors={companyColors}
             favoriteIds={favoriteIds}
             queue={queue}
+            syncConfigured={syncConfigured}
             queuedCount={pendingCount}
             favoriteIssue={favoriteIssue}
             onToggleFavorite={toggleFavorite}

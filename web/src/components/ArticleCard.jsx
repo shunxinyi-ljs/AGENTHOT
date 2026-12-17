@@ -23,6 +23,7 @@ export default function ArticleCard({
   favorite,
   publishedFavorite,
   pendingAction,
+  syncConfigured = false,
   onToggleFavorite,
   onDelete,
   onTagClick,
@@ -32,7 +33,9 @@ export default function ArticleCard({
 }) {
   const [introOpen, setIntroOpen] = useState(false)
   const queued = Boolean(pendingAction)
-  const favLabel = queued ? '已加入待提交' : favorite ? '取消收藏' : '收藏'
+  const favLabel = queued
+    ? pendingAction === 'add' ? '待同步收藏' : '待同步取消'
+    : favorite ? '取消收藏' : '收藏'
   const tags = article.tags || []
   const pending = String(article.tag_status || '').startsWith('pending')
   const tip = article.tag_status === 'tip'
@@ -71,14 +74,14 @@ export default function ArticleCard({
           <button
             className={`card-fav ${queued ? 'is-pending' : favorite ? 'is-on' : ''}`}
             onClick={onToggleFavorite}
-            aria-pressed={queued || favorite}
+            aria-pressed={favorite}
             aria-label={favLabel}
             title={
               queued
-                ? '点击从待提交队列移除'
+                ? syncConfigured ? '点击重试这条同步任务' : '点击撤回本机操作，并从待提交队列移除'
                 : favorite
-                  ? '取消收藏（加入待提交队列）'
-                  : '收藏（加入待提交队列）'
+                  ? '取消收藏，移回阅览'
+                  : '收藏，移入书架'
             }
           >
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
