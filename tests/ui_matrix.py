@@ -79,6 +79,7 @@ def main():
     base = f"http://127.0.0.1:{args.port}/"
     requests = []
     console_errors = []
+    native_dialogs = []
 
     try:
         with sync_playwright() as playwright:
@@ -87,6 +88,7 @@ def main():
             page.on("request", lambda req: requests.append(req.url))
             page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
             page.on("pageerror", lambda err: console_errors.append(str(err)))
+            page.on("dialog", lambda dialog: (native_dialogs.append(dialog.message), dialog.dismiss()))
 
             # 1. 首屏只取索引
             page.goto(base, wait_until="networkidle")
@@ -222,6 +224,23 @@ def main():
             page.reload(wait_until="networkidle")
             page.wait_for_selector(".favorites-page")
             check("书架可直接访问和刷新", page.locator(".favorite-item").count() == favorite_total)
+            if favorite_total:
+                page.locator(".favorite-grid .card-del").first.click()
+                page.wait_for_selector(".confirm-dialog")
+                shelf_confirm_desc = page.locator(".confirm-desc").inner_text()
+                check(
+                    "书架删除入口使用同一确认弹窗",
+                    page.locator(".confirm-backdrop").count() == 1
+                    and "不可恢复" in shelf_confirm_desc
+                    and "不会再次抓回" in shelf_confirm_desc,
+                )
+                page.locator(".confirm-dialog button").filter(has_text="取消").click()
+                page.wait_for_timeout(100)
+                check(
+                    "书架取消删除不改变书架",
+                    page.locator(".favorite-item").count() == favorite_total
+                    and page.locator(".confirm-dialog").count() == 0,
+                )
             page.locator(".nav-link").filter(has_text="阅览").click()
             page.wait_for_selector(".home")
             check("书架可返回阅览", page.locator(".favorites-page").count() == 0)
@@ -264,19 +283,58 @@ def main():
             check("标题链接指向原文", bool(href and href.startswith("http")))
             check("阅读原文链接存在", page.locator(".card .card-link").first.count() == 1)
 
-            # 9. 永久删除 -> 待提交 -> 撤销
+            # 9. 永久删除 -> 自定义确认弹窗 -> 待提交 -> 撤销
             before_delete = page.locator(".card").count()
-            page.once("dialog", lambda dialog: dialog.dismiss())
             page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_selector(".confirm-dialog")
+            confirm_dialog = page.locator(".confirm-dialog")
+            confirm_desc = page.locator(".confirm-desc").inner_text()
+            check(
+                "删除确认使用自定义弹窗",
+                page.locator(".confirm-backdrop").count() == 1
+                and confirm_dialog.get_attribute("role") == "alertdialog"
+                and "不可恢复" in confirm_desc
+                and "不会再次抓回" in confirm_desc,
+            )
+            check(
+                "删除确认按钮为取消和确定",
+                page.locator(".confirm-actions button").all_inner_texts() == ["取消", "确定"]
+                and "primary-btn" in (page.locator(".confirm-actions button").filter(has_text="确定").get_attribute("class") or ""),
+            )
+            confirm_box = confirm_dialog.bounding_box()
+            check(
+                "删除确认弹窗居中显示",
+                bool(confirm_box)
+                and abs(confirm_box["x"] + confirm_box["width"] / 2 - 640) <= 2
+                and abs(confirm_box["y"] + confirm_box["height"] / 2 - 450) <= 2,
+                f"{confirm_box['x'] + confirm_box['width'] / 2:.0f},{confirm_box['y'] + confirm_box['height'] / 2:.0f}" if confirm_box else "",
+            )
+            page.locator(".confirm-dialog button").filter(has_text="取消").click()
             page.wait_for_timeout(100)
             check(
                 "取消确认不删除",
-                page.locator(".card").count() == before_delete and page.locator(".delete-banner").count() == 0,
+                page.locator(".confirm-dialog").count() == 0
+                and page.locator(".card").count() == before_delete
+                and page.locator(".delete-banner").count() == 0,
             )
 
-            page.once("dialog", lambda dialog: dialog.accept())
             page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_selector(".confirm-dialog")
+            page.keyboard.press("Escape")
             page.wait_for_timeout(100)
+            check(
+                "Esc 取消删除确认",
+                page.locator(".confirm-dialog").count() == 0 and page.locator(".card").count() == before_delete,
+            )
+
+            page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_selector(".confirm-dialog")
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(100)
+            check(
+                "回车确认删除",
+                page.locator(".confirm-dialog").count() == 0 and page.locator(".card").count() == before_delete - 1,
+            )
             check("删除后卡片立即消失", page.locator(".card").count() == before_delete - 1)
             delete_banner = page.locator(".delete-banner")
             check(
@@ -480,8 +538,9 @@ def main():
 
             before_cards = page.locator(".card").count()
             before_reqs = len(sync_requests)
-            page.once("dialog", lambda dialog: dialog.accept())
             page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_selector(".confirm-dialog")
+            page.locator(".confirm-dialog button").filter(has_text="确定").click()
             page.wait_for_timeout(400)
             delete_req = sync_requests[-1] if len(sync_requests) == before_reqs + 1 else None
             check(
@@ -501,8 +560,9 @@ def main():
             before_cards = page.locator(".card").count()
             sync_fail["count"] = 1
             before_reqs = len(sync_requests)
-            page.once("dialog", lambda dialog: dialog.accept())
             page.locator(".card").first.locator(".card-del").click()
+            page.wait_for_selector(".confirm-dialog")
+            page.locator(".confirm-dialog button").filter(has_text="确定").click()
             page.wait_for_timeout(400)
             check("删除失败请求已发出", len(sync_requests) == before_reqs + 1)
             failure_banner = page.locator(".delete-banner")
@@ -590,6 +650,7 @@ def main():
             page.wait_for_selector(".card")
             check("旧 /topics 路径重定向首页", page.evaluate("window.location.hash") in ("#/", ""))
 
+            check("未触发浏览器原生弹窗", not native_dialogs, "; ".join(native_dialogs[:3]))
             unexpected_errors = [msg for msg in console_errors if "status of 500" not in msg]
             check("无浏览器控制台错误", not unexpected_errors, "; ".join(unexpected_errors[:3]))
 

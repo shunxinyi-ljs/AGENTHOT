@@ -208,6 +208,12 @@ button.tag:hover { background: var(--color-blue-soft); color: var(--color-blue);
 .sync-dialog { width: min(540px, 100%); max-height: calc(100dvh - var(--space-md) * 2); padding: var(--space-lg); overflow: auto; border-radius: var(--radius-card); background: var(--color-raised); color: var(--text); box-shadow: var(--shadow-overlay); }
 .sync-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-lg); }
 .sync-dialog-head h2 { font-size: var(--text-xl); }
+.confirm-backdrop { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: center; justify-content: center; padding: var(--space-md); background: var(--color-overlay); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.confirm-dialog { width: min(420px, 100%); max-height: calc(100dvh - var(--space-md) * 2); padding: var(--space-lg); overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-card); background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 32%, var(--color-raised)) 0%, var(--color-raised) 46%); color: var(--text); box-shadow: var(--shadow-overlay); }
+.confirm-icon { display: grid; width: 40px; height: 40px; margin-bottom: var(--space-md); place-items: center; border-radius: 12px; background: var(--color-accent-soft); color: var(--color-link); font-size: var(--text-lg); font-weight: 700; }
+.confirm-dialog h2 { margin-bottom: var(--space-xs); font-size: var(--text-xl); }
+.confirm-desc { color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.8; overflow-wrap: anywhere; }
+.confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-lg); }
 .sync-status { margin-top: var(--space-xs); color: var(--muted); font-size: var(--text-sm); line-height: 1.7; }
 .sync-status.is-on { color: var(--color-success); }
 .icon-btn { display: grid; width: var(--control-h); flex-shrink: 0; place-items: center; border-radius: var(--radius-input); color: var(--muted); font-size: var(--text-xl); }
@@ -290,6 +296,8 @@ button.tag:hover { background: var(--color-blue-soft); color: var(--color-blue);
   .card-foot-right { flex-wrap: wrap; }
   .submit-actions { flex-direction: column; align-items: stretch; }
   .sync-dialog { padding: var(--space-md); }
+  .confirm-dialog { padding: var(--space-md); }
+  .confirm-actions > * { flex: 1; }
 }
 @media (pointer: coarse) { button, .chip, .tag, .card-fav, .card-del, .intro-toggle, .card-link, .card-outline summary { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { button:active:not(:disabled), a.primary-btn:active, a.ghost-btn:active { transform: none; } }

@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useStat
 import Header from './components/Header.jsx'
 import HomePage from './components/HomePage.jsx'
 import SyncSettingsDialog, { normalizeSyncUrl } from './components/SyncSettingsDialog.jsx'
+import DeleteConfirmDialog from './components/DeleteConfirmDialog.jsx'
 
 const SubmitPage = lazy(() => import('./components/SubmitPage.jsx'))
 const FavoritesPage = lazy(() => import('./components/FavoritesPage.jsx'))
@@ -132,6 +133,7 @@ export default function App() {
   const [syncConfig, setSyncConfig] = useState(readSyncConfig)
   const [syncSettingsOpen, setSyncSettingsOpen] = useState(false)
   const syncConfigured = Boolean(syncConfig.url && syncConfig.key)
+  const [deleteTarget, setDeleteTarget] = useState(null)
   const [toast, setToast] = useState('')
 
   useEffect(() => {
@@ -385,9 +387,13 @@ export default function App() {
   }, [queue])
 
   const requestDelete = (article) => {
-    const title = article.title || '这篇文章'
-    const ok = window.confirm(`删除「${title}」后不可恢复，且不会再次抓回。确定删除吗？`)
-    if (!ok) return
+    setDeleteTarget(article)
+  }
+
+  const confirmDelete = () => {
+    const article = deleteTarget
+    setDeleteTarget(null)
+    if (!article) return
     setDeletedQueue((prev) => (prev.includes(article.id) ? prev : [article.id, ...prev]))
     setFavorites((prev) => prev.filter((id) => id !== article.id))
     setQueue((prev) => {
@@ -612,6 +618,14 @@ export default function App() {
           onSave={saveSyncConfig}
           onClear={clearSyncConfig}
           onClose={() => setSyncSettingsOpen(false)}
+        />
+      ) : null}
+
+      {deleteTarget ? (
+        <DeleteConfirmDialog
+          title={deleteTarget.title || '这篇文章'}
+          onConfirm={confirmDelete}
+          onCancel={() => setDeleteTarget(null)}
         />
       ) : null}
 
