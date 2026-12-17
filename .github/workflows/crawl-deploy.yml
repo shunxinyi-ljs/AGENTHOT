@@ -31,6 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Check daily crawl state
         id: check
@@ -144,6 +145,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): scheduled crawl $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
           git push
 
       - name: Deploy to EdgeOne Pages

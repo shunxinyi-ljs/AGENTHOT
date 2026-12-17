@@ -22,6 +22,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -81,11 +84,18 @@ jobs:
           if [ -f docs/optimization-plan.md ]; then
             cp docs/optimization-plan.md /tmp/optimization-plan.md
           fi
+          if [ -d docs/topics ]; then
+            cp -a docs/topics /tmp/docs-topics
+          fi
           rm -rf docs
           mkdir -p docs
           cp -a web/dist/. docs/
           if [ -f /tmp/optimization-plan.md ]; then
             cp /tmp/optimization-plan.md docs/optimization-plan.md
+          fi
+          if [ -d /tmp/docs-topics ]; then
+            mkdir -p docs/topics
+            cp -a /tmp/docs-topics/. docs/topics/
           fi
 
       - name: Commit and push
@@ -99,6 +109,7 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): sync favorites from issue #${{ github.event.issue.number }}"
+          git pull --rebase origin main
           git push
 
       - name: Deploy to EdgeOne Pages
@@ -116,7 +127,7 @@ jobs:
           edgeone makers deploy ./web/dist -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e production
 
       - name: Comment result
-        if: always()
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -127,8 +138,15 @@ jobs:
             gh issue comment "$ISSUE_NUMBER" --body "收藏同步失败，请查看 Actions 日志。"
           fi
 
+      - name: Comment failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --body "收藏同步失败，数据尚未写入站点。请查看 Actions 日志；稍后编辑本 Issue 内容即可重试。"
+
       - name: Close issue
-        if: always()
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}

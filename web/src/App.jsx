@@ -145,14 +145,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  useEffect(() => {
-    let alive = true
-    Promise.all([
-      fetchJSON(`data/articles-index.json?v=${DATA_VERSION}`),
-      fetchJSON(`data/site-meta.json?v=${DATA_VERSION}`).catch(() => null),
-    ])
-      .then(([articles, meta]) => {
-        if (!alive) return
+  const refreshData = useCallback(
+    () =>
+      Promise.all([
+        fetchJSON(`data/articles-index.json?v=${DATA_VERSION}`),
+        fetchJSON(`data/site-meta.json?v=${DATA_VERSION}`).catch(() => null),
+      ]).then(([articles, meta]) => {
         const rows = Array.isArray(articles) ? articles : []
         const topics = Array.isArray(meta?.topics) ? meta.topics : []
         const companies = Array.isArray(meta?.companies) ? meta.companies : []
@@ -167,19 +165,32 @@ export default function App() {
         })
         writeCache(INDEX_CACHE_KEY, { v: DATA_VERSION, rows })
         writeCache(META_CACHE_KEY, { v: DATA_VERSION, topics, companies, report })
-      })
-      .catch((error) => {
-        if (!alive) return
-        setData((prev) =>
-          prev.articles.length
-            ? { ...prev, loading: false }
-            : { ...prev, loading: false, error: error.message },
-        )
-      })
+      }),
+    [],
+  )
+
+  useEffect(() => {
+    let alive = true
+    refreshData().catch((error) => {
+      if (!alive) return
+      setData((prev) =>
+        prev.articles.length
+          ? { ...prev, loading: false }
+          : { ...prev, loading: false, error: error.message },
+      )
+    })
     return () => {
       alive = false
     }
-  }, [])
+  }, [refreshData])
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refreshData().catch(() => {})
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [refreshData])
 
   const ensureDetails = useCallback(() => {
     if (detailsPromise.current) return detailsPromise.current
@@ -245,6 +256,22 @@ export default function App() {
     setDeletedQueue((prev) => {
       const next = prev.filter((id) => known.has(id))
       return next.length === prev.length ? prev : next
+    })
+  }, [data.loading, data.articles])
+
+  useEffect(() => {
+    if (data.loading) return
+    const byId = new Map(data.articles.map((row) => [row.id, row]))
+    setQueue((prev) => {
+      let settled = false
+      const next = {}
+      for (const [id, action] of Object.entries(prev)) {
+        const article = byId.get(id)
+        const reflected = !article || (action === 'add' ? article.favorite === true : article.favorite !== true)
+        if (reflected) settled = true
+        else next[id] = action
+      }
+      return settled ? next : prev
     })
   }, [data.loading, data.articles])
 
