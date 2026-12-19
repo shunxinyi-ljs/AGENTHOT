@@ -96,30 +96,6 @@
     "favorite": false
   },
   {
-    "id": "16dd14d56d47af3a",
-    "company": "InfoQ",
-    "source": "InfoQ 中文站 RSS",
-    "account": "",
-    "title": "Cloudflare 允许网站为 AI 代理提供搜索端点",
-    "url": "https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG",
-    "published_at": "2026-12-18T20:00:00+08:00",
-    "intro": "Cloudflare 推出了 Search for Agents 功能。该功能通过其 AI 搜索服务对网站进行索引，并在网站自有域名的 /.well-known/search 路径下提供一个搜索端点，从而使 AI 代理能够直接查询内容，而不需要逐页爬取。",
-    "outline": [],
-    "summary": "Cloudflare 推出了 Search for Agents 功能。该功能通过其 AI 搜索服务对网站进行索引，并在网站自有域名的 /.well-known/search 路径下提供一个搜索端点，从而使 AI 代理能够直接查询内容，而不需要逐页爬取。",
-    "tags": [
-      "RAG与记忆",
-      "工具调用与MCP"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.85,
-    "agent_reason": "面向 AI 代理的搜索端点基础设施",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-19T08:07:01+08:00",
-    "favorite": false
-  },
-  {
     "id": "4ebcc4d4095a2f8c",
     "company": "InfoQ",
     "source": "InfoQ 中文站 RSS",
@@ -135,32 +111,6 @@
     "is_agent": false,
     "agent_confidence": 0.7,
     "agent_reason": "模型与镜像托管仓库，非 Agent 应用",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-19T08:07:01+08:00",
-    "favorite": false
-  },
-  {
-    "id": "d0fac5bd0060617f",
-    "company": "阿里",
-    "source": "阿里技术（wechat2rss）",
-    "account": "",
-    "title": "从辅助编码到 Agent 主导交付：“懂淘宝技术”的 AI 原生研发系统实战",
-    "url": "https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA%3D%3D&mid=2247513136&idx=1&sn=0c5e378584736db41a906997c338e391",
-    "published_at": "2026-12-18T18:01:00+08:00",
-    "intro": "本文复盘了过去一年在淘宝核心业务研发场景的实战演进与踩坑经验",
-    "outline": [],
-    "summary": "本文复盘了过去一年在淘宝核心业务研发场景的实战演进与踩坑经验",
-    "tags": [
-      "coding-agent",
-      "产品与落地"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.85,
-    "agent_reason": "仅标题，标题明确为Agent主导AI原生研发实战",
-    "confidence": "low",
-    "relevance_confidence": "low",
     "robots_exception": false,
     "manual_status": "",
     "collected_at": "2026-12-19T08:07:01+08:00",
@@ -188,36 +138,6 @@
     "favorite": false
   },
   {
-    "id": "78d605b8742a74e0",
-    "company": "腾讯",
-    "source": "腾讯技术工程（wechat2rss）",
-    "account": "",
-    "title": "按下回车之后，Agent 到底做了什么？——从 DeepSeek Harness 源码看一次完整执行",
-    "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA%3D%3D&mid=2649812211&idx=1&sn=f7a675689d737f06437d4624c8552cf3",
-    "published_at": "2026-12-18T17:44:00+08:00",
-    "intro": "你在输入框里敲下一句「帮我改掉 README 里的错别字」，几秒后，屏幕上出现了「改好了」。看起来是一问一答，但这几秒钟里发生了什么？模型是怎么「看到」这个文件的？如果这时进程突然崩溃，这句话还算不算数？如果你过了几天再来追问，模型还记不记得这个文件？",
-    "outline": [
-      "一、什么是 Harness",
-      "二、dsh 的结构",
-      "三、按下回车之后：一条消息的执行过程",
-      "四、异常恢复：取消、重试与崩溃",
-      "五、总结"
-    ],
-    "summary": "一切皆插件、日志即事实",
-    "tags": [
-      "infra",
-      "工具调用与MCP"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.95,
-    "agent_reason": "解析Agent执行链路与Harness源码",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-19T08:07:01+08:00",
-    "favorite": false
-  },
-  {
     "id": "fbaec2e928e583a8",
     "company": "网易",
     "source": "网易智企云信（掘金）",
@@ -239,30 +159,6 @@
     "favorite": false
   },
   {
-    "id": "2e87679e0614abd5",
-    "company": "阿里",
-    "source": "阿里巴巴中间件（wechat2rss）",
-    "account": "",
-    "title": "AgentTeams v1.3.0｜全新 Logo、多 Agent 协作升级，三款原生 App 同步推出",
-    "url": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA%3D%3D&mid=2247517842&idx=1&sn=d3dfd690373be731b1d9f65829e75934",
-    "published_at": "2026-12-18T14:48:00+08:00",
-    "intro": "从 v1.3.0 起， 开源版 AgentTeams 启用全新 Logo，与阿里云商业版 AgentCore 使用不同的品牌标识。 本次更新重点提升多 Agent 协作中的执行控制与交付验收体验。 多个 Agent 并行工作时，用户可向指定 Agent 补充要求或单独停止其执行，并在会话中查看工具调用、子智能体分工及返回结果。验收时，团队可通过任务拓扑定位需要修改的节点，仅对该节点及受影响的下游任务发起返工。",
-    "outline": [],
-    "summary": "加速演进。",
-    "tags": [
-      "多智能体",
-      "产品与落地"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.96,
-    "agent_reason": "多Agent协作平台更新，属Agent工程",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-19T08:07:01+08:00",
-    "favorite": false
-  },
-  {
     "id": "3a085f179510f52d",
     "company": "哔哩哔哩",
     "source": "哔哩哔哩技术（掘金）",
@@ -278,30 +174,6 @@
     "is_agent": false,
     "agent_confidence": 0.9,
     "agent_reason": "语音模型训练算子优化，非 Agent",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-19T08:07:01+08:00",
-    "favorite": false
-  },
-  {
-    "id": "4895494e1fe7eab9",
-    "company": "字节",
-    "source": "字节跳动技术团队（wechat2rss）",
-    "account": "",
-    "title": "梁汝波：坚定投入AI，把模型能力转化为客户的创造力",
-    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525811&idx=1&sn=86715dabdc05b04787e711a075e12801",
-    "published_at": "2026-12-18T11:03:00+08:00",
-    "intro": "12月16日，火山引擎Force原动力大会在上海举行，字节跳动CEO梁汝波在现场做了题为《智能激发创造》的分享。他结合协同办公、视频生成和前沿科研等案例，介绍了字节跳动如何把模型能力转化为个人和组织的创造力。",
-    "outline": [],
-    "summary": "12月16日，火山引擎Force原动力大会在上海举行，字节跳动CEO梁汝波在现场做了题为《智能激发创造》的分享。",
-    "tags": [
-      "产品与落地",
-      "多模态与具身"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.55,
-    "agent_reason": "大模型能力落地应用案例，偏泛 AI 落地",
     "robots_exception": false,
     "manual_status": "",
     "collected_at": "2026-12-19T08:07:01+08:00",
@@ -360,114 +232,6 @@
     "favorite": false
   },
   {
-    "id": "be97b2321d524fe6",
-    "company": "InfoQ",
-    "source": "InfoQ 中文站 RSS",
-    "account": "",
-    "title": "谷歌突然发布两款语音大模型！Gemini首次实现边看、边听、边说",
-    "url": "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4",
-    "published_at": "2026-12-18T07:39:47+08:00",
-    "intro": "北京时间 12 月 17 日凌晨，谷歌 DeepMind 正式发布了两款实时语音模型，分别为 Gemini Live 1 和 Gemini Live Duplex 1 。",
-    "outline": [
-      "AI 终于不用等你把话说完了",
-      "超过 OpenAI，拿下语音模型综合榜第一",
-      "Gemini Live 1， 让语音 Agent 真正把事情办完",
-      "谷歌开始让 AI 在挂断电话以后继续工作"
-    ],
-    "summary": "即使正在回答问题，新模型依然能够持续处理用户的声音、摄像头画面以及共享屏幕中的信息。",
-    "tags": [
-      "多模态与具身"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.85,
-    "agent_reason": "实时语音模型赋能语音Agent应用",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-18T08:07:26+08:00",
-    "favorite": false
-  },
-  {
-    "id": "048a456271cae438",
-    "company": "InfoQ",
-    "source": "InfoQ 中文站 RSS",
-    "account": "",
-    "title": "1200 万日活背后，豆包工作是怎么走进制面车间、门店和牧场的？",
-    "url": "https://www.infoq.cn/article/4soYkKwRXz5vOjCYZQ5m",
-    "published_at": "2026-12-18T04:51:08+08:00",
-    "intro": "12 月 16 日，在上海举行的火山引擎 FORCE 原动力大会上，字节跳动 CEO 梁汝波披露了一组最新数据：上线不到四个月，豆包工作的日活跃用户已突破 1200 万，飞书与豆包工作的企业客户年度经常性收入（ARR）合计超过 65 亿元。放在中国 SaaS 市场的背景下，也几乎是 Top 水平了。 相较数据规模的增长，更值得关注的是 AI 办公的应用场景正在发生变化。",
-    "outline": [
-      "一位制面师傅和 77 条生产线",
-      "近四个月按周迭代：能干的活越来越多，上手门槛越来越低",
-      "打通飞书账号，Agent 入职第一天就有上下文",
-      "AI 同事进了通讯录，也接起了生产订单",
-      "一个人花一天教会，近百人反复在用",
-      "企业 Agent 的价值，该怎么算？"
-    ],
-    "summary": "上线不到四个月，豆包工作日活突破 1200 万；一位没有 IT 背景的制面师傅用它搭出的重量管理平台，覆盖 14 家工厂、77 条产线，让制程能力提升 16%。从制面车间、零售门店到牧场供应链，本文拆解豆包工作如何从个人办公工具走进企业业务流程，以及拥有独立身份的 AI 同事如何进入通讯录、接起生产订单。",
-    "tags": [
-      "产品与落地"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.97,
-    "agent_reason": "企业AI办公Agent落地案例",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-18T08:07:26+08:00",
-    "favorite": false
-  },
-  {
-    "id": "7c1a0522b688d152",
-    "company": "InfoQ",
-    "source": "InfoQ 中文站 RSS",
-    "account": "",
-    "title": "从钢厂供氧到航班调配，豆包工作、飞书 AI 先锋大赛展示AI落地新解法",
-    "url": "https://www.infoq.cn/article/lfRQJuQhHTzZ7oLWVrHf",
-    "published_at": "2026-12-18T04:23:18+08:00",
-    "intro": "12 月 17 日，由飞书和豆包工作举办的 2026 AI 先锋大赛总决赛在上海世博中心举行。来自 9 个行业赛道和 1 个海外赛道的十支队伍，带来了各自在工作中用 AI 解决的难题。经过十组竞演，南京钢铁获得金奖、丽珠健康元获得银奖，海信集团获得铜奖，珠海万达商管获得最佳人气奖。",
-    "outline": [],
-    "summary": "“有时候，客户需要的也不是我们再讲一遍功能，而是看看别的企业怎么做。”",
-    "tags": [
-      "产品与落地"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.75,
-    "agent_reason": "企业AI办公落地案例，含Agent应用",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-18T08:07:26+08:00",
-    "favorite": false
-  },
-  {
-    "id": "57d2a0d770486c7d",
-    "company": "InfoQ",
-    "source": "InfoQ 中文站 RSS",
-    "account": "",
-    "title": "豆包座舱助手“双擎版”发布：新增端侧多模态能力，AIVA ME7首发搭载",
-    "url": "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK",
-    "published_at": "2026-12-18T04:16:22+08:00",
-    "intro": "12 月 16 日，2026 火山引擎 FORCE 原动力大会在上海举行。会上，火山引擎发布豆包座舱助手双擎版，将豆包大模型首次在车载端侧部署，构建了端侧 AI 引擎，结合同步增强的云端 AI 引擎，形成双擎新能力。火山引擎同时官宣，AIVA 品牌首款车型 AIVA ME7 成为豆包座舱助手双擎版的首搭车型。",
-    "outline": [
-      "豆包座舱助手双擎版",
-      "AI 定义汽车",
-      "具身智能 SUV"
-    ],
-    "summary": "",
-    "tags": [
-      "多模态与具身"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.8,
-    "agent_reason": "车载大模型助手应用落地",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-18T08:07:26+08:00",
-    "favorite": false
-  },
-  {
     "id": "e15344e83ae8f221",
     "company": "InfoQ",
     "source": "InfoQ 中文站 RSS",
@@ -513,33 +277,6 @@
     "is_agent": true,
     "agent_confidence": 0.98,
     "agent_reason": "多Agent协同处理线上badcase",
-    "robots_exception": false,
-    "manual_status": "",
-    "collected_at": "2026-12-18T08:07:26+08:00",
-    "favorite": false
-  },
-  {
-    "id": "5c84684832c5cb32",
-    "company": "InfoQ",
-    "source": "InfoQ 中文站 RSS",
-    "account": "",
-    "title": "Agent 落地企业，火山引擎给出一揽子开箱即用方案",
-    "url": "https://www.infoq.cn/article/QGgUps2xT411uZzx7NtF",
-    "published_at": "2026-12-18T01:08:28+08:00",
-    "intro": "12 月 17 日，火山引擎在 Force 原动力大会期间举办 Agent 主论坛活动，围绕 Agent 如何为组织提效，介绍多款产品与服务，同时邀请携程商旅、Higgsfield、永辉超市等行业伙伴分享落地经验。",
-    "outline": [
-      "越来越多企业获得了组织效率提升",
-      "企业 Agent 已在金融、航空、物流等行业释放价值"
-    ],
-    "summary": "用统一的 Agent API 和基础设施，把 Agent 做成可复用的能力，集成到企业 AI 的基建和系统之中",
-    "tags": [
-      "产品与落地",
-      "infra"
-    ],
-    "tag_status": "done",
-    "is_agent": true,
-    "agent_confidence": 0.98,
-    "agent_reason": "企业Agent落地与开箱即用方案",
     "robots_exception": false,
     "manual_status": "",
     "collected_at": "2026-12-18T08:07:26+08:00",

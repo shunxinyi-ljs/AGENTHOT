@@ -100,5 +100,65 @@
     "url": "https://www.infoq.cn/article/vOkNcFG8lbkdHfploH26",
     "title": "从 AI IDE 到 Agentic 工程系统，Kiro 如何拓展软件开发的边界？",
     "deleted_at": "2026-12-17T17:53:53+08:00"
+  },
+  {
+    "id": "5c84684832c5cb32",
+    "url": "https://www.infoq.cn/article/QGgUps2xT411uZzx7NtF",
+    "title": "Agent 落地企业，火山引擎给出一揽子开箱即用方案",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "57d2a0d770486c7d",
+    "url": "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK",
+    "title": "豆包座舱助手“双擎版”发布：新增端侧多模态能力，AIVA ME7首发搭载",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "7c1a0522b688d152",
+    "url": "https://www.infoq.cn/article/lfRQJuQhHTzZ7oLWVrHf",
+    "title": "从钢厂供氧到航班调配，豆包工作、飞书 AI 先锋大赛展示AI落地新解法",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "048a456271cae438",
+    "url": "https://www.infoq.cn/article/4soYkKwRXz5vOjCYZQ5m",
+    "title": "1200 万日活背后，豆包工作是怎么走进制面车间、门店和牧场的？",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "be97b2321d524fe6",
+    "url": "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4",
+    "title": "谷歌突然发布两款语音大模型！Gemini首次实现边看、边听、边说",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "4895494e1fe7eab9",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzI1MzYzMjE0MQ%3D%3D&mid=2247525811&idx=1&sn=86715dabdc05b04787e711a075e12801",
+    "title": "梁汝波：坚定投入AI，把模型能力转化为客户的创造力",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "2e87679e0614abd5",
+    "url": "https://mp.weixin.qq.com/s?__biz=MzcwOTMzMTQyMA%3D%3D&mid=2247517842&idx=1&sn=d3dfd690373be731b1d9f65829e75934",
+    "title": "AgentTeams v1.3.0｜全新 Logo、多 Agent 协作升级，三款原生 App 同步推出",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "78d605b8742a74e0",
+    "url": "https://mp.weixin.qq.com/s?__biz=MjM5ODYwMjI2MA%3D%3D&mid=2649812211&idx=1&sn=f7a675689d737f06437d4624c8552cf3",
+    "title": "按下回车之后，Agent 到底做了什么？——从 DeepSeek Harness 源码看一次完整执行",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "d0fac5bd0060617f",
+    "url": "https://mp.weixin.qq.com/s?__biz=Mzg4NTczNzg2OA%3D%3D&mid=2247513136&idx=1&sn=0c5e378584736db41a906997c338e391",
+    "title": "从辅助编码到 Agent 主导交付：“懂淘宝技术”的 AI 原生研发系统实战",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
+  },
+  {
+    "id": "16dd14d56d47af3a",
+    "url": "https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG",
+    "title": "Cloudflare 允许网站为 AI 代理提供搜索端点",
+    "deleted_at": "2026-12-19T21:27:57+08:00"
   }
 ]
